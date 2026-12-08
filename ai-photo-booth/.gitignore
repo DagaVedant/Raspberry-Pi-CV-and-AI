@@ -1,0 +1,11 @@
+__pycache__/
+*/data/results/
+*/data/photos/
+*/data/qr_*
+*/models/
+*.pt
+*.onnx
+*/data/
+*/output.txt
+data/
+models/
