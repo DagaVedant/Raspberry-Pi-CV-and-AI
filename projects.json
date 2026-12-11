@@ -1,0 +1,514 @@
+[
+ {
+  "id": "blur-and-sharpen",
+  "folder": "photo-effects/blur-and-sharpen",
+  "topic": "Photo Effects",
+  "title": "Blur and Sharpen",
+  "one": "Blurs and sharpens, with a sharpness score.",
+  "run": "python blur-and-sharpen/code/main.py"
+ },
+ {
+  "id": "boomerang",
+  "folder": "photo-effects/boomerang",
+  "topic": "Photo Effects",
+  "title": "Boomerang",
+  "one": "Records two seconds and plays them forwards and backwards.",
+  "run": "python boomerang/code/main.py"
+ },
+ {
+  "id": "booth-frame",
+  "folder": "photo-effects/booth-frame",
+  "topic": "Photo Effects",
+  "title": "Booth Frame",
+  "one": "Draws a frame and banner on the picture.",
+  "run": "python booth-frame/code/main.py"
+ },
+ {
+  "id": "cartoon-and-sketch",
+  "folder": "photo-effects/cartoon-and-sketch",
+  "topic": "Photo Effects",
+  "title": "Cartoon and Sketch",
+  "one": "Makes a cartoon and a pencil sketch.",
+  "run": "python cartoon-and-sketch/code/main.py"
+ },
+ {
+  "id": "color-channels",
+  "folder": "photo-effects/color-channels",
+  "topic": "Photo Effects",
+  "title": "Color Channels",
+  "one": "Swaps and isolates the colour channels.",
+  "run": "python color-channels/code/main.py"
+ },
+ {
+  "id": "color-pop",
+  "folder": "photo-effects/color-pop",
+  "topic": "Photo Effects",
+  "title": "Color Pop",
+  "one": "Keeps one colour and greys out the rest.",
+  "run": "python color-pop/code/main.py"
+ },
+ {
+  "id": "countdown-capture",
+  "folder": "photo-effects/countdown-capture",
+  "topic": "Photo Effects",
+  "title": "Countdown Capture",
+  "one": "Counts down and takes a photo.",
+  "run": "python countdown-capture/code/main.py"
+ },
+ {
+  "id": "hue-shift",
+  "folder": "photo-effects/hue-shift",
+  "topic": "Photo Effects",
+  "title": "Hue Shift",
+  "one": "Turns every colour around the colour wheel.",
+  "run": "python hue-shift/code/main.py"
+ },
+ {
+  "id": "invisibility-cloak",
+  "folder": "photo-effects/invisibility-cloak",
+  "topic": "Photo Effects",
+  "title": "Invisibility Cloak",
+  "one": "Makes a red cloth show the room behind it.",
+  "run": "python invisibility-cloak/code/main.py"
+ },
+ {
+  "id": "photo-strip",
+  "folder": "photo-effects/photo-strip",
+  "topic": "Photo Effects",
+  "title": "Photo Strip",
+  "one": "Joins four photos into a strip.",
+  "run": "python photo-strip/code/main.py"
+ },
+ {
+  "id": "slow-motion-and-time-lapse",
+  "folder": "photo-effects/slow-motion-and-time-lapse",
+  "topic": "Photo Effects",
+  "title": "Slow Motion and Time-Lapse",
+  "one": "Makes a fast and a slow video from one recording.",
+  "run": "python slow-motion-and-time-lapse/code/main.py"
+ },
+ {
+  "id": "vintage-filter",
+  "folder": "photo-effects/vintage-filter",
+  "topic": "Photo Effects",
+  "title": "Vintage Filter",
+  "one": "Adds a sepia tone and dark corners.",
+  "run": "python vintage-filter/code/main.py"
+ },
+ {
+  "id": "brightness-meter",
+  "folder": "camera-measurements/brightness-meter",
+  "topic": "Camera Measurements",
+  "title": "Brightness Meter",
+  "one": "Measures how bright the picture is.",
+  "run": "python brightness-meter/code/main.py"
+ },
+ {
+  "id": "exposure-and-gain",
+  "folder": "camera-measurements/exposure-and-gain",
+  "topic": "Camera Measurements",
+  "title": "Exposure and Gain",
+  "one": "Shows what the two camera settings do.",
+  "run": "python exposure-and-gain/code/main.py"
+ },
+ {
+  "id": "focus-measurement",
+  "folder": "camera-measurements/focus-measurement",
+  "topic": "Camera Measurements",
+  "title": "Focus Measurement",
+  "one": "Gives each picture a sharpness score.",
+  "run": "python focus-measurement/code/main.py"
+ },
+ {
+  "id": "frame-rate",
+  "folder": "camera-measurements/frame-rate",
+  "topic": "Camera Measurements",
+  "title": "Frame Rate",
+  "one": "Times the processing at three picture sizes.",
+  "run": "python frame-rate/code/main.py"
+ },
+ {
+  "id": "jpeg-compression",
+  "folder": "camera-measurements/jpeg-compression",
+  "topic": "Camera Measurements",
+  "title": "JPEG Compression",
+  "one": "Compares file size and damage at five qualities.",
+  "run": "python jpeg-compression/code/main.py"
+ },
+ {
+  "id": "night-mode",
+  "folder": "camera-measurements/night-mode",
+  "topic": "Camera Measurements",
+  "title": "Night Mode",
+  "one": "Averages several pictures to clean up a dark shot.",
+  "run": "python night-mode/code/main.py"
+ },
+ {
+  "id": "noise-measurement",
+  "folder": "camera-measurements/noise-measurement",
+  "topic": "Camera Measurements",
+  "title": "Noise Measurement",
+  "one": "Measures the grain at two camera settings.",
+  "run": "python noise-measurement/code/main.py"
+ },
+ {
+  "id": "streaming-bandwidth",
+  "folder": "camera-measurements/streaming-bandwidth",
+  "topic": "Camera Measurements",
+  "title": "Streaming Bandwidth",
+  "one": "Works out the data rate of a picture stream.",
+  "run": "python streaming-bandwidth/code/main.py"
+ },
+ {
+  "id": "air-painter",
+  "folder": "opencv-tracking/air-painter",
+  "topic": "OpenCV Tracking",
+  "title": "Air Painter",
+  "one": "Draws by moving a green object.",
+  "run": "python air-painter/code/main.py"
+ },
+ {
+  "id": "ar-marker-card",
+  "folder": "opencv-tracking/ar-marker-card",
+  "topic": "OpenCV Tracking",
+  "title": "AR Marker Card",
+  "one": "Puts a hat on a printed marker.",
+  "run": "python ar-marker-card/code/main.py"
+ },
+ {
+  "id": "candy-counter",
+  "folder": "opencv-tracking/candy-counter",
+  "topic": "OpenCV Tracking",
+  "title": "Count the Candies",
+  "one": "Counts candies of each colour.",
+  "run": "python candy-counter/code/main.py"
+ },
+ {
+  "id": "document-scanner",
+  "folder": "opencv-tracking/document-scanner",
+  "topic": "OpenCV Tracking",
+  "title": "Document Scanner",
+  "one": "Flattens a photographed page.",
+  "run": "python document-scanner/code/main.py"
+ },
+ {
+  "id": "ghost-trails",
+  "folder": "opencv-tracking/ghost-trails",
+  "topic": "OpenCV Tracking",
+  "title": "Ghost Trails",
+  "one": "Leaves fading trails behind movement.",
+  "run": "python ghost-trails/code/main.py"
+ },
+ {
+  "id": "line-crossing-counter",
+  "folder": "opencv-tracking/line-crossing-counter",
+  "topic": "OpenCV Tracking",
+  "title": "Line Crossing Counter",
+  "one": "Counts things crossing a line.",
+  "run": "python line-crossing-counter/code/main.py"
+ },
+ {
+  "id": "motion-alarm",
+  "folder": "opencv-tracking/motion-alarm",
+  "topic": "OpenCV Tracking",
+  "title": "Motion Alarm",
+  "one": "Wakes up when something moves.",
+  "run": "python motion-alarm/code/main.py"
+ },
+ {
+  "id": "photo-on-a-billboard",
+  "folder": "opencv-tracking/photo-on-a-billboard",
+  "topic": "OpenCV Tracking",
+  "title": "Your Photo on a Billboard",
+  "one": "Bends the camera picture onto a billboard.",
+  "run": "python photo-on-a-billboard/code/main.py"
+ },
+ {
+  "id": "shape-naming-game",
+  "folder": "opencv-tracking/shape-naming-game",
+  "topic": "OpenCV Tracking",
+  "title": "Shape Naming Game",
+  "one": "Names shapes from their corners.",
+  "run": "python shape-naming-game/code/main.py"
+ },
+ {
+  "id": "auto-framing",
+  "folder": "face-body-ai/auto-framing",
+  "topic": "Face and Body AI",
+  "title": "Auto-Framing",
+  "one": "Zooms to keep a face in frame.",
+  "run": "python auto-framing/code/main.py"
+ },
+ {
+  "id": "blink-and-smile-counter",
+  "folder": "face-body-ai/blink-and-smile-counter",
+  "topic": "Face and Body AI",
+  "title": "Blink and Smile Counter",
+  "one": "Counts blinks and smiles.",
+  "run": "python blink-and-smile-counter/code/main.py"
+ },
+ {
+  "id": "booth-brain",
+  "folder": "face-body-ai/booth-brain",
+  "topic": "Face and Body AI",
+  "title": "The Booth Brain",
+  "one": "Runs a booth as a set of states.",
+  "run": "python booth-brain/code/main.py"
+ },
+ {
+  "id": "confidence-and-mistakes",
+  "folder": "face-body-ai/confidence-and-mistakes",
+  "topic": "Face and Body AI",
+  "title": "Confidence and Mistakes",
+  "one": "Shows how sure the model is when wrong.",
+  "run": "python confidence-and-mistakes/code/main.py"
+ },
+ {
+  "id": "face-stickers",
+  "folder": "face-body-ai/face-stickers",
+  "topic": "Face and Body AI",
+  "title": "Face Stickers",
+  "one": "Adds sunglasses, a hat and a crown.",
+  "run": "python face-stickers/code/main.py"
+ },
+ {
+  "id": "gesture-shutter",
+  "folder": "face-body-ai/gesture-shutter",
+  "topic": "Face and Body AI",
+  "title": "Gesture Shutter",
+  "one": "Controls the camera with hand signs.",
+  "run": "python gesture-shutter/code/main.py"
+ },
+ {
+  "id": "prop-detector",
+  "folder": "face-body-ai/prop-detector",
+  "topic": "Face and Body AI",
+  "title": "Prop Detector",
+  "one": "Finds objects and marks them.",
+  "run": "python prop-detector/code/main.py"
+ },
+ {
+  "id": "smile-shutter",
+  "folder": "face-body-ai/smile-shutter",
+  "topic": "Face and Body AI",
+  "title": "Smile Shutter",
+  "one": "Takes a photo when you smile.",
+  "run": "python smile-shutter/code/main.py"
+ },
+ {
+  "id": "what-is-it",
+  "folder": "face-body-ai/what-is-it",
+  "topic": "Face and Body AI",
+  "title": "What Is It",
+  "one": "Names the thing in front of the camera.",
+  "run": "python what-is-it/code/main.py"
+ },
+ {
+  "id": "ai-picks-filter",
+  "folder": "auto-enhance/ai-picks-filter",
+  "topic": "Auto Enhance",
+  "title": "AI Picks the Filter",
+  "one": "Lets a local AI choose the filter.",
+  "run": "python ai-picks-filter/code/main.py"
+ },
+ {
+  "id": "auto-fix",
+  "folder": "auto-enhance/auto-fix",
+  "topic": "Auto Enhance",
+  "title": "Auto Fix",
+  "one": "Fixes dark and tinted pictures automatically.",
+  "run": "python auto-fix/code/main.py"
+ },
+ {
+  "id": "face-aware-exposure",
+  "folder": "auto-enhance/face-aware-exposure",
+  "topic": "Auto Enhance",
+  "title": "Face-Aware Exposure",
+  "one": "Brightens a dark picture for the face in it.",
+  "run": "python face-aware-exposure/code/main.py"
+ },
+ {
+  "id": "learned-style",
+  "folder": "auto-enhance/learned-style",
+  "topic": "Auto Enhance",
+  "title": "Learned Style",
+  "one": "Predicts settings from example edits.",
+  "run": "python learned-style/code/main.py"
+ },
+ {
+  "id": "low-light-boost",
+  "folder": "auto-enhance/low-light-boost",
+  "topic": "Auto Enhance",
+  "title": "Low Light Boost",
+  "one": "Compares two ways to brighten a dark picture.",
+  "run": "python low-light-boost/code/main.py"
+ },
+ {
+  "id": "manual-adjustment",
+  "folder": "auto-enhance/manual-adjustment",
+  "topic": "Auto Enhance",
+  "title": "Manual Adjustment",
+  "one": "Sets brightness, contrast, gamma and saturation by hand.",
+  "run": "python manual-adjustment/code/main.py"
+ },
+ {
+  "id": "air-digit-recognition",
+  "folder": "pose-learning/air-digit-recognition",
+  "topic": "Pose Learning",
+  "title": "Air Digit Recognition",
+  "one": "Reads a digit drawn in the air.",
+  "run": "python air-digit-recognition/code/main.py --test"
+ },
+ {
+  "id": "confusion-matrix",
+  "folder": "pose-learning/confusion-matrix",
+  "topic": "Pose Learning",
+  "title": "Confusion Matrix",
+  "one": "Shows which poses get mixed up.",
+  "run": "python confusion-matrix/code/main.py --test"
+ },
+ {
+  "id": "decision-tree-classifier",
+  "folder": "pose-learning/decision-tree-classifier",
+  "topic": "Pose Learning",
+  "title": "Decision Tree Classifier",
+  "one": "Learns yes/no rules that can be read.",
+  "run": "python decision-tree-classifier/code/main.py --test"
+ },
+ {
+  "id": "knn-pose-classifier",
+  "folder": "pose-learning/knn-pose-classifier",
+  "topic": "Pose Learning",
+  "title": "k-NN Pose Classifier",
+  "one": "Names a pose by comparing it with examples.",
+  "run": "python knn-pose-classifier/code/main.py --source your_clip.mp4 --test"
+ },
+ {
+  "id": "lighting-test",
+  "folder": "pose-learning/lighting-test",
+  "topic": "Pose Learning",
+  "title": "Lighting Test",
+  "one": "Finds when the face finder gives up.",
+  "run": "python lighting-test/code/main.py --source your_clip.mp4 --test"
+ },
+ {
+  "id": "neural-network-vs-knn",
+  "folder": "pose-learning/neural-network-vs-knn",
+  "topic": "Pose Learning",
+  "title": "Neural Network vs KNN",
+  "one": "Compares a small neural network with KNN.",
+  "run": "python neural-network-vs-knn/code/main.py --test"
+ },
+ {
+  "id": "new-person-testing",
+  "folder": "pose-learning/new-person-testing",
+  "topic": "Pose Learning",
+  "title": "New Person Testing",
+  "one": "Trains on one person and tests on another.",
+  "run": "python new-person-testing/code/main.py --test"
+ },
+ {
+  "id": "pose-data-analysis",
+  "folder": "pose-learning/pose-data-analysis",
+  "topic": "Pose Learning",
+  "title": "Pose Data Analysis",
+  "one": "Counts the examples and plots where the left wrist is.",
+  "run": "python pose-data-analysis/code/main.py --test"
+ },
+ {
+  "id": "pose-data-collection",
+  "folder": "pose-learning/pose-data-collection",
+  "topic": "Pose Learning",
+  "title": "Pose Data Collection",
+  "one": "Saves labelled pose examples.",
+  "run": "python pose-data-collection/code/main.py --source your_clip.mp4 --test"
+ },
+ {
+  "id": "ask-about-a-photo",
+  "folder": "local-ai-assistant/ask-about-a-photo",
+  "topic": "Local AI Assistant",
+  "title": "Ask About a Photo",
+  "one": "Asks two local AI models about one photo.",
+  "run": "python ask-about-a-photo/code/main.py"
+ },
+ {
+  "id": "captions-and-hashtags",
+  "folder": "local-ai-assistant/captions-and-hashtags",
+  "topic": "Local AI Assistant",
+  "title": "Captions and Hashtags",
+  "one": "Writes a caption and hashtags under a photo.",
+  "run": "python captions-and-hashtags/code/main.py"
+ },
+ {
+  "id": "mcp-server",
+  "folder": "local-ai-assistant/mcp-server",
+  "topic": "Local AI Assistant",
+  "title": "MCP Server",
+  "one": "Offers a photo booth as three tools an AI can call.",
+  "run": "python mcp-server/code/main.py --test"
+ },
+ {
+  "id": "text-command-assistant",
+  "folder": "local-ai-assistant/text-command-assistant",
+  "topic": "Local AI Assistant",
+  "title": "Text Command Assistant",
+  "one": "Runs booth tools from plain requests.",
+  "run": "python text-command-assistant/code/main.py"
+ },
+ {
+  "id": "booth-state-logic",
+  "folder": "ai-photo-booth/booth-state-logic",
+  "topic": "AI Photo Booth",
+  "title": "Booth State Logic",
+  "one": "Follows one visit through the booth's states.",
+  "run": "python booth-state-logic/code/main.py --test"
+ },
+ {
+  "id": "booth-statistics",
+  "folder": "ai-photo-booth/booth-statistics",
+  "topic": "AI Photo Booth",
+  "title": "Booth Statistics",
+  "one": "Publishes booth counts over MQTT.",
+  "run": "python booth-statistics/code/main.py"
+ },
+ {
+  "id": "model-quantization",
+  "folder": "ai-photo-booth/model-quantization",
+  "topic": "AI Photo Booth",
+  "title": "Model Quantization",
+  "one": "Makes an image classifier about four times smaller.",
+  "run": "python model-quantization/code/main.py --test"
+ },
+ {
+  "id": "onnx-export",
+  "folder": "ai-photo-booth/onnx-export",
+  "topic": "AI Photo Booth",
+  "title": "ONNX Export",
+  "one": "Runs a pose model in a faster engine.",
+  "run": "python onnx-export/code/main.py --test"
+ },
+ {
+  "id": "qr-code-gallery",
+  "folder": "ai-photo-booth/qr-code-gallery",
+  "topic": "AI Photo Booth",
+  "title": "QR Code Gallery",
+  "one": "Shows photos with a QR code to download each one.",
+  "run": "python qr-code-gallery/code/main.py"
+ },
+ {
+  "id": "reliability-testing",
+  "folder": "ai-photo-booth/reliability-testing",
+  "topic": "AI Photo Booth",
+  "title": "Reliability Testing",
+  "one": "Checks the booth's rules over 100 random visits.",
+  "run": "python reliability-testing/code/main.py --test"
+ },
+ {
+  "id": "speed-vs-picture-size",
+  "folder": "ai-photo-booth/speed-vs-picture-size",
+  "topic": "AI Photo Booth",
+  "title": "Speed Against Picture Size",
+  "one": "Times a detector at four picture sizes.",
+  "run": "python speed-vs-picture-size/code/main.py --source your_clip.mp4 --test"
+ }
+]
