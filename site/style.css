@@ -174,7 +174,8 @@ footer h4{
   opacity:var(--hh,0);
   transform:translateY(calc((1 - var(--hh,0)) * 28px));
 }
-.hero.is-live:not(.is-live-x) .hero-link{pointer-events:none}
+.hero.is-live .hero-link{pointer-events:none}
+.hero.is-live.is-head .hero-link{pointer-events:auto}
 .hero h1{
   font-size:clamp(4rem,12vw,12rem);
   color:var(--text);

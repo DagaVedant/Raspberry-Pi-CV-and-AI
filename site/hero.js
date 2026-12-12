@@ -16,7 +16,7 @@ const CAPTIONS = [
 ];
 
 // Scene units match the CAD: 1 unit = 1 cm = 10 mm (Pi 5 board ~8.5 x 5.6).
-const RIBBON_W = 1.6;
+const RIBBON_W = 1.1;
 const RIBBON_T = 0.025;
 const MM = 0.1;
 
@@ -66,7 +66,7 @@ function materialForColor(col) {
   if (gold) {
     return new THREE.MeshStandardMaterial({
       color: col,
-      roughness: 0.3,
+      roughness: 0.26,
       metalness: 1,
       vertexColors: false,
     });
@@ -74,15 +74,18 @@ function materialForColor(col) {
   if (silver) {
     return new THREE.MeshStandardMaterial({
       color: col,
-      roughness: 0.3,
+      roughness: 0.28,
       metalness: 0.9,
       vertexColors: false,
     });
   }
-  return new THREE.MeshStandardMaterial({
+  const dark = colorLuma(col) < 0.2;
+  return new THREE.MeshPhysicalMaterial({
     color: col,
-    roughness: 0.55,
-    metalness: 0.1,
+    roughness: dark ? 0.45 : 0.38,
+    metalness: 0.05,
+    clearcoat: dark ? 0 : 0.3,
+    clearcoatRoughness: 0.4,
     vertexColors: false,
   });
 }
@@ -379,7 +382,7 @@ function drawScreenFrame(screen, progress) {
   texture.needsUpdate = true;
 }
 
-function makeRibbonGeometry(curve, width, thickness, segments, twist) {
+function makeRibbonGeometry(curve, width, thickness, segments, twist, wave) {
   // Prefer world-up so the FFC stays a flat strip (Frenet binormals stand it on edge).
   const half = width / 2;
   const halfT = thickness / 2;
@@ -414,6 +417,10 @@ function makeRibbonGeometry(curve, width, thickness, segments, twist) {
         .normalize();
     }
     const up = new THREE.Vector3().crossVectors(side, t).normalize();
+    // Liquid ripple while the cable flows in; damps to zero once seated.
+    if (wave && wave.amp > 0.001) {
+      p.addScaledVector(up, wave.amp * Math.sin(u * Math.PI * 3 - wave.phase) * Math.sin(u * Math.PI));
+    }
 
     const c0 = new THREE.Vector3().copy(p).addScaledVector(side, -half).addScaledVector(up, -halfT);
     const c1 = new THREE.Vector3().copy(p).addScaledVector(side, half).addScaledVector(up, -halfT);
@@ -602,7 +609,7 @@ function start() {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.1;
   const maxDpr = phone ? 1.5 : 2;
 
   const scene = new THREE.Scene();
@@ -619,7 +626,7 @@ function start() {
   const fill = new THREE.DirectionalLight(0xe8f0ff, 0.55);
   fill.position.set(-30, 25, 40);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xc51a4a, 0.65);
+  const rim = new THREE.DirectionalLight(0xc51a4a, 0.8);
   rim.position.set(-45, 18, -35);
   scene.add(rim);
 
@@ -688,9 +695,10 @@ function start() {
     return new THREE.CatmullRomCurve3([a, mid1, mid2, b], false, "catmullrom", 0.25);
   }
 
+  const ribbonWave = { amp: 0, phase: 0 };
   function updateRibbonGeometry() {
     ribbonCurve = ribbonEndpoints();
-    const next = makeRibbonGeometry(ribbonCurve, RIBBON_W, RIBBON_T, ribbonSegs, 0.18);
+    const next = makeRibbonGeometry(ribbonCurve, RIBBON_W, RIBBON_T, ribbonSegs, 0.18, ribbonWave);
     ribbon.geometry.dispose();
     ribbon.geometry = next;
     ribbonGeo = next;
@@ -864,6 +872,7 @@ function start() {
   }
 
   let headFade = 0;
+  const swirlOff = new THREE.Vector3();
   function zoomAt(p) {
     const bump = Math.sin(Math.PI * phaseLocal(p, 0.46, 0.52));
     return (
@@ -1045,14 +1054,20 @@ function start() {
 
     // p0-0.28 swirl-in
     const a = phaseLocal(p, 0, 0.28);
-    const ea = smoothstep(0, 1, a);
+    const ea = a * a * a * (a * (a * 6 - 15) + 10);
 
     const piStart = spiralPos(0, 3.2, 2.2, 1.35, -1);
     const camStart = spiralPos(0, 3.6, 2.6, 1.55, 1);
     pi.position.lerpVectors(piStart, piRest, ea);
+    // Syrupy helical flow: the two parts orbit each other once before settling.
+    const bell = 4 * ea * (1 - ea);
+    const th = a * Math.PI * 2.5;
+    swirlOff.set(Math.cos(th), 0.45 * Math.sin(th * 0.7), Math.sin(th)).multiplyScalar(2.6 * bell);
+    pi.position.add(swirlOff);
     const camTarget = p < 0.28 ? camHover : camRest;
     if (p < 0.28) {
       camMod.position.lerpVectors(camStart, camHover, ea);
+      camMod.position.addScaledVector(swirlOff, -1.2);
     }
     pi.position.y += floatY;
 
@@ -1083,6 +1098,8 @@ function start() {
       camMod.position.y += floatY * 0.8;
     }
 
+    ribbonWave.amp = 0.55 * (1 - smoothstep(0.55, 1, eb));
+    ribbonWave.phase = p * 40;
     if (p >= 0.2 && p <= 0.6) updateRibbonGeometry();
     const drawCount = Math.floor(ribbonIndexCount * (p < 0.28 ? 0 : eb));
     ribbon.geometry.setDrawRange(0, drawCount);
@@ -1165,6 +1182,8 @@ function start() {
     }
 
     root.rotation.x = lerp(0.9, 0.55, smoothstep(0.5, 0.76, p));
+    if (scene.environmentRotation) scene.environmentRotation.y = p * 1.6;
+    key.position.x = 40 - p * 70;
     root.rotation.y = lerp(0, Math.PI, ed);
     root.position.y = floatY * (1 - ed * 0.5);
 
@@ -1173,6 +1192,7 @@ function start() {
     if (Math.abs(headFade - lastHead) > 0.01) {
       lastHead = headFade;
       hero.style.setProperty("--hh", headFade.toFixed(3));
+      hero.classList.toggle("is-head", headFade > 0.6);
     }
     if (labelEl) {
       const txt = b > 0.86 ? "Click" : "Camera cable";
