@@ -12,87 +12,87 @@ The textbook is *See, Think, Learn AI*. This table lists every lab in order and 
 | 0.6 | Loops and a live meter |  |
 | 0.7 | Functions and lists |  |
 | | **Images and Video** | |
-| 1.1 | A live light meter | [camera-measurements/brightness-meter](camera-measurements/brightness-meter) |
-| 1.2 | Exposure and gain | [camera-measurements/exposure-and-gain](camera-measurements/exposure-and-gain) |
-| 1.3 | A noise meter | [camera-measurements/noise-measurement](camera-measurements/noise-measurement) |
-| 1.4 | Night mode | [camera-measurements/night-mode](camera-measurements/night-mode) |
-| 1.5 | A focus score | [camera-measurements/focus-measurement](camera-measurements/focus-measurement) |
+| 1.1 | A live light meter | [measure/brightness meter](measure/brightness%20meter) |
+| 1.2 | Exposure and gain | [measure/exposure and gain](measure/exposure%20and%20gain) |
+| 1.3 | A noise meter | [measure/noise measurement](measure/noise%20measurement) |
+| 1.4 | Night mode | [measure/night mode](measure/night%20mode) |
+| 1.5 | A focus score | [measure/focus measurement](measure/focus%20measurement) |
 | 2.1 | Pixel explorer |  |
-| 2.2 | Colour channels and the alien filter | [photo-effects/color-channels](photo-effects/color-channels) |
-| 2.3 | Hue shift | [photo-effects/hue-shift](photo-effects/hue-shift) |
-| 2.4 | Jpeg quality and file size | [camera-measurements/jpeg-compression](camera-measurements/jpeg-compression) |
-| 2.5 | Adjustment level L1: manual | [auto-enhance/manual-adjustment](auto-enhance/manual-adjustment) |
-| 3.1 | Frames per second | [camera-measurements/frame-rate](camera-measurements/frame-rate) |
-| 3.2 | Boomerang | [photo-effects/boomerang](photo-effects/boomerang) |
-| 3.3 | Slow motion and time lapse | [photo-effects/slow-motion-and-time-lapse](photo-effects/slow-motion-and-time-lapse) |
-| 3.4 | Streaming bandwidth | [camera-measurements/streaming-bandwidth](camera-measurements/streaming-bandwidth) |
+| 2.2 | Colour channels and the alien filter | [filters/color channels](filters/color%20channels) |
+| 2.3 | Hue shift | [filters/hue shift](filters/hue%20shift) |
+| 2.4 | Jpeg quality and file size | [measure/jpeg compression](measure/jpeg%20compression) |
+| 2.5 | Adjustment level L1: manual | [automate/manual adjustment](automate/manual%20adjustment) |
+| 3.1 | Frames per second | [measure/frame rate](measure/frame%20rate) |
+| 3.2 | Boomerang | [filters/boomerang](filters/boomerang) |
+| 3.3 | Slow motion and time lapse | [filters/slow motion and time lapse](filters/slow%20motion%20and%20time%20lapse) |
+| 3.4 | Streaming bandwidth | [measure/streaming bandwidth](measure/streaming%20bandwidth) |
 | | **OpenCV** | |
-| 4.1 | The booth frame | [photo-effects/booth-frame](photo-effects/booth-frame) |
-| 4.2 | 3, 2, 1 and capture | [photo-effects/countdown-capture](photo-effects/countdown-capture) |
-| 4.3 | The photo strip | [photo-effects/photo-strip](photo-effects/photo-strip) |
-| 5.1 | Colour pop | [photo-effects/color-pop](photo-effects/color-pop) |
+| 4.1 | The booth frame | [filters/booth frame](filters/booth%20frame) |
+| 4.2 | 3, 2, 1 and capture | [filters/countdown capture](filters/countdown%20capture) |
+| 4.3 | The photo strip | [filters/photo strip](filters/photo%20strip) |
+| 5.1 | Colour pop | [filters/color pop](filters/color%20pop) |
 | 5.2 | Green screen |  |
-| 5.3 | The invisibility cloak | [photo-effects/invisibility-cloak](photo-effects/invisibility-cloak) |
-| 6.1 | Blur and sharpen | [photo-effects/blur-and-sharpen](photo-effects/blur-and-sharpen) |
-| 6.2 | Cartoon and pencil sketch | [photo-effects/cartoon-and-sketch](photo-effects/cartoon-and-sketch) |
-| 6.3 | Vintage vignette and film grain | [photo-effects/vintage-filter](photo-effects/vintage-filter) |
-| 6.4 | Adjustment level L2: automatic | [auto-enhance/auto-fix](auto-enhance/auto-fix) |
-| 6.5 | Adjustment level L3: smart low light | [auto-enhance/low-light-boost](auto-enhance/low-light-boost) |
-| 7.1 | Count the candies | [opencv-tracking/candy-counter](opencv-tracking/candy-counter) |
-| 7.2 | The shape naming game | [opencv-tracking/shape-naming-game](opencv-tracking/shape-naming-game) |
-| 7.3 | The ar marker card | [opencv-tracking/ar-marker-card](opencv-tracking/ar-marker-card) |
-| 8.1 | Motion alarm | [opencv-tracking/motion-alarm](opencv-tracking/motion-alarm) |
-| 8.2 | Count people crossing a line | [opencv-tracking/line-crossing-counter](opencv-tracking/line-crossing-counter) |
-| 8.3 | Ghost trails | [opencv-tracking/ghost-trails](opencv-tracking/ghost-trails) |
-| 8.4 | The air painter | [opencv-tracking/air-painter](opencv-tracking/air-painter) |
-| 9.1 | Document scanner | [opencv-tracking/document-scanner](opencv-tracking/document-scanner) |
-| 9.2 | Your photo on a billboard | [opencv-tracking/photo-on-a-billboard](opencv-tracking/photo-on-a-billboard) |
+| 5.3 | The invisibility cloak | [filters/invisibility cloak](filters/invisibility%20cloak) |
+| 6.1 | Blur and sharpen | [filters/blur and sharpen](filters/blur%20and%20sharpen) |
+| 6.2 | Cartoon and pencil sketch | [filters/cartoon and sketch](filters/cartoon%20and%20sketch) |
+| 6.3 | Vintage vignette and film grain | [filters/vintage filter](filters/vintage%20filter) |
+| 6.4 | Adjustment level L2: automatic | [automate/auto fix](automate/auto%20fix) |
+| 6.5 | Adjustment level L3: smart low light | [automate/low light boost](automate/low%20light%20boost) |
+| 7.1 | Count the candies | [measure/candy counter](measure/candy%20counter) |
+| 7.2 | The shape naming game | [measure/shape naming game](measure/shape%20naming%20game) |
+| 7.3 | The ar marker card | [filters/ar marker card](filters/ar%20marker%20card) |
+| 8.1 | Motion alarm | [automate/motion alarm](automate/motion%20alarm) |
+| 8.2 | Count people crossing a line | [measure/line crossing counter](measure/line%20crossing%20counter) |
+| 8.3 | Ghost trails | [filters/ghost trails](filters/ghost%20trails) |
+| 8.4 | The air painter | [filters/air painter](filters/air%20painter) |
+| 9.1 | Document scanner | [measure/document scanner](measure/document%20scanner) |
+| 9.2 | Your photo on a billboard | [filters/photo on a billboard](filters/photo%20on%20a%20billboard) |
 | 9.3 | Find the logo |  |
 | | **AI and Machine Vision** | |
-| 10.1 | What is it | [face-body-ai/what-is-it](face-body-ai/what-is-it) |
-| 10.2 | Confidence and mistakes | [face-body-ai/confidence-and-mistakes](face-body-ai/confidence-and-mistakes) |
-| 11.1 | Auto framing | [face-body-ai/auto-framing](face-body-ai/auto-framing) |
-| 11.2 | Face stickers | [face-body-ai/face-stickers](face-body-ai/face-stickers) |
-| 11.3 | Adjustment level L3: face-aware exposure | [auto-enhance/face-aware-exposure](auto-enhance/face-aware-exposure) |
-| 11.4 | The prop detector | [face-body-ai/prop-detector](face-body-ai/prop-detector) |
+| 10.1 | What is it | [ai/what is it](ai/what%20is%20it) |
+| 10.2 | Confidence and mistakes | [ai/confidence and mistakes](ai/confidence%20and%20mistakes) |
+| 11.1 | Auto framing | [automate/auto framing](automate/auto%20framing) |
+| 11.2 | Face stickers | [filters/face stickers](filters/face%20stickers) |
+| 11.3 | Adjustment level L3: face-aware exposure | [automate/face aware exposure](automate/face%20aware%20exposure) |
+| 11.4 | The prop detector | [ai/prop detector](ai/prop%20detector) |
 | 11.5 | Virtual background and portrait blur |  |
 | 11.6 | Pose skeleton |  |
-| 11.7 | The gesture shutter | [face-body-ai/gesture-shutter](face-body-ai/gesture-shutter) |
+| 11.7 | The gesture shutter | [automate/gesture shutter](automate/gesture%20shutter) |
 | 12.1 | Who is in the booth |  |
-| 12.2 | The smile shutter | [face-body-ai/smile-shutter](face-body-ai/smile-shutter) |
-| 12.3 | The booth's brain | [face-body-ai/booth-brain](face-body-ai/booth-brain) |
-| 13.1 | Ask the ai about your photo | [local-ai-assistant/ask-about-a-photo](local-ai-assistant/ask-about-a-photo) |
-| 13.2 | Captions and hashtags | [local-ai-assistant/captions-and-hashtags](local-ai-assistant/captions-and-hashtags) |
-| 13.3 | Adjustment level L4: the AI picks the filter | [auto-enhance/ai-picks-filter](auto-enhance/ai-picks-filter) |
-| 14.1 | The booth assistant | [local-ai-assistant/text-command-assistant](local-ai-assistant/text-command-assistant) |
-| 14.2 | Your booth as an mcp server | [local-ai-assistant/mcp-server](local-ai-assistant/mcp-server) |
+| 12.2 | The smile shutter | [automate/smile shutter](automate/smile%20shutter) |
+| 12.3 | The booth's brain | [booth/booth brain](booth/booth%20brain) |
+| 13.1 | Ask the ai about your photo | [ai/ask about a photo](ai/ask%20about%20a%20photo) |
+| 13.2 | Captions and hashtags | [ai/captions and hashtags](ai/captions%20and%20hashtags) |
+| 13.3 | Adjustment level L4: the AI picks the filter | [automate/ai picks filter](automate/ai%20picks%20filter) |
+| 14.1 | The booth assistant | [automate/text command assistant](automate/text%20command%20assistant) |
+| 14.2 | Your booth as an mcp server | [ai/mcp server](ai/mcp%20server) |
 | 15.1 | Local or cloud |  |
 | 16.1 | The dance-o-meter |  |
 | 16.2 | The jump counter |  |
-| 16.3 | Blink and smile counter | [face-body-ai/blink-and-smile-counter](face-body-ai/blink-and-smile-counter) |
+| 16.3 | Blink and smile counter | [automate/blink and smile counter](automate/blink%20and%20smile%20counter) |
 | | **Machine Learning** | |
-| 17.1 | Collect labelled poses | [pose-learning/pose-data-collection](pose-learning/pose-data-collection) |
-| 17.2 | Look at the data | [pose-learning/pose-data-analysis](pose-learning/pose-data-analysis) |
-| 18.1 | A k nn pose classifier | [pose-learning/knn-pose-classifier](pose-learning/knn-pose-classifier) |
-| 18.2 | A decision tree you can read | [pose-learning/decision-tree-classifier](pose-learning/decision-tree-classifier) |
-| 18.3 | Adjustment level L5: the booth learns your style | [auto-enhance/learned-style](auto-enhance/learned-style) |
-| 19.1 | The confusion matrix | [pose-learning/confusion-matrix](pose-learning/confusion-matrix) |
-| 19.2 | Test on a friend | [pose-learning/new-person-testing](pose-learning/new-person-testing) |
-| 19.3 | Does it work in all lighting | [pose-learning/lighting-test](pose-learning/lighting-test) |
+| 17.1 | Collect labelled poses | [ai/pose data collection](ai/pose%20data%20collection) |
+| 17.2 | Look at the data | [ai/pose data analysis](ai/pose%20data%20analysis) |
+| 18.1 | A k nn pose classifier | [ai/knn pose classifier](ai/knn%20pose%20classifier) |
+| 18.2 | A decision tree you can read | [ai/decision tree classifier](ai/decision%20tree%20classifier) |
+| 18.3 | Adjustment level L5: the booth learns your style | [automate/learned style](automate/learned%20style) |
+| 19.1 | The confusion matrix | [ai/confusion matrix](ai/confusion%20matrix) |
+| 19.2 | Test on a friend | [ai/new person testing](ai/new%20person%20testing) |
+| 19.3 | Does it work in all lighting | [ai/lighting test](ai/lighting%20test) |
 | 20.1 | Embeddings and look alikes |  |
 | 20.2 | Teach the booth new props |  |
-| 21.1 | A network against k nn | [pose-learning/neural-network-vs-knn](pose-learning/neural-network-vs-knn) |
-| 21.2 | Air digits | [pose-learning/air-digit-recognition](pose-learning/air-digit-recognition) |
+| 21.1 | A network against k nn | [ai/neural network vs knn](ai/neural%20network%20vs%20knn) |
+| 21.2 | Air digits | [ai/air digit recognition](ai/air%20digit%20recognition) |
 | 22.1 | The ai teacher |  |
-| 23.1 | Speed against picture size | [ai-photo-booth/speed-vs-picture-size](ai-photo-booth/speed-vs-picture-size) |
-| 23.2 | Export to onnx | [ai-photo-booth/onnx-export](ai-photo-booth/onnx-export) |
-| 23.3 | Quantization | [ai-photo-booth/model-quantization](ai-photo-booth/model-quantization) |
+| 23.1 | Speed against picture size | [measure/speed vs picture size](measure/speed%20vs%20picture%20size) |
+| 23.2 | Export to onnx | [ai/onnx export](ai/onnx%20export) |
+| 23.3 | Quantization | [ai/model quantization](ai/model%20quantization) |
 | | **Complete Systems** | |
 | 24.1 | Button buzzer and flash |  |
 | 24.2 | A camera that follows your face |  |
 | 24.3 | Two senses pir sensor and camera |  |
-| 25.1 | The gallery with qr codes | [ai-photo-booth/qr-code-gallery](ai-photo-booth/qr-code-gallery) |
-| 25.2 | Booth statistics over MQTT | [ai-photo-booth/booth-statistics](ai-photo-booth/booth-statistics) |
-| 26.1 | A walk through the booth's brain | [ai-photo-booth/booth-state-logic](ai-photo-booth/booth-state-logic) |
-| 26.2 | Test 100 visits | [ai-photo-booth/reliability-testing](ai-photo-booth/reliability-testing) |
-| Project 26 | Complete AI photo booth | [ai-photo-booth](ai-photo-booth) |
+| 25.1 | The gallery with qr codes | [booth/qr code gallery](booth/qr%20code%20gallery) |
+| 25.2 | Booth statistics over MQTT | [booth/booth statistics](booth/booth%20statistics) |
+| 26.1 | A walk through the booth's brain | [booth/booth state logic](booth/booth%20state%20logic) |
+| 26.2 | Test 100 visits | [booth/reliability testing](booth/reliability%20testing) |
+| Project 26 | Complete AI photo booth | [apps/ai photo booth](apps/ai%20photo%20booth) |

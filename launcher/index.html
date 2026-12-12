@@ -57,7 +57,7 @@ main{max-width:1280px;margin:0 auto;padding:22px}
     <iframe id="st-frame" title="Camera view and controls" hidden></iframe>
     <pre id="st-log" hidden></pre>
   </section>
-  <div class="filters" id="filters" role="group" aria-label="Filter by topic"></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter by theme"></div>
   <div class="grid" id="grid"></div>
 </main>
 <script>
@@ -67,9 +67,10 @@ const api = (p, body) => fetch(p, body ? {method: 'POST', body: JSON.stringify(b
 
 api('/api/projects').then(d => {
   P = d;
-  const topics = ['All', ...new Set(P.map(p => p.topic))];
+  const NAMES = {filters: 'Filters', measure: 'Measure', automate: 'Automate', ai: 'AI', booth: 'Booth'};
+  const topics = ['All', ...new Set(P.map(p => NAMES[p.theme]))];
   $('filters').innerHTML = topics.map((t, i) => `<button type="button" data-t="${t}" aria-pressed="${i === 0}">${t}</button>`).join('');
-  $('grid').innerHTML = P.map((p, i) => `<button class="c" type="button" data-i="${i}" data-t="${p.topic}"><small>${p.topic}</small><h3>${p.title}</h3><p>${p.one || ''}</p><span class="go">Run</span></button>`).join('');
+  $('grid').innerHTML = P.map((p, i) => `<button class="c" type="button" data-i="${i}" data-t="${NAMES[p.theme]}"><small>${NAMES[p.theme]} &middot; ${p.level}</small><h3>${p.title}</h3><p>${p.one || ''}</p><span class="go">Run</span></button>`).join('');
   poll();
 });
 

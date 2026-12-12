@@ -3,7 +3,7 @@
     python launcher.py                 # then open http://<pi-address>:8000
     python launcher.py --app-args "--source recording.mp4"   # feed a file, no camera
 
-Start the camera server first (see a topic README). One mini project runs at a time.
+Start the camera server first (see the main README). One mini project runs at a time.
 """
 import argparse, json, os, shlex, signal, socket, subprocess, sys, threading, time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -46,15 +46,14 @@ def stop():
 
 def start(folder, extra):
     proj = BY_FOLDER[folder]
-    topic = folder.split("/")[0]
     cmd = shlex.split(proj["run"])
     cmd[0] = sys.executable
-    # the run line is relative to the topic folder, so run it from there
+    # the run line is relative to the repo root, so run it from there
     env = dict(os.environ, PYTHONUNBUFFERED="1")
     with lock:
         stop()
         state["log"] = []
-        state["proc"] = subprocess.Popen(cmd + extra, cwd=os.path.join(ROOT, topic), env=env,
+        state["proc"] = subprocess.Popen(cmd + extra, cwd=ROOT, env=env,
                                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         state["folder"] = folder
         threading.Thread(target=pump, args=(state["proc"],), daemon=True).start()
