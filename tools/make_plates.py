@@ -37,7 +37,7 @@ IDS = [
 
 MAX_LINES = 9
 MAX_CHARS = 58
-W, H = 1200, 900
+W, H = 1200, 1500
 MARGIN = 72
 BG = (0x1C, 0x1A, 0x17)
 BORDER = (0x3A, 0x36, 0x2F)
@@ -45,7 +45,7 @@ TITLE_COLOR = (0xEF, 0xEC, 0xE6)
 BODY_COLOR = (0xD3, 0xCF, 0xC4)
 ACCENT = (0xFF, 0x5A, 0x36)
 
-TITLE_FONT = ImageFont.truetype(r"C:/Windows/Fonts/arial.ttf", 60)
+TITLE_FONT = ImageFont.truetype(r"C:/Windows/Fonts/arial.ttf", 64)
 CONSOLA = r"C:/Windows/Fonts/consola.ttf"
 
 
@@ -214,17 +214,20 @@ def fit_line(
 def pick_body_font(
     draw: ImageDraw.ImageDraw, lines: list[str], max_w: float
 ) -> tuple[ImageFont.FreeTypeFont, int]:
-    for size in range(44, 33, -1):
+    for size in range(44, 29, -1):
         font = ImageFont.truetype(CONSOLA, size)
         if all(text_width(draw, line, font) <= max_w for line in lines):
             return font, size
-    return ImageFont.truetype(CONSOLA, 34), 34
+    return ImageFont.truetype(CONSOLA, 30), 30
 
 
 def render_plate(title: str, body: list[str], dest: Path) -> None:
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
     draw.rectangle([0, 0, W - 1, H - 1], outline=BORDER, width=2)
+
+    # Content stays in the top 70%; bottom 30% left empty for card title overlay.
+    y_limit = int(H * 0.70)
 
     x = MARGIN
     max_w = float(W - 2 * MARGIN)
@@ -239,6 +242,8 @@ def render_plate(title: str, body: list[str], dest: Path) -> None:
     y = line_y + 4 + 28
     step = int(round(size * 1.45))
     for line in body:
+        if y + step > y_limit:
+            break
         fitted = fit_line(draw, line, body_font, max_w)
         draw.text((x, y), fitted, font=body_font, fill=BODY_COLOR)
         y += step

@@ -5,66 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pi Computer Vision and AI</title>
 <meta name="description" content="64 mini projects on a Raspberry Pi 5, in five themes: filters, measuring, automation, AI and a photo booth.">
+<link rel="preload" href="fonts/Anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body class="no-js">
-<nav class="nav" aria-label="Site"><div class="in"><a class="brand" href="./">Pi Vision</a><a href="filters/">Filters</a><a href="measure/">Measure</a><a href="automate/">Automate</a><a href="ai/">AI</a><a href="booth/">Booth</a><a href="textbook/">Textbook</a><a class="gh" href="https://github.com/DagaVedant/pi-computer-vision-and-ai">GitHub</a></div></nav>
-<header class="hero" id="top">
-  <h1 class="rv">Pi Computer Vision and AI</h1>
-  <p class="lede rv" style="--d:60ms">64 mini projects built on a Raspberry Pi 5, in five themes.</p>
-  <p class="hero-link rv" style="--d:120ms"><a href="#themes">See the themes</a></p>
-</header>
+<nav class="nav" id="top" aria-label="Site"><div class="in"><a class="brand" href="./">PI VISION</a><a href="filters/">Filters</a><a href="measure/">Measure</a><a href="automate/">Automate</a><a href="ai/">AI</a><a href="booth/">Booth</a><a href="textbook/">Textbook</a><a class="gh" href="https://github.com/DagaVedant/pi-computer-vision-and-ai">GitHub</a></div></nav>
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="hero-track">
+    <div class="hero-stage">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-overlay">
+        <h1>PI COMPUTER VISION AND AI</h1>
+        <p class="hero-static-line">64 mini projects on a Raspberry Pi 5.</p>
+        <p class="hero-caption" id="hero-caption" aria-live="polite"></p>
+        <p class="hero-link"><a href="#themes">See the themes</a></p>
+      </div>
+      <div class="hero-label" id="hero-label" aria-hidden="true">Camera cable</div>
+      <div class="hero-rail" aria-hidden="true"><span class="hero-rail-fill" id="hero-rail-fill"></span></div>
+    </div>
+  </div>
+</section>
 
 <main>
 <section class="themes" id="themes" aria-label="Themes">
   <a class="theme-row rv" href="filters/" style="--d:0ms">
     <div class="theme-row-head">
       <h2>Filters</h2>
-      <div class="theme-row-meta">
-        <p>Change how the picture looks.</p>
-        <span class="frames">17 frames</span>
-      </div>
+      <span class="frames">17</span>
     </div>
+    <p class="theme-row-tag">Change how the picture looks.</p>
     <div class="strip" aria-hidden="true"><span class="strip-shot" style="--i:0"><img src="media/blur-and-sharpen.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:1"><img src="media/boomerang.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:2"><img src="media/booth-frame.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:3"><img src="media/cartoon-and-sketch.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:4"><img src="media/color-channels.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:5"><img src="media/color-pop.jpg" alt="" loading="lazy"></span></div>
   </a>
   <a class="theme-row rv" href="measure/" style="--d:60ms">
     <div class="theme-row-head">
       <h2>Measure</h2>
-      <div class="theme-row-meta">
-        <p>Measure what the camera sees.</p>
-        <span class="frames">13 frames</span>
-      </div>
+      <span class="frames">13</span>
     </div>
+    <p class="theme-row-tag">Measure what the camera sees.</p>
     <div class="strip" aria-hidden="true"><span class="strip-shot" style="--i:0"><img src="media/brightness-meter.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:1"><img src="media/exposure-and-gain.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:2"><img src="media/focus-measurement.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:3"><img src="media/frame-rate.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:4"><img src="media/jpeg-compression.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:5"><img src="media/night-mode.jpg" alt="" loading="lazy"></span></div>
   </a>
   <a class="theme-row rv" href="automate/" style="--d:120ms">
     <div class="theme-row-head">
       <h2>Automate</h2>
-      <div class="theme-row-meta">
-        <p>Let the camera decide.</p>
-        <span class="frames">12 frames</span>
-      </div>
+      <span class="frames">12</span>
     </div>
+    <p class="theme-row-tag">Let the camera decide.</p>
     <div class="strip" aria-hidden="true"><span class="strip-shot" style="--i:0"><img src="media/motion-alarm.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:1"><img src="media/auto-framing.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:2"><img src="media/blink-and-smile-counter.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:3"><img src="media/gesture-shutter.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:4"><img src="media/smile-shutter.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:5"><img src="media/ai-picks-filter.jpg" alt="" loading="lazy"></span></div>
   </a>
   <a class="theme-row rv" href="ai/" style="--d:180ms">
     <div class="theme-row-head">
       <h2>AI</h2>
-      <div class="theme-row-meta">
-        <p>Teach it, then test it.</p>
-        <span class="frames">17 frames</span>
-      </div>
+      <span class="frames">17</span>
     </div>
+    <p class="theme-row-tag">Teach it, then test it.</p>
     <div class="strip" aria-hidden="true"><span class="strip-shot" style="--i:0"><img src="media/confidence-and-mistakes.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:1"><img src="media/prop-detector.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:2"><img src="media/what-is-it.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:3"><img src="media/air-digit-recognition.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:4"><img src="media/confusion-matrix.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:5"><img src="media/decision-tree-classifier.jpg" alt="" loading="lazy"></span></div>
   </a>
   <a class="theme-row rv" href="booth/" style="--d:240ms">
     <div class="theme-row-head">
       <h2>Booth</h2>
-      <div class="theme-row-meta">
-        <p>The finished photo booth.</p>
-        <span class="frames">5 frames</span>
-      </div>
+      <span class="frames">5</span>
     </div>
+    <p class="theme-row-tag">The finished photo booth.</p>
     <div class="strip" aria-hidden="true"><span class="strip-shot" style="--i:0"><img src="media/booth-brain.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:1"><img src="media/booth-state-logic.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:2"><img src="media/booth-statistics.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:3"><img src="media/qr-code-gallery.jpg" alt="" loading="lazy"></span><span class="strip-shot" style="--i:4"><img src="media/reliability-testing.jpg" alt="" loading="lazy"></span></div>
   </a>
 </section>
@@ -72,7 +74,7 @@
 <section class="band" id="run" aria-label="Run it">
   <h2 class="rv">Run any project from one menu.</h2>
   <p class="rv" style="--d:60ms">Each project runs from a single command and shows its picture in a browser. One more command opens a menu that runs any of them.</p>
-  <pre class="cmd rv" style="--d:120ms"><code>python3 launcher.py</code></pre>
+  <pre class="cmd rv" style="--d:120ms"><code><span class="dot" aria-hidden="true"></span>python3 launcher.py</code></pre>
 </section>
 </main>
 
@@ -86,5 +88,6 @@
 <div class="base"><p>Copyright &copy; 2026 Vedant.</p></div>
 </div></footer>
 <script src="app.js"></script>
+<script type="module" src="hero.js"></script>
 </body>
 </html>

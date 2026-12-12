@@ -49,8 +49,8 @@ def nav(base, current):
         f'<a href="{page_url(base, t[0])}"{" aria-current=page" if current == t[0] else ""}>{t[1]}</a>'
         for t in THEMES)
     tb = f'<a href="{base}textbook/"{" aria-current=page" if current == "textbook" else ""}>Textbook</a>'
-    return (f'<nav class="nav" aria-label="Site"><div class="in">'
-            f'<a class="brand" href="{base or "./"}">Pi Vision</a>'
+    return (f'<nav class="nav" id="top" aria-label="Site"><div class="in">'
+            f'<a class="brand" href="{base or "./"}">PI VISION</a>'
             f'{links}{tb}<a class="gh" href="{REPO}">GitHub</a></div></nav>')
 
 
@@ -67,7 +67,7 @@ def footer(base):
 </div></footer>"""
 
 
-def head(title, desc, base):
+def head(title, desc, base, extra=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -75,8 +75,9 @@ def head(title, desc, base):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="preload" href="{base}fonts/Anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}style.css">
-</head>
+{extra}</head>
 <body class="no-js">
 """
 
@@ -114,22 +115,31 @@ def home():
         rows.append(f"""  <a class="theme-row rv" href="{key}/" style="--d:{delay}ms">
     <div class="theme-row-head">
       <h2>{e(name)}</h2>
-      <div class="theme-row-meta">
-        <p>{e(tag)}</p>
-        <span class="frames">{n} frames</span>
-      </div>
+      <span class="frames">{n}</span>
     </div>
+    <p class="theme-row-tag">{e(tag)}</p>
     <div class="strip" aria-hidden="true">{home_strip(key)}</div>
   </a>""")
     return (head("Pi Computer Vision and AI",
                  "64 mini projects on a Raspberry Pi 5, in five themes: filters, measuring, automation, AI and a photo booth.",
-                 "")
+                 "",
+                 '<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>\n')
             + nav("", "home") + f"""
-<header class="hero" id="top">
-  <h1 class="rv">Pi Computer Vision and AI</h1>
-  <p class="lede rv" style="--d:60ms">64 mini projects built on a Raspberry Pi 5, in five themes.</p>
-  <p class="hero-link rv" style="--d:120ms"><a href="#themes">See the themes</a></p>
-</header>
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="hero-track">
+    <div class="hero-stage">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-overlay">
+        <h1>PI COMPUTER VISION AND AI</h1>
+        <p class="hero-static-line">64 mini projects on a Raspberry Pi 5.</p>
+        <p class="hero-caption" id="hero-caption" aria-live="polite"></p>
+        <p class="hero-link"><a href="#themes">See the themes</a></p>
+      </div>
+      <div class="hero-label" id="hero-label" aria-hidden="true">Camera cable</div>
+      <div class="hero-rail" aria-hidden="true"><span class="hero-rail-fill" id="hero-rail-fill"></span></div>
+    </div>
+  </div>
+</section>
 
 <main>
 <section class="themes" id="themes" aria-label="Themes">
@@ -139,30 +149,37 @@ def home():
 <section class="band" id="run" aria-label="Run it">
   <h2 class="rv">Run any project from one menu.</h2>
   <p class="rv" style="--d:60ms">Each project runs from a single command and shows its picture in a browser. One more command opens a menu that runs any of them.</p>
-  <pre class="cmd rv" style="--d:120ms"><code>python3 launcher.py</code></pre>
+  <pre class="cmd rv" style="--d:120ms"><code><span class="dot" aria-hidden="true"></span>python3 launcher.py</code></pre>
 </section>
 </main>
 
-""" + footer("") + tail(""))
+""" + footer("") + tail("", '<script type="module" src="hero.js"></script>\n'))
 
 
 def card(p, base, index):
-    media = ""
-    if p.get("media"):
-        m = base + p["media"]
-        media = (f'<div class="th"><img src="{e(m)}" alt="" loading="lazy">'
-                 f'<span class="cap">Open on GitHub</span></div>')
-    else:
-        media = '<div class="th th-empty"><span class="cap">Open on GitHub</span></div>'
     one = p.get("one") or p["intro"]
     hay = f'{p["title"]} {one} {p["intro"]}'.lower()
     lv = LEVELS.index(p["level"]) + 1
+    fn = frame_label(index + 1)
+    if p.get("media"):
+        m = base + p["media"]
+        shot = f'<img src="{e(m)}" alt="" loading="lazy">'
+        empty = ""
+    else:
+        shot = ""
+        empty = " th-empty"
+    media = (f'<div class="th{empty}">'
+             f'<div class="th-media">{shot}'
+             f'<span class="scrim" aria-hidden="true"></span>'
+             f'<span class="fn">{fn}</span>'
+             f'<span class="open" aria-hidden="true">OPEN -></span>'
+             f'</div>'
+             f'<h2>{e(p["title"])}</h2>'
+             f'</div>')
     return (f'<a class="gt rv" href="{e(p["url"])}" data-level="{p["level"]}" data-hay="{e(hay)}" '
             f'style="--d:{min((index % 6) * 60, 300)}ms">'
             f'{media}'
             f'<div class="bd">'
-            f'<span class="fn">{frame_label(index + 1)}</span>'
-            f'<h2>{e(p["title"])}</h2>'
             f'<p>{e(one)}</p>'
             f'<span class="lv" data-n="{lv}"><i></i><i></i><i></i><b>{p["level"]}</b></span>'
             f'</div></a>')
@@ -251,7 +268,7 @@ def textbook():
             + nav("../", "textbook") + f"""
 <header class="theme-head" id="top">
   <p class="eyebrow rv">See, Think, Learn AI</p>
-  <h1 class="rv" style="--d:60ms">Built from the textbook labs.</h1>
+  <h1 class="rv page-title" style="--d:60ms">Built from the textbook labs.</h1>
   <p class="sub rv" style="--d:120ms">Every lab in order. Where I built a mini project from it, the link goes to its folder on GitHub.</p>
 </header>
 <main><section class="tb" aria-label="Labs">
