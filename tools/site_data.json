@@ -445,7 +445,7 @@
    "It prints a table with the time and the fps for every combination."
   ],
   "result": "These times only measure the processing of the pictures on the Pi, not the camera. A small picture with no extra work is very fast, while a heavy blur on a big picture is the slowest. | Size and work | ms per picture | Up to fps | |---|---|---| | 320 x 240, none | 1.2 | 867 | | 320 x 240, blur | 2.5 | 394 | | 320 x 240, heavy blur | 8.0 | 126 | | 640 x 480, none | 1.9 | 517 | | 640 x 480, blur | 4.1 | 246 | | 640 x 480, heavy blur | 17.9 | 56 | | 1280 x 960, none | 2.6 | 378 | | 1280 x 960, blur | 12.1 | 83 | | 1280 x 960, heavy blur | 74.8 | 13 |",
-  "media": null,
+  "media": "media/frame-rate.jpg",
   "video": false,
   "run": "python3 \"measure/frame rate/code/main.py\"",
   "thumb": null,
@@ -533,7 +533,7 @@
    "The result is the network data rate that the stream would need."
   ],
   "result": "Size and quality change the data rate a lot. The biggest picture at quality 90 needs 35.52 Mbit/s at 30 fps, while 640 x 480 at quality 70 needs only 7.34 Mbit/s. The program also prints a tip: 640 x 480 at quality 70 is a good booth preview, and the photo itself can be saved at full size. | Size | Quality | KB per picture | Mbit/s at 15 fps | Mbit/s at 30 fps | |---|---|---|---|---| | 320 x 240 | 90 | 20.2 | 2.48 | 4.97 | | 320 x 240 | 70 | 11.1 | 1.36 | 2.73 | | 320 x 240 | 40 | 7.5 | 0.92 | 1.83 | | 640 x 480 | 90 | 55.9 | 6.87 | 13.74 | | 640 x 480 | 70 | 29.9 | 3.67 | 7.34 | | 640 x 480 | 40 | 19.8 | 2.44 | 4.88 | | 1280 x 960 | 90 | 144.5 | 17.76 | 35.52 | | 1280 x 960 | 70 | 84.7 | 10.41 | 20.82 | | 1280 x 960 | 40 | 55.4 | 6.81 | 13.62 |",
-  "media": null,
+  "media": "media/streaming-bandwidth.jpg",
   "video": false,
   "run": "python3 \"measure/streaming bandwidth/code/main.py\"",
   "thumb": null,
@@ -554,7 +554,7 @@
    "The counted outlines are drawn on the picture in their colour, and the numbers are written at the top."
   ],
   "result": "I ran it on the supplied test picture, not on my own candy. It counted red 5, yellow 4, green 3 and blue 6, a total of 18.",
-  "media": null,
+  "media": "media/candy-counter.jpg",
   "video": false,
   "run": "python3 \"measure/candy counter/code/main.py\"",
   "thumb": null,
@@ -575,7 +575,7 @@
    "An adaptive threshold gives the straightened page a clean black and white scanned look."
   ],
   "result": "I ran it on a drawn test page that is not in this repo. With my own page held in the room it picked up 7 corners instead of 4, because the bright wall merged with the page.",
-  "media": null,
+  "media": "media/document-scanner.jpg",
   "video": false,
   "run": "python3 \"measure/document scanner/code/main.py\"",
   "thumb": null,
@@ -596,7 +596,7 @@
    "If that centre moved from one side of the line to the other, the down or up count goes up."
   ],
   "result": "I ran it on the supplied test video, not on me. It counted 3 crossings down and 2 crossings up.",
-  "media": null,
+  "media": "media/line-crossing-counter.jpg",
   "video": false,
   "run": "python3 \"measure/line crossing counter/code/main.py\"",
   "thumb": null,
@@ -618,7 +618,7 @@
    "The name is written above each shape."
   ],
   "result": "I ran it on a drawn test picture that is not in this repo. I also tried a printed page held in front of the camera: it named the hexagon but called other things 7 or 10 corners.",
-  "media": null,
+  "media": "media/shape-naming-game.jpg",
   "video": false,
   "run": "python3 \"measure/shape naming game/code/main.py\"",
   "thumb": null,
@@ -639,7 +639,7 @@
    "The program counts how many people were found at each size."
   ],
   "result": "| Size | Time per Picture | Pictures per Second | People Found | |---|---|---|---| | 160 | 32 ms | 31.4 | 3 | | 320 | 88 ms | 11.4 | 4 | | 480 | 183 ms | 5.5 | 3 | | 640 | 297 ms | 3.4 | 4 | Size 320 found as many people as size 640 and was more than three times faster.",
-  "media": null,
+  "media": "media/speed-vs-picture-size.jpg",
   "video": false,
   "run": "python3 \"measure/speed vs picture size/code/main.py\" --source your_clip.mp4 --test",
   "thumb": null,
@@ -902,7 +902,7 @@
    "The program runs those calls, one after another, and prints what each one did."
   ],
   "result": "I ran three built-in requests with the qwen2.5:3b model on the Pi in Ollama. The second request did not ask for a photo, but the AI took one anyway. The tools only change the booth settings; the saved picture itself is not altered. The background and filter choices matched all three requests.",
-  "media": null,
+  "media": "media/text-command-assistant.jpg",
   "video": false,
   "run": "python3 \"automate/text command assistant/code/main.py\"",
   "thumb": null,
@@ -1013,7 +1013,7 @@
    "It also prints how many test examples of each pose were named correctly."
   ],
   "result": "| Pose | Correct | Percent | |---|---|---| | dab | 20 of 20 | 100 % | | heart | 18 of 20 | 90 % | | superhero | 20 of 20 | 100 % | | t_pose | 20 of 20 | 100 % | | victory | 17 of 20 | 85 % | Four poses were named correctly every time. The only mistakes were heart and victory confusing each other: 2 hearts were called victory and 3 victories were called heart.",
-  "media": null,
+  "media": "media/confusion-matrix.jpg",
   "video": false,
   "run": "python3 \"ai/confusion matrix/code/main.py\" --test",
   "thumb": null,
@@ -1036,7 +1036,7 @@
    "It prints how often the tree is correct on the test examples, and then the full list of rules."
   ],
   "result": "The tree is correct on 98.0 % of the test examples. With only three questions deep, it uses the wrist positions to sort all five poses, which shows that the poses differ enough for a computer to separate them.",
-  "media": null,
+  "media": "media/decision-tree-classifier.jpg",
   "video": false,
   "run": "python3 \"ai/decision tree classifier/code/main.py\" --test",
   "thumb": null,
@@ -1057,7 +1057,7 @@
    "It writes the winning pose and its share of the votes on the picture."
   ],
   "result": "I ran it with the example data and picture that came with the project. It named the T pose in all 90 pictures.",
-  "media": null,
+  "media": "media/knn-pose-classifier.jpg",
   "video": false,
   "run": "python3 \"ai/knn pose classifier/code/main.py\" --source your_clip.mp4 --test",
   "thumb": null,
@@ -1122,7 +1122,7 @@
    "Finally it trains on the same part of my examples plus half of the friend's, and is tested on the friend's other half."
   ],
   "result": "The 100 % is on examples from the same person, which is the easy case. On a different person the score drops to 69 %, and training on both people's examples together brings it back up to 95 %.",
-  "media": null,
+  "media": "media/new-person-testing.jpg",
   "video": false,
   "run": "python3 \"ai/new person testing/code/main.py\" --test",
   "thumb": null,
@@ -1166,7 +1166,7 @@
    "At the end it counts the examples of each pose."
   ],
   "result": "I ran it in test mode on the pictures that came with the project, so the poses are not mine. The three saved examples have nearly the same numbers, so their labels do not describe three different poses. This run only shows that saving works.",
-  "media": null,
+  "media": "media/pose-data-collection.jpg",
   "video": false,
   "run": "python3 \"ai/pose data collection/code/main.py\" --source your_clip.mp4 --test",
   "thumb": null,
@@ -1232,7 +1232,7 @@
    "In a test, the program runs the server in the background and acts as its own client."
   ],
   "result": "The server offers all three tools. The test calls each one over HTTP, and the booth answers correctly every time: the background changes to space, one photo is taken, and the status reports both.",
-  "media": null,
+  "media": "media/mcp-server.jpg",
   "video": false,
   "run": "python3 \"ai/mcp server/code/main.py\" --test",
   "thumb": null,
@@ -1254,7 +1254,7 @@
    "The program times each model and compares its best guess with the original's."
   ],
   "result": "| Model | Size | Time per photo | |---|---|---| | yolo11n-cls.onnx | 11.3 MB | 9.3 ms | | yolo11n-cls-int8.onnx | 3.0 MB | 8.8 ms | The 8-bit copy is about four times smaller and just as fast. On all four photos the small model kept the original's answer in its top 5, and on three photos the best guess was exactly the same.",
-  "media": null,
+  "media": "media/model-quantization.jpg",
   "video": false,
   "run": "python3 \"ai/model quantization/code/main.py\" --test",
   "thumb": null,
@@ -1276,7 +1276,7 @@
    "The exported model's answers are compared with scikit-learn's for every example."
   ],
   "result": "The exported model gives exactly the same answers as the original on all 200 poses, and a single prediction takes about 0.02 ms with ONNX Runtime instead of about 0.26 ms with scikit-learn. The whole model file is only 3.3 KB.",
-  "media": null,
+  "media": "media/onnx-export.jpg",
   "video": false,
   "run": "python3 \"ai/onnx export/code/main.py\" --test",
   "thumb": null,
@@ -1322,7 +1322,7 @@
    "Only the seconds where something changes get printed."
   ],
   "result": "The visit lasts 40 seconds. The booth senses the visitor, takes one photo after the countdown, and returns to IDLE after the visitor leaves.",
-  "media": null,
+  "media": "media/booth-state-logic.jpg",
   "video": false,
   "run": "python3 \"booth/booth state logic/code/main.py\" --test",
   "thumb": null,
@@ -1344,7 +1344,7 @@
    "It is also subscribed to that topic, so it can see its own messages come back."
   ],
   "result": "I ran it on a recording of me, 450 pictures in test mode. A Mosquitto broker ran in Docker on the Pi, reachable only from the Pi itself. In test mode the program presses the take photo button on its own, so the photo count is not from real presses. All 15 published messages came back to itself.",
-  "media": null,
+  "media": "media/booth-statistics.jpg",
   "video": false,
   "run": "python3 \"booth/booth statistics/code/main.py\"",
   "thumb": null,
@@ -1366,7 +1366,7 @@
    "Scanning the code on a phone opens the photo in a browser, ready to save."
   ],
   "result": "The test run put the three example photos that came with the project (not in this repo) into the gallery. When the program reads one QR code back, it gives the web address of the newest photo, so the code works.",
-  "media": null,
+  "media": "media/qr-code-gallery.jpg",
   "video": false,
   "run": "python3 \"booth/qr code gallery/code/main.py\"",
   "thumb": null,
@@ -1388,7 +1388,7 @@
    "It also checks that the booth returns to IDLE after everybody leaves."
   ],
   "result": "All 100 visits followed the rules. The booth took 356 photos and never broke a rule in any visit.",
-  "media": null,
+  "media": "media/reliability-testing.jpg",
   "video": false,
   "run": "python3 \"booth/reliability testing/code/main.py\" --test",
   "thumb": null,
