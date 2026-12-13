@@ -1,6 +1,6 @@
 # Pi Computer Vision and AI
 
-64 mini projects I built on a Raspberry Pi 5 with its camera. Each one is a small program that changes, measures, tracks or recognises what the camera sees, and shows its picture in a browser.
+64 mini projects I built on a Raspberry Pi 5 with its camera.
 
 Browse them on the [website](https://dagavedant.github.io/pi-computer-vision-and-ai/), one page per theme. [TEXTBOOK.md](TEXTBOOK.md) links each project to the textbook lab it came from.
 
@@ -33,7 +33,3 @@ python3 launcher.py       # in another, then open http://<pi-address>:8000
 ```
 
 To try it without a camera, add `--app-args "--source some-video.mp4"`.
-
-## Website
-
-The site in `site/` is built by `python tools/build_site.py` and published with GitHub Pages.
