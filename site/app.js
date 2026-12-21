@@ -17,14 +17,12 @@
   const grid = document.getElementById('grid');
   if (grid && !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     let active = null;
-    let timer = 0;
     const place = () => {
       if (!active) return;
       active.card.style.setProperty('--dx', `${innerWidth / 2 - (active.cx - scrollX)}px`);
       active.card.style.setProperty('--dy', `${innerHeight / 2 - (active.cy - scrollY)}px`);
     };
     const close = () => {
-      clearTimeout(timer);
       if (!active) return;
       active.card.classList.remove('is-peek');
       active.card.style.removeProperty('--dx');
@@ -33,12 +31,9 @@
       grid.classList.remove('has-peek');
       active = null;
     };
-    const open = (cell, force) => {
-      clearTimeout(timer);
-      if (active) {
-        if (!force || active.cell === cell) return;
-        close();
-      }
+    const open = (cell) => {
+      if (active && active.cell === cell) return;
+      close();
       const card = cell.querySelector('.gt');
       if (!card) return;
       const r = card.getBoundingClientRect();
@@ -48,22 +43,22 @@
       place();
       card.classList.add('is-peek');
     };
-    const settle = (cell) => {
-      if (!active || active.cell !== cell) return;
-      clearTimeout(timer);
-      timer = setTimeout(close, 350);
-    };
     grid.querySelectorAll('.cell').forEach(cell => {
       const card = cell.querySelector('.gt');
       if (!card) return;
+      // Only the card under the cursor opens. Leaving it resets at once.
       cell.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(cell); });
-      cell.addEventListener('pointerleave', () => settle(cell));
-      card.addEventListener('pointerenter', () => clearTimeout(timer));
-      card.addEventListener('pointerleave', () => settle(cell));
-      card.addEventListener('focus', () => open(cell, true));
-      card.addEventListener('blur', () => settle(cell));
+      cell.addEventListener('pointerleave', close);
+      card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && active && active.cell === cell) open(cell); });
+      card.addEventListener('pointerleave', close);
+      card.addEventListener('focus', () => open(cell));
+      card.addEventListener('blur', close);
+      cell.addEventListener('click', e => {
+        if (e.target.closest('.gt')) return;
+        close();
+        location.href = card.href;
+      });
     });
-    // Scrolling or moving away resets the card at once, so the page stays scrollable.
     addEventListener('wheel', close, { passive: true });
     addEventListener('scroll', close, { passive: true });
     addEventListener('resize', place);
