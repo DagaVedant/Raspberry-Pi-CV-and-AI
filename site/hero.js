@@ -1,24 +1,10 @@
 import * as THREE from "three";
 import { GLTFLoader } from "./vendor/addons/GLTFLoader.js";
 
-const PHOTOS = [
-  "media/face-stickers.jpg",
-  "media/smile-shutter.jpg",
-  "media/gesture-shutter.jpg",
-  "media/blink-and-smile-counter.jpg",
-];
-
-const CAPTIONS = [
-  "Assemble the kit",
-  "Camera cable seated",
-  "See what it sees",
-  "Vision on the Pi",
-];
-
 // Scene units match the CAD: 1 unit = 1 cm = 10 mm (Pi 5 board ~8.5 x 5.6).
-const RIBBON_W = 1.1;
-const RIBBON_T = 0.025;
-const MM = 0.1;
+// 22-pin Pi 5 camera FFC is about 1.5 cm wide and 0.2 mm thick.
+const RIBBON_W = 1.48;
+const RIBBON_T = 0.02;
 
 function hasWebGL() {
   try {
@@ -59,52 +45,64 @@ function parseNodeColor(name) {
   if (hx.length !== 6) return null;
   const n = parseInt(hx, 16);
   if (Number.isNaN(n)) return null;
-  return new THREE.Color(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
+  // CAD node names hold sRGB hex colours; convert them to the linear render space.
+  return new THREE.Color().setRGB(
+    ((n >> 16) & 255) / 255,
+    ((n >> 8) & 255) / 255,
+    (n & 255) / 255,
+    THREE.SRGBColorSpace
+  );
 }
 
 function materialForColor(col) {
   const r = col.r;
   const g = col.g;
   const b = col.b;
-  const neutral =
-    Math.abs(r - g) < 0.05 && Math.abs(g - b) < 0.05 && Math.abs(r - b) < 0.05;
-  const silver = neutral && r > 0.55;
-  const gold = r > 0.8 && g > 0.65 && b < 0.35;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const neutral = max - min < 0.04;
+  const luma = colorLuma(col);
+  const gold = r > 0.6 && g > 0.42 && b < 0.35 && r > b * 1.6;
   if (gold) {
     return new THREE.MeshStandardMaterial({
       color: col,
-      roughness: 0.26,
+      roughness: 0.24,
       metalness: 1,
+      envMapIntensity: 1.2,
       vertexColors: false,
     });
   }
-  if (silver) {
+  if (neutral && max > 0.1 && max <= 0.82) {
     return new THREE.MeshStandardMaterial({
       color: col,
-      roughness: 0.28,
-      metalness: 0.9,
+      roughness: 0.38,
+      metalness: 0.88,
+      envMapIntensity: 1.15,
       vertexColors: false,
     });
   }
-  const dark = colorLuma(col) < 0.2;
-  return new THREE.MeshPhysicalMaterial({
-    color: col,
-    roughness: dark ? 0.45 : 0.38,
-    metalness: 0.05,
-    clearcoat: dark ? 0 : 0.3,
-    clearcoatRoughness: 0.4,
+  const greenPcb = g > r * 1.15 && g > b * 1.15;
+  const dark = luma < 0.045;
+  // The CAD uses very dark solder-mask greens; lift them to the real Pi board green.
+  const base = col.clone();
+  if (greenPcb) base.multiplyScalar(clamp(0.16 / Math.max(0.012, g), 1.5, 16));
+  return new THREE.MeshStandardMaterial({
+    color: base,
+    roughness: dark ? 0.5 : greenPcb ? 0.48 : 0.44,
+    metalness: 0.03,
+    envMapIntensity: 0.9,
     vertexColors: false,
   });
 }
 
-function convertGltfMaterials(root) {
+function convertGltfMaterials(root, shadows) {
   root.traverse((obj) => {
     if (!obj.isMesh) return;
     const named = parseNodeColor(obj.name) || parseNodeColor(obj.parent && obj.parent.name);
     let col = named ? named.clone() : null;
     if (!col && obj.geometry && obj.geometry.getAttribute("color")) {
       const c = obj.geometry.getAttribute("color");
-      col = new THREE.Color(c.getX(0), c.getY(0), c.getZ(0));
+      col = new THREE.Color().setRGB(c.getX(0), c.getY(0), c.getZ(0), THREE.SRGBColorSpace);
     }
     if (!col && obj.material && obj.material.color) col = obj.material.color.clone();
     if (!col) col = new THREE.Color(0.5, 0.5, 0.5);
@@ -116,8 +114,8 @@ function convertGltfMaterials(root) {
       obj.material.dispose();
     }
     obj.material = next;
-    obj.castShadow = false;
-    obj.receiveShadow = false;
+    obj.castShadow = !!shadows;
+    obj.receiveShadow = !!shadows;
   });
 }
 
@@ -309,84 +307,10 @@ function prepareModel(scene, phone) {
   const box = new THREE.Box3().setFromObject(wrap);
   const center = box.getCenter(new THREE.Vector3());
   model.position.sub(center);
-  convertGltfMaterials(wrap);
+  convertGltfMaterials(wrap, !phone);
   if (phone) hideTinyMeshes(wrap, 40);
   wrap.updateMatrixWorld(true);
   return wrap;
-}
-
-function makeScreenTexture() {
-  const c = document.createElement("canvas");
-  c.width = 512;
-  c.height = 320;
-  const g = c.getContext("2d");
-  g.fillStyle = "#111";
-  g.fillRect(0, 0, c.width, c.height);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return { canvas: c, ctx: g, texture: tex, images: [], ready: 0 };
-}
-
-function loadPhotos(screen) {
-  PHOTOS.forEach((src) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => {
-      screen.images.push(img);
-      screen.ready++;
-    };
-    img.onerror = () => {
-      screen.ready++;
-    };
-    img.src = src;
-  });
-}
-
-function drawScreenFrame(screen, progress) {
-  const { canvas: c, ctx: g, images, texture } = screen;
-  const w = c.width;
-  const h = c.height;
-  g.fillStyle = "#0d0d0d";
-  g.fillRect(0, 0, w, h);
-  if (!images.length) {
-    texture.needsUpdate = true;
-    return;
-  }
-  const idx = Math.min(images.length - 1, Math.floor(progress * images.length * 0.999));
-  const img = images[idx];
-  const local = (progress * images.length) % 1;
-  const block = Math.max(1, Math.floor(lerp(24, 1, smoothstep(0.15, 1, local))));
-  const reveal = smoothstep(0, 0.85, local);
-
-  const iw = img.naturalWidth || img.width;
-  const ih = img.naturalHeight || img.height;
-  const scale = Math.max(w / iw, h / ih);
-  const dw = iw * scale;
-  const dh = ih * scale;
-  const ox = (w - dw) / 2;
-  const oy = (h - dh) / 2;
-
-  const tmp = document.createElement("canvas");
-  tmp.width = w;
-  tmp.height = h;
-  const tg = tmp.getContext("2d");
-  tg.drawImage(img, ox, oy, dw, dh);
-
-  const visibleH = Math.floor(h * reveal);
-  for (let y = 0; y < visibleH; y += block) {
-    const sliceH = Math.min(block, visibleH - y);
-    const jitter = block > 2 ? ((y * 17) % block) - block / 2 : 0;
-    const srcY = clamp(Math.floor(y + jitter * (1 - local)), 0, h - 1);
-    g.drawImage(tmp, 0, srcY, w, sliceH, 0, y, w, sliceH);
-  }
-  if (reveal < 1) {
-    g.fillStyle = "rgba(243,154,46,0.65)";
-    g.fillRect(0, visibleH - 2, w, 2);
-  }
-  g.fillStyle = "rgba(0,0,0,0.18)";
-  for (let y = 0; y < visibleH; y += 3) g.fillRect(0, y, w, 1);
-  texture.needsUpdate = true;
 }
 
 const _rp = new THREE.Vector3();
@@ -466,98 +390,104 @@ function makeRibbonGeometry(curve, width, thickness, segments, wave) {
 }
 
 function makeRibbonMaterial() {
+  // Real Pi 5 camera FFC: warm white flex, fine copper traces, steel contacts and a blue stiffener at each end.
   const c = document.createElement("canvas");
-  c.width = 64;
-  c.height = 256;
+  c.width = 256;
+  c.height = 1024;
   const g = c.getContext("2d");
-  const grad = g.createLinearGradient(0, 0, 64, 0);
-  grad.addColorStop(0, "#f0d2a8");
-  grad.addColorStop(0.5, "#d9a05b");
-  grad.addColorStop(1, "#c47830");
-  g.fillStyle = grad;
-  g.fillRect(0, 0, 64, 256);
-  g.fillStyle = "#a86828";
-  for (let i = 0; i < 16; i++) {
-    g.fillRect(4 + (i % 2) * 28, 8 + i * 14, 20, 4);
+  const w = c.width;
+  const h = c.height;
+  const body = g.createLinearGradient(0, 0, w, 0);
+  body.addColorStop(0, "#d6d2c0");
+  body.addColorStop(0.12, "#f2efe2");
+  body.addColorStop(0.5, "#fbf9f0");
+  body.addColorStop(0.88, "#efebde");
+  body.addColorStop(1, "#d0ccba");
+  g.fillStyle = body;
+  g.fillRect(0, 0, w, h);
+  const traces = 22;
+  const margin = w * 0.09;
+  const span = w - margin * 2;
+  for (let i = 0; i < traces; i++) {
+    const x = margin + (i / (traces - 1)) * span;
+    g.fillStyle = i % 2 ? "rgba(170,158,132,0.5)" : "rgba(255,255,255,0.45)";
+    g.fillRect(x - 1, 0, 2, h);
   }
-  g.fillStyle = "#2a2a2a";
-  g.fillRect(0, 0, 64, 10);
-  g.fillRect(0, 246, 64, 10);
+  const tab = 112;
+  const tip = 44;
+  for (const top of [true, false]) {
+    // blue stiffener band
+    const bgrad = g.createLinearGradient(0, 0, 0, h);
+    bgrad.addColorStop(0, "#1b4f8f");
+    bgrad.addColorStop(1, "#2a66ad");
+    g.fillStyle = bgrad;
+    g.fillRect(0, top ? tip : h - tab, w, tab - tip);
+    // exposed metal contact fingers at the tip
+    g.fillStyle = "#c9ccd0";
+    g.fillRect(0, top ? 0 : h - tip, w, tip);
+    g.fillStyle = "#8f959c";
+    for (let i = 0; i < 24; i++) {
+      const fx = 14 + (i / 23) * (w - 28);
+      g.fillRect(fx - 2, top ? 2 : h - tip + 2, 3, tip - 4);
+    }
+    g.fillStyle = "rgba(255,255,255,0.28)";
+    g.fillRect(0, top ? tip : h - tip, w, 2);
+  }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = THREE.ClampToEdgeWrapping;
   tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.anisotropy = 8;
   return new THREE.MeshStandardMaterial({
     map: tex,
     color: 0xffffff,
-    roughness: 0.5,
-    metalness: 0.04,
+    roughness: 0.55,
+    metalness: 0.02,
+    envMapIntensity: 0.6,
     side: THREE.DoubleSide,
   });
-}
-
-function buildDisplay(screen) {
-  const g = new THREE.Group();
-  g.name = "display";
-  const bezel = new THREE.MeshStandardMaterial({ color: 0x0a0a0a, roughness: 0.6, metalness: 0.15 });
-  const stand = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.5, metalness: 0.2 });
-
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(70 * MM, 48 * MM, 3 * MM), bezel);
-  g.add(frame);
-
-  const panel = new THREE.Mesh(
-    new THREE.PlaneGeometry(62 * MM, 40 * MM),
-    new THREE.MeshStandardMaterial({
-      map: screen.texture,
-      roughness: 0.3,
-      metalness: 0.02,
-      emissive: new THREE.Color(0xffffff),
-      emissiveMap: screen.texture,
-      emissiveIntensity: 0.55,
-    })
-  );
-  panel.position.z = 1.6 * MM;
-  g.add(panel);
-
-  const neck = new THREE.Mesh(new THREE.BoxGeometry(8 * MM, 18 * MM, 4 * MM), stand);
-  neck.position.y = -33 * MM;
-  g.add(neck);
-  const base = new THREE.Mesh(new THREE.BoxGeometry(36 * MM, 3 * MM, 18 * MM), stand);
-  base.position.y = -43 * MM;
-  g.add(base);
-
-  g.userData.panelMat = panel.material;
-  // Local bounds of the screen (frame, neck and base), in metres before scale.
-  g.userData.localBox = new THREE.Box3(
-    new THREE.Vector3(-0.35, -0.445, -0.09),
-    new THREE.Vector3(0.35, 0.24, 0.09)
-  );
-  return g;
 }
 
 function makeEnvMap(renderer) {
   try {
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
-    const top = new THREE.Mesh(
-      new THREE.SphereGeometry(4, 24, 16),
-      new THREE.MeshBasicMaterial({ color: 0xe8eef4, side: THREE.BackSide })
+    const c = document.createElement("canvas");
+    c.width = 64;
+    c.height = 256;
+    const g = c.getContext("2d");
+    const grad = g.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0, "#ffffff");
+    grad.addColorStop(0.45, "#f2f5f0");
+    grad.addColorStop(0.62, "#c9d6cb");
+    grad.addColorStop(1, "#7f9888");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 64, 256);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    envScene.add(
+      new THREE.Mesh(
+        new THREE.SphereGeometry(10, 32, 24),
+        new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide })
+      )
     );
-    envScene.add(top);
-    envScene.add(new THREE.AmbientLight(0xffffff, 0.8));
-    const warm = new THREE.Mesh(
-      new THREE.SphereGeometry(0.6, 12, 12),
-      new THREE.MeshBasicMaterial({ color: 0xf39a2e })
-    );
-    warm.position.set(2.2, 1.4, -1.5);
-    envScene.add(warm);
-    const cool = new THREE.Mesh(
-      new THREE.SphereGeometry(0.9, 12, 12),
-      new THREE.MeshBasicMaterial({ color: 0xd8efe2 })
-    );
-    cool.position.set(-2.0, -0.8, 1.8);
-    envScene.add(cool);
-    const rt = pmrem.fromScene(envScene, 0.04, 0.1, 8);
+    const softbox = (bw, bh, rgb, x, y, z) => {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(bw, bh),
+        new THREE.MeshBasicMaterial({
+          color: new THREE.Color().setRGB(rgb[0], rgb[1], rgb[2]),
+          side: THREE.DoubleSide,
+        })
+      );
+      m.position.set(x, y, z);
+      m.lookAt(0, 0, 0);
+      envScene.add(m);
+    };
+    softbox(12, 7, [2.4, 2.3, 2.1], 3, 8, 4);
+    softbox(5, 8, [2.4, 1.15, 0.35], -9, 2, 3);
+    softbox(4, 6, [0.4, 1.5, 1.0], 8, 1, -7);
+    softbox(10, 4, [1.0, 1.05, 1.0], 0, -7, 1);
+    const rt = pmrem.fromScene(envScene, 0.035, 0.1, 100);
     pmrem.dispose();
     return rt.texture;
   } catch (_) {
@@ -591,9 +521,6 @@ function start() {
   }
 
   const canvas = document.getElementById("hero-canvas");
-  const captionEl = document.getElementById("hero-caption");
-  const labelEl = document.getElementById("hero-label");
-  const railFill = document.getElementById("hero-rail-fill");
   const track = hero.querySelector(".hero-track");
   const stage = hero.querySelector(".hero-stage");
   if (!canvas || !track || !stage) {
@@ -628,7 +555,9 @@ function start() {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.1;
+  renderer.toneMappingExposure = 1.18;
+  renderer.shadowMap.enabled = !phone;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const maxDpr = phone ? 1.25 : 1.5;
 
   const scene = new THREE.Scene();
@@ -638,26 +567,34 @@ function start() {
   const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 400);
   camera.position.set(12, 16, 32);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.28));
-  const key = new THREE.DirectionalLight(0xfff2e4, 1.55);
-  key.position.set(40, 60, 50);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.42));
+  const key = new THREE.DirectionalLight(0xfff4e6, 2.0);
+  key.position.set(30, 46, 40);
+  if (!phone) {
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.left = -15;
+    key.shadow.camera.right = 15;
+    key.shadow.camera.top = 15;
+    key.shadow.camera.bottom = -15;
+    key.shadow.camera.near = 1;
+    key.shadow.camera.far = 140;
+    key.shadow.bias = -0.0006;
+    key.shadow.normalBias = 0.025;
+  }
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xe8f0ff, 0.55);
-  fill.position.set(-30, 25, 40);
+  const fill = new THREE.DirectionalLight(0xe9f1ff, 0.8);
+  fill.position.set(-28, 22, 34);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0x7cc7a4, 0.9);
-  rim.position.set(-45, 18, -35);
+  const rim = new THREE.DirectionalLight(0x7cc7a4, 0.8);
+  rim.position.set(-35, 15, -30);
   scene.add(rim);
+  const warm = new THREE.DirectionalLight(0xf39a2e, 0.4);
+  warm.position.set(18, -12, -24);
+  scene.add(warm);
 
   const root = new THREE.Group();
   scene.add(root);
-
-  const screen = makeScreenTexture();
-  loadPhotos(screen);
-  const display = buildDisplay(screen);
-  display.scale.setScalar(0.001);
-  display.visible = false;
-  root.add(display);
 
   let pi = null;
   let camMod = null;
@@ -666,17 +603,12 @@ function start() {
   let ribbonCurve = null;
   let ribbonIndexCount = 0;
   let latch = null;
-  let lensRing = null;
-  const pulses = [];
   let built = false;
   let loadFailed = false;
 
   const piRest = new THREE.Vector3(0, 0, 0);
   const camRest = new THREE.Vector3(0.15, 0.55, 8.6);
   const camHover = new THREE.Vector3(1.0, 2.2, 14.5);
-  const dispRest = new THREE.Vector3(-9.2, 1.0, 1.2);
-  const dispStart = new THREE.Vector3(-11.7, 2.2, 2.7);
-  display.position.copy(dispRest);
 
   const ribbonSegs = detail ? 64 : 32;
 
@@ -685,10 +617,20 @@ function start() {
   }
 
   function ribbonEndpoints() {
-    const a = camMod.localToWorld(camMod.userData.port.clone());
+    // Camera connector sits under its PCB edge, so the ribbon must slide flat out of the slot first.
+    const aWorld = camMod.localToWorld(camMod.userData.port.clone());
+    const aOutWorld = camMod.localToWorld(
+      camMod.userData.port.clone().add(camMod.userData.opening)
+    );
+    const aDirWorld = aOutWorld.sub(aWorld).normalize();
     const b = pi.localToWorld(pi.userData.camPort.clone());
-    root.worldToLocal(a);
     root.worldToLocal(b);
+    const a = root.worldToLocal(aWorld.clone());
+    if (aDirWorld.lengthSq() < 1e-6) aDirWorld.set(0, 0, -1);
+    const aDir = root
+      .worldToLocal(aWorld.clone().add(aDirWorld))
+      .sub(a)
+      .normalize();
     // Gentle S-curve, with both ends kept at connector height.
     const delta = b.clone().sub(a);
     const len = Math.max(1, delta.length());
@@ -696,7 +638,7 @@ function start() {
     if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
     side.normalize().multiplyScalar(len * 0.08);
     const lift = Math.min(0.28, len * 0.04);
-    const baseY = Math.max(a.y, b.y);
+    const baseY = Math.max(a.y + 0.06, b.y);
     const mid1 = a
       .clone()
       .lerp(b, 0.28)
@@ -709,10 +651,18 @@ function start() {
       .sub(side.clone().multiplyScalar(0.6));
     mid1.y = Math.max(mid1.y, baseY + 0.04);
     mid2.y = Math.max(mid2.y, baseY + 0.03);
-    // Push both ends a little into the connector housings so they seat cleanly.
-    const aSeat = a.clone().add(a.clone().sub(mid1).normalize().multiplyScalar(0.14));
-    const bSeat = b.clone().add(b.clone().sub(mid2).normalize().multiplyScalar(0.14));
-    return new THREE.CatmullRomCurve3([aSeat, mid1, mid2, bSeat], false, "catmullrom", 0.25);
+    // Short straight lead out of the camera slot, then the curve.
+    const aLead = a.clone().addScaledVector(aDir, 0.45);
+    aLead.y = a.y;
+    // Seat each end inside its connector housing (camera slot is shallow, Pi port is deeper).
+    const aSeat = a.clone().addScaledVector(aDir, -0.06);
+    const bSeat = b.clone().add(b.clone().sub(mid2).normalize().multiplyScalar(0.16));
+    return new THREE.CatmullRomCurve3(
+      [aSeat, aLead, mid1, mid2, bSeat],
+      false,
+      "catmullrom",
+      0.25
+    );
   }
 
   const ribbonWave = { amp: 0, phase: 0 };
@@ -746,7 +696,7 @@ function start() {
     // thin latch bar (added after phone decimation so it stays visible)
     latch = new THREE.Mesh(
       new THREE.BoxGeometry(1.7, 0.07, 0.32),
-      new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.5, metalness: 0.1 })
+      new THREE.MeshStandardMaterial({ color: 0x2b1c12, roughness: 0.5, metalness: 0.08 })
     );
     const latchWorld = (piConn.latchAt || piConn.port).clone();
     latchWorld.y += 0.14;
@@ -755,33 +705,6 @@ function start() {
     pi.add(latch);
     pi.userData.lock = latch;
     latch.userData.openPos = latch.position.clone();
-
-    // lens ring pulse: small dark metal barrel near module center (skip huge meshes)
-    let ring = null;
-    let ringScore = Infinity;
-    const camBox = new THREE.Box3().setFromObject(camMod);
-    const camCenter = camBox.getCenter(new THREE.Vector3());
-    camMod.traverse((obj) => {
-      if (!obj.isMesh || !obj.geometry) return;
-      const col = parseNodeColor(obj.name);
-      if (!col || colorLuma(col) > 0.55) return;
-      const pos = obj.geometry.getAttribute("position");
-      if (!pos || pos.count > 8000) return;
-      const box = new THREE.Box3().setFromObject(obj);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
-      if (Math.max(size.x, size.y, size.z) > 1.6) return;
-      const score = center.distanceTo(camCenter) + (isDarkish(col) ? 0 : 0.5);
-      if (score < ringScore) {
-        ringScore = score;
-        ring = obj;
-      }
-    });
-    if (ring) {
-      lensRing = ring;
-      lensRing.material.emissive = new THREE.Color(0x000000);
-      lensRing.userData.baseEmissive = 0;
-    }
 
     // Rest camera faces board connector (+Z); ~9 cm cable run in scene units.
     camRest.set(0.15, 0.55, 8.6);
@@ -795,20 +718,6 @@ function start() {
     root.add(ribbon);
     ribbonIndexCount = ribbonGeo.index.count;
     ribbonGeo.setDrawRange(0, 0);
-
-    const pulseMat = new THREE.MeshStandardMaterial({
-      color: 0x7cc7a4,
-      emissive: 0x7cc7a4,
-      emissiveIntensity: 1.2,
-      roughness: 0.4,
-      metalness: 0.1,
-    });
-    for (let i = 0; i < 5; i++) {
-      const m = new THREE.Mesh(new THREE.SphereGeometry(1.2 * MM, 8, 8), pulseMat);
-      m.visible = false;
-      root.add(m);
-      pulses.push(m);
-    }
 
     built = true;
     if (typeof window !== "undefined") {
@@ -828,8 +737,6 @@ function start() {
   let scrolling = false;
   let scrollTimer = 0;
   let visible = true;
-  let lastCaption = -1;
-  let lastScreenP = -1;
   let lastHead = -1;
   let idleT = 0;
 
@@ -853,8 +760,6 @@ function start() {
   }
 
   const _box = new THREE.Box3();
-  const _tmpBox = new THREE.Box3();
-  const _tmpCenter = new THREE.Vector3();
   const _sphere = new THREE.Sphere();
   const _center = new THREE.Vector3();
   const _proj = new THREE.Vector3();
@@ -924,23 +829,7 @@ function start() {
     _box.getCenter(_center);
 
     const aspect = Math.max(0.05, camera.aspect);
-    let radius = Math.max(0.4, _sphere.radius);
-
-    if (p >= 0.52 && display.visible && display.scale.x > 0.15) {
-      _tmpBox.makeEmpty();
-      expandWorldBox(_tmpBox, pi, pi.userData.localBox);
-      expandWorldBox(_tmpBox, display, display.userData.localBox);
-      expandWorldBox(_tmpBox, camMod, camMod.userData.localBox);
-      _tmpBox.getBoundingSphere(_sphere);
-      _tmpBox.getCenter(_center);
-      radius = Math.max(0.4, _sphere.radius);
-      _box.copy(_tmpBox);
-      if (p >= 0.75) {
-        display.userData.localBox.getCenter(_tmpCenter).applyMatrix4(display.matrixWorld);
-        _center.lerp(_tmpCenter, 0.45);
-        radius *= 0.9;
-      }
-    }
+    const radius = Math.max(0.4, _sphere.radius);
 
     const w = stage.clientWidth || 1;
     const h = stage.clientHeight || 1;
@@ -1069,16 +958,6 @@ function start() {
     camera.updateMatrixWorld();
   }
 
-  function setCaption(i) {
-    if (i === lastCaption || !captionEl) return;
-    lastCaption = i;
-    captionEl.classList.remove("is-on");
-    window.setTimeout(() => {
-      captionEl.textContent = CAPTIONS[i] || "";
-      captionEl.classList.add("is-on");
-    }, 120);
-  }
-
   function applyScroll(p, dt) {
     if (!built) return;
     idleT += dt;
@@ -1136,61 +1015,35 @@ function start() {
       latch.position.z = latch.userData.openPos.z + flip * 0.08;
     }
 
-    // p0.52-0.76 pulse, data, face board, display
-    const c = phaseLocal(p, 0.52, 0.76);
-    const ec = smoothstep(0, 1, c);
-    if (lensRing && lensRing.material) {
-      const pulse = Math.sin(smoothstep(0.05, 0.45, c) * Math.PI);
-      lensRing.material.emissive.setRGB(pulse * 0.49, pulse * 0.78, pulse * 0.64);
-      lensRing.material.emissiveIntensity = lerp(0, 1.4, pulse);
-      const s = 1 + pulse * 0.08;
-      lensRing.scale.set(s, s, s);
-    }
-
-    if (c > 0) {
-      pi.rotation.y = lerp(0.15, 0.05, ec);
+    // p0.52-1: showcase the real Pi and camera, joined by the cable.
+    const settle = smoothstep(0, 1, phaseLocal(p, 0.52, 0.72));
+    if (p >= 0.52) {
+      pi.rotation.x = 0;
       pi.rotation.z = 0;
+      pi.rotation.y = lerp(0.15, 0.05, settle);
       camMod.rotation.x = 0;
-      camMod.rotation.y = lerp(-Math.PI / 2, -Math.PI / 2 + 0.25, ec);
+      camMod.rotation.y = lerp(-Math.PI / 2, -Math.PI / 2 + 0.22, settle);
+      camMod.rotation.z = 0;
     }
 
-    if (c > 0.02) {
-      display.visible = true;
-      const ds = lerp(0.001, 1, smoothstep(0.04, 0.5, c));
-      display.scale.setScalar(ds);
-      display.position.lerpVectors(dispStart, dispRest, smoothstep(0.05, 0.85, c));
-      display.position.y += floatY * 0.5;
-      display.rotation.y = lerp(-0.4, 0.18, ec);
-    } else {
-      display.visible = false;
-      display.scale.setScalar(0.001);
-    }
-
-    // p0.76-1 decode + 180deg orbit
-    const d = phaseLocal(p, 0.76, 1);
-    const ed = smoothstep(0, 1, d);
-    if (d > 0 && Math.abs(d - lastScreenP) > 0.008) {
-      lastScreenP = d;
-      drawScreenFrame(screen, d);
-    }
-
-    root.rotation.x = lerp(0.9, 0.55, smoothstep(0.5, 0.76, p));
-    if (scene.environmentRotation) scene.environmentRotation.y = p * 1.6;
-    key.position.x = 40 - p * 70;
-    root.rotation.y = lerp(0, Math.PI, ed);
-    root.position.y = floatY * (1 - ed * 0.5);
+    const orbit = smoothstep(0, 1, phaseLocal(p, 0.52, 1));
+    root.rotation.x = lerp(0.9, 0.6, smoothstep(0.5, 0.76, p));
+    if (scene.environmentRotation) scene.environmentRotation.y = p * 1.2;
+    key.position.x = 30 - p * 36;
+    root.rotation.y = lerp(0, Math.PI * 0.85, orbit);
+    root.position.y = floatY * (1 - orbit * 0.5);
 
     // Refresh world matrices FIRST, so the ribbon uses this frame's positions.
     root.updateMatrixWorld(true);
 
     // Cable: same mesh, points moved in place. Ripple ends before the cable seats.
-    ribbonWave.amp = 0.12 * (1 - smoothstep(0.4, 1, eb));
+    ribbonWave.amp = 0.1 * (1 - smoothstep(0.4, 1, eb));
     ribbonWave.phase = p * 24;
-    if (p >= 0.28 && p <= 0.78) updateRibbonGeometry();
+    if (p >= 0.28) updateRibbonGeometry();
     const drawCount = Math.floor(ribbonIndexCount * (p < 0.28 ? 0 : eb));
     ribbon.geometry.setDrawRange(0, drawCount);
 
-    // Headline fades in once the display is up.
+    // Headline fades in once the kit is assembled.
     headFade = smoothstep(0.8, 0.96, p);
     if (Math.abs(headFade - lastHead) > 0.01) {
       lastHead = headFade;
@@ -1201,45 +1054,10 @@ function start() {
     camMod.visible = true;
     pi.visible = true;
     const subjects = [pi, camMod];
-    if (eb > 0.15 && p < 0.58 && ribbon) subjects.push(ribbon);
-    if (display.visible && display.scale.x > 0.15) subjects.push(display);
-    frameSubjects(subjects, p, ea, ed, floatY);
+    if (p >= 0.28 && p < 0.58 && ribbon) subjects.push(ribbon);
+    frameSubjects(subjects, p, ea, orbit, floatY);
     camera.updateMatrixWorld(true);
     camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
-
-    const showPulses = c > 0.12 && c < 0.95 && ribbonCurve;
-    for (let i = 0; i < pulses.length; i++) {
-      const m = pulses[i];
-      if (!showPulses) {
-        m.visible = false;
-        continue;
-      }
-      const u = (c * 1.6 + i / pulses.length) % 1;
-      m.position.copy(ribbonCurve.getPointAt(u));
-      m.visible = true;
-      m.scale.setScalar(0.8 + 0.4 * Math.sin((u + idleT) * 8));
-    }
-
-    if (labelEl) {
-      if (b > 0.2 && b < 1.02 && p < 0.56 && ribbonCurve) {
-        labelEl.classList.add("is-on");
-        const mid = ribbonCurve.getPointAt(0.5).clone();
-        root.localToWorld(mid);
-        mid.project(camera);
-        const sx = (mid.x * 0.5 + 0.5) * stage.clientWidth;
-        const sy = (-mid.y * 0.5 + 0.5) * stage.clientHeight;
-        labelEl.style.left = `${clamp(sx, 12, stage.clientWidth - 100)}px`;
-        labelEl.style.top = `${clamp(sy, 12, stage.clientHeight - 24)}px`;
-      } else {
-        labelEl.classList.remove("is-on");
-      }
-      const txt = b > 0.86 ? "Click" : "Camera cable";
-      if (labelEl.textContent !== txt) labelEl.textContent = txt;
-    }
-
-    if (railFill) railFill.style.height = `${(p * 100).toFixed(1)}%`;
-    const capIdx = p < 0.28 ? 0 : p < 0.52 ? 1 : p < 0.76 ? 2 : 3;
-    setCaption(capIdx);
   }
 
   function onScroll() {

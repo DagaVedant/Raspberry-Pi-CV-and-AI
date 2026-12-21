@@ -103,7 +103,6 @@ def home():
       <h2>{e(name)}</h2>
       <span class="frames">{n}</span>
     </div>
-    <p class="theme-row-tag">{e(tag)}</p>
     <div class="strip" aria-hidden="true">{home_strip(key)}</div>
   </a>""")
     return (head("Pi Computer Vision and AI",
@@ -117,12 +116,8 @@ def home():
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-overlay">
         <h1>PI COMPUTER VISION AND AI</h1>
-        <p class="hero-static-line">64 mini projects on a Raspberry Pi 5.</p>
-        <p class="hero-caption" id="hero-caption" aria-live="polite"></p>
         <p class="hero-link"><a href="#themes">See the themes</a></p>
       </div>
-      <div class="hero-label" id="hero-label" aria-hidden="true">Camera cable</div>
-      <div class="hero-rail" aria-hidden="true"><span class="hero-rail-fill" id="hero-rail-fill"></span></div>
     </div>
   </div>
 </section>
@@ -134,7 +129,6 @@ def home():
 
 <section class="band" id="run" aria-label="Run it">
   <h2 class="rv">Run any project from one menu.</h2>
-  <p class="rv" style="--d:60ms">Each project runs from a single command and shows its picture in a browser. One more command opens a menu that runs any of them.</p>
   <pre class="cmd rv" style="--d:120ms"><code><span class="dot" aria-hidden="true"></span>python3 launcher.py</code></pre>
 </section>
 </main>
@@ -165,13 +159,10 @@ def theme_switcher(base, current):
 def theme_page(key):
     _, name, tag, summ, _img, _alt = T[key]
     ps = BY[key]
-    stats = f"{len(ps)} projects"
     return (head(f"{name} - Pi Computer Vision and AI", f"{tag} {summ}", "../")
             + nav("../", key) + f"""
 <header class="theme-head" id="top">
   {theme_switcher("../", key)}
-  <p class="sub rv">{e(summ)}</p>
-  <p class="stats rv" style="--d:60ms">{e(stats)}</p>
 </header>
 
 <main>
@@ -218,9 +209,7 @@ def textbook():
                  "../")
             + nav("../", "textbook") + f"""
 <header class="theme-head" id="top">
-  <p class="eyebrow rv">See, Think, Learn AI</p>
   <h1 class="rv page-title" style="--d:60ms">Built from the textbook labs.</h1>
-  <p class="sub rv" style="--d:120ms">Every lab in order. Where I built a mini project from it, the link goes to its folder on GitHub.</p>
 </header>
 <main><section class="tb" aria-label="Labs">
 {chr(10).join(html)}
