@@ -46,6 +46,13 @@ function phaseLocal(p, a, b) {
   return clamp((p - a) / (b - a), 0, 1);
 }
 
+const _sbA = new THREE.Box3();
+function expandWorldBox(box, obj, localBox) {
+  if (!localBox) return;
+  _sbA.copy(localBox).applyMatrix4(obj.matrixWorld);
+  box.union(_sbA);
+}
+
 function parseNodeColor(name) {
   if (!name || name.length < 8 || name[0] !== "c" || name[1] !== "_") return null;
   const hx = name.slice(2);
@@ -374,7 +381,7 @@ function drawScreenFrame(screen, progress) {
     g.drawImage(tmp, 0, srcY, w, sliceH, 0, y, w, sliceH);
   }
   if (reveal < 1) {
-    g.fillStyle = "rgba(197,26,74,0.55)";
+    g.fillStyle = "rgba(242,106,27,0.6)";
     g.fillRect(0, visibleH - 2, w, 2);
   }
   g.fillStyle = "rgba(0,0,0,0.18)";
@@ -382,57 +389,65 @@ function drawScreenFrame(screen, progress) {
   texture.needsUpdate = true;
 }
 
-function makeRibbonGeometry(curve, width, thickness, segments, twist, wave) {
-  // Prefer world-up so the FFC stays a flat strip (Frenet binormals stand it on edge).
+const _rp = new THREE.Vector3();
+const _rt = new THREE.Vector3();
+const _rs = new THREE.Vector3();
+const _ru = new THREE.Vector3();
+const _rc = new THREE.Vector3();
+const _rWorldUp = new THREE.Vector3(0, 1, 0);
+
+// Flat strip, world-up side vector, no twist. Ends stay flat for connector seating.
+function writeRibbonGeometry(geo, curve, width, thickness, segments, wave) {
   const half = width / 2;
   const halfT = thickness / 2;
-  const positions = [];
-  const normals = [];
-  const uvs = [];
-  const indices = [];
-  const worldUp = new THREE.Vector3(0, 1, 0);
-  const prevSide = new THREE.Vector3(1, 0, 0);
+  const pos = geo.getAttribute("position");
+  const norm = geo.getAttribute("normal");
 
   for (let i = 0; i <= segments; i++) {
     const u = i / segments;
-    const p = curve.getPointAt(u);
-    const t = curve.getTangentAt(u).normalize();
-    let side = new THREE.Vector3().crossVectors(t, worldUp);
-    if (side.lengthSq() < 1e-8) side.set(1, 0, 0);
-    else side.normalize();
-    if (side.dot(prevSide) < 0) side.multiplyScalar(-1);
-    prevSide.copy(side);
-
-    // Mild mid-span twist only; ends stay flat for connector seating.
-    const endFlat = smoothstep(0.1, 0.28, u) * (1 - smoothstep(0.72, 0.9, u));
-    const ang = twist * Math.sin(u * Math.PI) * endFlat;
-    if (ang !== 0) {
-      const cos = Math.cos(ang);
-      const sin = Math.sin(ang);
-      const n = new THREE.Vector3().crossVectors(side, t).normalize();
-      side = new THREE.Vector3()
-        .copy(side)
-        .multiplyScalar(cos)
-        .addScaledVector(n, sin)
-        .normalize();
-    }
-    const up = new THREE.Vector3().crossVectors(side, t).normalize();
-    // Liquid ripple while the cable flows in; damps to zero once seated.
-    if (wave && wave.amp > 0.001) {
-      p.addScaledVector(up, wave.amp * Math.sin(u * Math.PI * 3 - wave.phase) * Math.sin(u * Math.PI));
+    curve.getPointAt(u, _rp);
+    curve.getTangentAt(u, _rt).normalize();
+    _rs.crossVectors(_rt, _rWorldUp);
+    if (_rs.lengthSq() < 1e-8) _rs.set(1, 0, 0);
+    else _rs.normalize();
+    _ru.crossVectors(_rs, _rt).normalize();
+    // Small ripple while the cable flows in. It damps to zero and the ends stay put.
+    if (wave && wave.amp > 0.0005) {
+      _rp.addScaledVector(_ru, wave.amp * Math.sin(u * Math.PI * 3 - wave.phase) * Math.sin(u * Math.PI));
     }
 
-    const c0 = new THREE.Vector3().copy(p).addScaledVector(side, -half).addScaledVector(up, -halfT);
-    const c1 = new THREE.Vector3().copy(p).addScaledVector(side, half).addScaledVector(up, -halfT);
-    const c2 = new THREE.Vector3().copy(p).addScaledVector(side, half).addScaledVector(up, halfT);
-    const c3 = new THREE.Vector3().copy(p).addScaledVector(side, -half).addScaledVector(up, halfT);
-    positions.push(c0.x, c0.y, c0.z, c1.x, c1.y, c1.z, c2.x, c2.y, c2.z, c3.x, c3.y, c3.z);
+    const idx = i * 4;
+    _rc.copy(_rp).addScaledVector(_rs, -half).addScaledVector(_ru, -halfT);
+    pos.setXYZ(idx, _rc.x, _rc.y, _rc.z);
+    _rc.copy(_rp).addScaledVector(_rs, half).addScaledVector(_ru, -halfT);
+    pos.setXYZ(idx + 1, _rc.x, _rc.y, _rc.z);
+    _rc.copy(_rp).addScaledVector(_rs, half).addScaledVector(_ru, halfT);
+    pos.setXYZ(idx + 2, _rc.x, _rc.y, _rc.z);
+    _rc.copy(_rp).addScaledVector(_rs, -half).addScaledVector(_ru, halfT);
+    pos.setXYZ(idx + 3, _rc.x, _rc.y, _rc.z);
+    for (let k = 0; k < 4; k++) norm.setXYZ(idx + k, _ru.x, _ru.y, _ru.z);
+  }
+
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  geo.computeBoundingBox();
+  geo.computeBoundingSphere();
+}
+
+function makeRibbonGeometry(curve, width, thickness, segments, wave) {
+  const positions = new Float32Array((segments + 1) * 4 * 3);
+  const normals = new Float32Array((segments + 1) * 4 * 3);
+  const uvs = new Float32Array((segments + 1) * 4 * 2);
+  const indices = [];
+
+  for (let i = 0; i <= segments; i++) {
+    const u = i / segments;
+    const base = i * 4;
     for (let k = 0; k < 4; k++) {
-      normals.push(up.x, up.y, up.z);
-      uvs.push(k < 2 ? k : 3 - k, u);
+      uvs[(base + k) * 2] = k < 2 ? k : 3 - k;
+      uvs[(base + k) * 2 + 1] = u;
     }
     if (i < segments) {
-      const base = i * 4;
       const next = base + 4;
       indices.push(base + 3, base + 2, next + 2, base + 3, next + 2, next + 3);
       indices.push(base, next + 1, base + 1, base, next, next + 1);
@@ -442,12 +457,11 @@ function makeRibbonGeometry(curve, width, thickness, segments, twist, wave) {
   }
 
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geo.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
-  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
+  geo.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
   geo.setIndex(indices);
-  geo.computeVertexNormals();
-  geo.computeBoundingSphere();
+  writeRibbonGeometry(geo, curve, width, thickness, segments, wave);
   return geo;
 }
 
@@ -513,6 +527,11 @@ function buildDisplay(screen) {
   g.add(base);
 
   g.userData.panelMat = panel.material;
+  // Local bounds of the screen (frame, neck and base), in metres before scale.
+  g.userData.localBox = new THREE.Box3(
+    new THREE.Vector3(-0.35, -0.445, -0.09),
+    new THREE.Vector3(0.35, 0.24, 0.09)
+  );
   return g;
 }
 
@@ -528,13 +547,13 @@ function makeEnvMap(renderer) {
     envScene.add(new THREE.AmbientLight(0xffffff, 0.8));
     const warm = new THREE.Mesh(
       new THREE.SphereGeometry(0.6, 12, 12),
-      new THREE.MeshBasicMaterial({ color: 0xc51a4a })
+      new THREE.MeshBasicMaterial({ color: 0xf26a1b })
     );
     warm.position.set(2.2, 1.4, -1.5);
     envScene.add(warm);
     const cool = new THREE.Mesh(
       new THREE.SphereGeometry(0.9, 12, 12),
-      new THREE.MeshBasicMaterial({ color: 0xb8c4d0 })
+      new THREE.MeshBasicMaterial({ color: 0xcfe3c2 })
     );
     cool.position.set(-2.0, -0.8, 1.8);
     envScene.add(cool);
@@ -610,7 +629,7 @@ function start() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
-  const maxDpr = phone ? 1.5 : 2;
+  const maxDpr = phone ? 1.25 : 1.5;
 
   const scene = new THREE.Scene();
   const envTex = makeEnvMap(renderer);
@@ -626,7 +645,7 @@ function start() {
   const fill = new THREE.DirectionalLight(0xe8f0ff, 0.55);
   fill.position.set(-30, 25, 40);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xc51a4a, 0.8);
+  const rim = new THREE.DirectionalLight(0x9bd44f, 0.9);
   rim.position.set(-45, 18, -35);
   scene.add(rim);
 
@@ -656,6 +675,7 @@ function start() {
   const camRest = new THREE.Vector3(0.15, 0.55, 8.6);
   const camHover = new THREE.Vector3(1.0, 2.2, 14.5);
   const dispRest = new THREE.Vector3(-9.2, 1.0, 1.2);
+  const dispStart = new THREE.Vector3(-11.7, 2.2, 2.7);
   display.position.copy(dispRest);
 
   const ribbonSegs = detail ? 64 : 32;
@@ -669,17 +689,14 @@ function start() {
     const b = pi.localToWorld(pi.userData.camPort.clone());
     root.worldToLocal(a);
     root.worldToLocal(b);
-    // Keep ends coplanar with the connectors (no stick-up); gentle S-curve only.
-    const aY = a.y;
-    const bY = b.y;
-    a.y = aY;
-    b.y = bY;
+    // Gentle S-curve, with both ends kept at connector height.
     const delta = b.clone().sub(a);
     const len = Math.max(1, delta.length());
     const side = new THREE.Vector3().crossVectors(delta, new THREE.Vector3(0, 1, 0));
     if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
-    side.normalize().multiplyScalar(len * 0.1);
-    const lift = Math.min(0.55, len * 0.06);
+    side.normalize().multiplyScalar(len * 0.08);
+    const lift = Math.min(0.28, len * 0.04);
+    const baseY = Math.max(a.y, b.y);
     const mid1 = a
       .clone()
       .lerp(b, 0.28)
@@ -689,20 +706,23 @@ function start() {
       .clone()
       .lerp(b, 0.72)
       .add(new THREE.Vector3(0, lift * 0.7, 0))
-      .sub(side.clone().multiplyScalar(0.55));
-    mid1.y = Math.max(mid1.y, Math.max(aY, bY) + 0.05);
-    mid2.y = Math.max(mid2.y, Math.max(aY, bY) + 0.04);
-    return new THREE.CatmullRomCurve3([a, mid1, mid2, b], false, "catmullrom", 0.25);
+      .sub(side.clone().multiplyScalar(0.6));
+    mid1.y = Math.max(mid1.y, baseY + 0.04);
+    mid2.y = Math.max(mid2.y, baseY + 0.03);
+    // Push both ends a little into the connector housings so they seat cleanly.
+    const aSeat = a.clone().add(a.clone().sub(mid1).normalize().multiplyScalar(0.14));
+    const bSeat = b.clone().add(b.clone().sub(mid2).normalize().multiplyScalar(0.14));
+    return new THREE.CatmullRomCurve3([aSeat, mid1, mid2, bSeat], false, "catmullrom", 0.25);
   }
 
   const ribbonWave = { amp: 0, phase: 0 };
   function updateRibbonGeometry() {
+    if (!ribbonGeo || !ribbon) return;
     ribbonCurve = ribbonEndpoints();
-    const next = makeRibbonGeometry(ribbonCurve, RIBBON_W, RIBBON_T, ribbonSegs, 0.18, ribbonWave);
-    ribbon.geometry.dispose();
-    ribbon.geometry = next;
-    ribbonGeo = next;
-    ribbonIndexCount = next.index.count;
+    // Move the existing points in place. No new geometry, no garbage every frame.
+    writeRibbonGeometry(ribbonGeo, ribbonCurve, RIBBON_W, RIBBON_T, ribbonSegs, ribbonWave);
+    ribbon.userData.localBox = ribbonGeo.boundingBox;
+    ribbonIndexCount = ribbonGeo.index.count;
   }
 
   function attachModels(piGltf, camGltf) {
@@ -711,6 +731,10 @@ function start() {
     camMod = prepareModel(camGltf.scene, phone);
     camMod.name = "camera";
     root.add(pi, camMod);
+    root.updateMatrixWorld(true);
+    // Cache local bounds once; the per-frame framing pass reuses them.
+    pi.userData.localBox = new THREE.Box3().setFromObject(pi);
+    camMod.userData.localBox = new THREE.Box3().setFromObject(camMod);
 
     const piConn = findPiCamConnector(pi);
     const camConn = findCameraConnector(camMod);
@@ -764,16 +788,17 @@ function start() {
     camHover.set(1.0, 2.2, 14.5);
 
     ribbonCurve = ribbonEndpoints();
-    ribbonGeo = makeRibbonGeometry(ribbonCurve, RIBBON_W, RIBBON_T, ribbonSegs, 0.18);
+    ribbonGeo = makeRibbonGeometry(ribbonCurve, RIBBON_W, RIBBON_T, ribbonSegs, ribbonWave);
     ribbon = new THREE.Mesh(ribbonGeo, makeRibbonMaterial());
     ribbon.frustumCulled = false;
+    ribbon.userData.localBox = ribbonGeo.boundingBox;
     root.add(ribbon);
     ribbonIndexCount = ribbonGeo.index.count;
     ribbonGeo.setDrawRange(0, 0);
 
     const pulseMat = new THREE.MeshStandardMaterial({
-      color: 0xc51a4a,
-      emissive: 0xc51a4a,
+      color: 0x9bd44f,
+      emissive: 0x9bd44f,
       emissiveIntensity: 1.2,
       roughness: 0.4,
       metalness: 0.1,
@@ -808,11 +833,12 @@ function start() {
   let lastHead = -1;
   let idleT = 0;
 
+  let qualityScale = 1;
   function setSize() {
     const w = stage.clientWidth || window.innerWidth;
     const h = stage.clientHeight || window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-    renderer.setPixelRatio(dpr);
+    const baseDpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    renderer.setPixelRatio(Math.max(0.75, baseDpr * qualityScale));
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(1, h);
     camera.fov = 35;
@@ -827,6 +853,8 @@ function start() {
   }
 
   const _box = new THREE.Box3();
+  const _tmpBox = new THREE.Box3();
+  const _tmpCenter = new THREE.Vector3();
   const _sphere = new THREE.Sphere();
   const _center = new THREE.Vector3();
   const _proj = new THREE.Vector3();
@@ -887,8 +915,9 @@ function start() {
   function frameSubjects(subjects, p, ea, ed, floatY) {
     _box.makeEmpty();
     for (let i = 0; i < subjects.length; i++) {
-      if (!subjects[i] || !subjects[i].visible) continue;
-      _box.expandByObject(subjects[i]);
+      const o = subjects[i];
+      if (!o || !o.visible) continue;
+      expandWorldBox(_box, o, o.userData.localBox);
     }
     if (_box.isEmpty()) return;
     _box.getBoundingSphere(_sphere);
@@ -898,17 +927,17 @@ function start() {
     let radius = Math.max(0.4, _sphere.radius);
 
     if (p >= 0.52 && display.visible && display.scale.x > 0.15) {
-      const focus = new THREE.Box3().setFromObject(pi);
-      focus.expandByObject(display);
-      focus.expandByObject(camMod);
-      focus.getBoundingSphere(_sphere);
-      focus.getCenter(_center);
+      _tmpBox.makeEmpty();
+      expandWorldBox(_tmpBox, pi, pi.userData.localBox);
+      expandWorldBox(_tmpBox, display, display.userData.localBox);
+      expandWorldBox(_tmpBox, camMod, camMod.userData.localBox);
+      _tmpBox.getBoundingSphere(_sphere);
+      _tmpBox.getCenter(_center);
       radius = Math.max(0.4, _sphere.radius);
-      _box.copy(focus);
+      _box.copy(_tmpBox);
       if (p >= 0.75) {
-        const dCenter = new THREE.Vector3();
-        new THREE.Box3().setFromObject(display).getCenter(dCenter);
-        _center.lerp(dCenter, 0.45);
+        display.userData.localBox.getCenter(_tmpCenter).applyMatrix4(display.matrixWorld);
+        _center.lerp(_tmpCenter, 0.45);
         radius *= 0.9;
       }
     }
@@ -978,11 +1007,12 @@ function start() {
     camera.updateProjectionMatrix();
 
     if (enforce) {
-      for (let iter = 0; iter < 6; iter++) {
+      for (let iter = 0; iter < 4; iter++) {
         camera.clearViewOffset();
         placeCamera(dist, elev, orbit, floatY);
         camera.setViewOffset(w, h, targetOx, targetOy, w, h);
         camera.updateProjectionMatrix();
+        camera.updateMatrixWorld();
 
         const scr = projectBoxScreen(_box, w, h);
         const sw = Math.max(1, scr.maxSX - scr.minSX);
@@ -1005,6 +1035,7 @@ function start() {
         placeCamera(dist, elev, orbit, floatY);
         camera.setViewOffset(w, h, targetOx, targetOy, w, h);
         camera.updateProjectionMatrix();
+        camera.updateMatrixWorld();
         const scr2 = projectBoxScreen(_box, w, h);
         const padL = ax0 * w - scr2.minSX;
         const padR = scr2.maxSX - ax1 * w;
@@ -1035,6 +1066,7 @@ function start() {
     placeCamera(dist, elev, orbit, floatY);
     camera.setViewOffset(w, h, _viewOx, _viewOy, w, h);
     camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
   }
 
   function setCaption(i) {
@@ -1059,12 +1091,11 @@ function start() {
     const piStart = spiralPos(0, 3.2, 2.2, 1.35, -1);
     const camStart = spiralPos(0, 3.6, 2.6, 1.55, 1);
     pi.position.lerpVectors(piStart, piRest, ea);
-    // Syrupy helical flow: the two parts orbit each other once before settling.
+    // Soft helical flow: the two parts circle each other once before settling.
     const bell = 4 * ea * (1 - ea);
     const th = a * Math.PI * 2.5;
     swirlOff.set(Math.cos(th), 0.45 * Math.sin(th * 0.7), Math.sin(th)).multiplyScalar(2.6 * bell);
     pi.position.add(swirlOff);
-    const camTarget = p < 0.28 ? camHover : camRest;
     if (p < 0.28) {
       camMod.position.lerpVectors(camStart, camHover, ea);
       camMod.position.addScaledVector(swirlOff, -1.2);
@@ -1098,12 +1129,6 @@ function start() {
       camMod.position.y += floatY * 0.8;
     }
 
-    ribbonWave.amp = 0.55 * (1 - smoothstep(0.55, 1, eb));
-    ribbonWave.phase = p * 40;
-    if (p >= 0.2 && p <= 0.6) updateRibbonGeometry();
-    const drawCount = Math.floor(ribbonIndexCount * (p < 0.28 ? 0 : eb));
-    ribbon.geometry.setDrawRange(0, drawCount);
-
     if (latch) {
       const flip = smoothstep(0.55, 1, eb);
       latch.rotation.x = lerp(0.9, 0, flip);
@@ -1111,43 +1136,15 @@ function start() {
       latch.position.z = latch.userData.openPos.z + flip * 0.08;
     }
 
-    if (labelEl) {
-      if (b > 0.2 && b < 1.02 && p < 0.56 && ribbonCurve) {
-        labelEl.classList.add("is-on");
-        const mid = ribbonCurve.getPointAt(0.5).clone();
-        root.localToWorld(mid);
-        mid.project(camera);
-        const sx = (mid.x * 0.5 + 0.5) * stage.clientWidth;
-        const sy = (-mid.y * 0.5 + 0.5) * stage.clientHeight;
-        labelEl.style.left = `${clamp(sx, 12, stage.clientWidth - 100)}px`;
-        labelEl.style.top = `${clamp(sy, 12, stage.clientHeight - 24)}px`;
-      } else {
-        labelEl.classList.remove("is-on");
-      }
-    }
-
     // p0.52-0.76 pulse, data, face board, display
     const c = phaseLocal(p, 0.52, 0.76);
     const ec = smoothstep(0, 1, c);
     if (lensRing && lensRing.material) {
       const pulse = Math.sin(smoothstep(0.05, 0.45, c) * Math.PI);
-      lensRing.material.emissive.setRGB(pulse * 0.85, pulse * 0.12, pulse * 0.28);
+      lensRing.material.emissive.setRGB(pulse * 0.55, pulse * 0.95, pulse * 0.35);
       lensRing.material.emissiveIntensity = lerp(0, 1.4, pulse);
       const s = 1 + pulse * 0.08;
       lensRing.scale.set(s, s, s);
-    }
-
-    const showPulses = c > 0.12 && c < 0.95 && ribbonCurve;
-    for (let i = 0; i < pulses.length; i++) {
-      const m = pulses[i];
-      if (!showPulses) {
-        m.visible = false;
-        continue;
-      }
-      const u = (c * 1.6 + i / pulses.length) % 1;
-      m.position.copy(ribbonCurve.getPointAt(u));
-      m.visible = true;
-      m.scale.setScalar(0.8 + 0.4 * Math.sin((u + idleT) * 8));
     }
 
     if (c > 0) {
@@ -1161,11 +1158,7 @@ function start() {
       display.visible = true;
       const ds = lerp(0.001, 1, smoothstep(0.04, 0.5, c));
       display.scale.setScalar(ds);
-      display.position.lerpVectors(
-        dispRest.clone().add(new THREE.Vector3(-2.5, 1.2, 1.5)),
-        dispRest,
-        smoothstep(0.05, 0.85, c)
-      );
+      display.position.lerpVectors(dispStart, dispRest, smoothstep(0.05, 0.85, c));
       display.position.y += floatY * 0.5;
       display.rotation.y = lerp(-0.4, 0.18, ec);
     } else {
@@ -1187,26 +1180,62 @@ function start() {
     root.rotation.y = lerp(0, Math.PI, ed);
     root.position.y = floatY * (1 - ed * 0.5);
 
-    // Headline fades in once the display is up; click label at the moment the latch closes.
+    // Refresh world matrices FIRST, so the ribbon uses this frame's positions.
+    root.updateMatrixWorld(true);
+
+    // Cable: same mesh, points moved in place. Ripple ends before the cable seats.
+    ribbonWave.amp = 0.12 * (1 - smoothstep(0.4, 1, eb));
+    ribbonWave.phase = p * 24;
+    if (p >= 0.28 && p <= 0.78) updateRibbonGeometry();
+    const drawCount = Math.floor(ribbonIndexCount * (p < 0.28 ? 0 : eb));
+    ribbon.geometry.setDrawRange(0, drawCount);
+
+    // Headline fades in once the display is up.
     headFade = smoothstep(0.8, 0.96, p);
     if (Math.abs(headFade - lastHead) > 0.01) {
       lastHead = headFade;
       hero.style.setProperty("--hh", headFade.toFixed(3));
       hero.classList.toggle("is-head", headFade > 0.6);
     }
-    if (labelEl) {
-      const txt = b > 0.86 ? "Click" : "Camera cable";
-      if (labelEl.textContent !== txt) labelEl.textContent = txt;
-    }
 
-    root.updateMatrixWorld(true);
-    // Always keep Pi + camera in frame during the cable beat so the module stays visible.
     camMod.visible = true;
     pi.visible = true;
     const subjects = [pi, camMod];
     if (eb > 0.15 && p < 0.58 && ribbon) subjects.push(ribbon);
     if (display.visible && display.scale.x > 0.15) subjects.push(display);
     frameSubjects(subjects, p, ea, ed, floatY);
+    camera.updateMatrixWorld(true);
+    camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
+
+    const showPulses = c > 0.12 && c < 0.95 && ribbonCurve;
+    for (let i = 0; i < pulses.length; i++) {
+      const m = pulses[i];
+      if (!showPulses) {
+        m.visible = false;
+        continue;
+      }
+      const u = (c * 1.6 + i / pulses.length) % 1;
+      m.position.copy(ribbonCurve.getPointAt(u));
+      m.visible = true;
+      m.scale.setScalar(0.8 + 0.4 * Math.sin((u + idleT) * 8));
+    }
+
+    if (labelEl) {
+      if (b > 0.2 && b < 1.02 && p < 0.56 && ribbonCurve) {
+        labelEl.classList.add("is-on");
+        const mid = ribbonCurve.getPointAt(0.5).clone();
+        root.localToWorld(mid);
+        mid.project(camera);
+        const sx = (mid.x * 0.5 + 0.5) * stage.clientWidth;
+        const sy = (-mid.y * 0.5 + 0.5) * stage.clientHeight;
+        labelEl.style.left = `${clamp(sx, 12, stage.clientWidth - 100)}px`;
+        labelEl.style.top = `${clamp(sy, 12, stage.clientHeight - 24)}px`;
+      } else {
+        labelEl.classList.remove("is-on");
+      }
+      const txt = b > 0.86 ? "Click" : "Camera cable";
+      if (labelEl.textContent !== txt) labelEl.textContent = txt;
+    }
 
     if (railFill) railFill.style.height = `${(p * 100).toFixed(1)}%`;
     const capIdx = p < 0.28 ? 0 : p < 0.52 ? 1 : p < 0.76 ? 2 : 3;
@@ -1224,11 +1253,24 @@ function start() {
 
   let raf = 0;
   let last = performance.now();
+  let slowCount = 0;
   function tick(now) {
     raf = requestAnimationFrame(tick);
-    if (!visible || !built) return;
-    const dt = Math.min(0.05, (now - last) / 1000);
+    if (!visible || !built) {
+      last = now;
+      return;
+    }
+    const frameMs = Math.max(0, now - last);
     last = now;
+    const dt = Math.min(0.05, frameMs / 1000);
+    // If frames stay slow, lower the render resolution so motion stays smooth.
+    if (frameMs > 24 && frameMs < 200) slowCount++;
+    else slowCount = Math.max(0, slowCount - 1);
+    if (slowCount > 40 && qualityScale > 0.56) {
+      slowCount = 0;
+      qualityScale = qualityScale === 1 ? 0.75 : 0.55;
+      setSize();
+    }
     progress = lerp(progress, target, 1 - Math.pow(0.001, dt));
     applyScroll(progress, dt);
     renderer.render(scene, camera);
