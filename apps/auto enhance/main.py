@@ -8,7 +8,7 @@ import os as _os, sys as _sys
 _APP = _os.path.dirname(_os.path.abspath(__file__))
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_APP)))   # camera_utils.py is at the repo root
 import camera_utils as ev
-ev.HERE = _APP  # camera_utils.py sits next to this file
+ev.HERE = _APP  # this app's folder holds its data and photos
 
 # STEP 1: start once; heavy objects are built here, not per frame
 ev.start("Auto Enhance")

@@ -6,7 +6,8 @@ import cv2
 
 import os as _os, sys as _sys
 _APP = _os.path.dirname(_os.path.abspath(__file__))
-_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_APP)))   # camera_utils.py is at the repo root
+_ROOT = _os.path.dirname(_os.path.dirname(_APP))
+_sys.path.insert(0, _ROOT)   # camera_utils.py is at the repo root
 import camera_utils as ev
 ev.HERE = _APP
 
@@ -16,9 +17,9 @@ PROPS = ["cup", "cell phone", "sports ball", "book", "teddy bear", "bottle", "um
 FILTERS = ["none", "grey", "warm", "cool"]
 
 
-# STEP 0: a sticker from the face-stickers folder (ev.sticker reads its own sticker folder)
+# STEP 0: a sticker loaded from the face stickers project's testmedia folder
 def sticker(picture, name, x, y, width):
-    art = cv2.imread(f"face-stickers/testmedia/stickers/{name}.png", cv2.IMREAD_UNCHANGED)
+    art = cv2.imread(os.path.join(_ROOT, "filters", "face stickers", "testmedia", "stickers", f"{name}.png"), cv2.IMREAD_UNCHANGED)
     if art is None or width < 4:
         return picture
     h = max(1, int(art.shape[0] * width / art.shape[1]))
@@ -39,7 +40,7 @@ def sticker(picture, name, x, y, width):
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 ev.start("Face and Body")
 
-# STEP 2: shared state; the YOLO model loads on the first prop-detector frame, not before
+# STEP 2: shared state; the YOLO model loads on the first prop detector frame, not before
 look_x, look_y, zoom = 320.0, 240.0, 1.0              # auto framing: where the crop looks
 photos, smiling_for, blinks, smiles = 0, 0, 0, 0
 eyes_closed, was_smiling = False, False
@@ -127,7 +128,7 @@ for frame in ev.frames(test="people"):
         # STEP 9: YOLO loads once; orange box + star for props, grey for everything else
         if yolo is None:
             from ultralytics import YOLO
-            yolo = YOLO("prop-detector/models/yolo11n.pt")
+            yolo = YOLO(os.path.join(_ROOT, "ai", "prop detector", "models", "yolo11n.pt"))
         result = yolo(frame, conf=0.4, verbose=False)[0]
         for box in result.boxes:
             obj = result.names[int(box.cls)]

@@ -40,7 +40,7 @@ photos = []
 for f in sorted(glob.glob("photos/*.jpg")):
     photos.append(cv2.imread(f))
 if not photos:
-    raise SystemExit("put some .jpg photos in model-quantization/photos first")
+    raise SystemExit("put some .jpg photos in ai/model quantization/photos first")
 answers = {}
 for name in [path, "models/yolo11n-cls-int8.onnx"]:
     session = onnxruntime.InferenceSession(name)

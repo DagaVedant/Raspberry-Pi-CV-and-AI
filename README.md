@@ -2,7 +2,7 @@
 
 64 mini projects I built on a Raspberry Pi 5 with its camera.
 
-Browse them on the [website](https://dagavedant.github.io/pi-computer-vision-and-ai/), one page per theme. [TEXTBOOK.md](TEXTBOOK.md) links each project to the textbook lab it came from.
+Browse them on the [website](https://dagavedant.github.io/Raspberry-Pi-CV-and-AI/), one page per theme. [TEXTBOOK.md](TEXTBOOK.md) links each project to the textbook lab it came from.
 
 | Theme | Folder | Mini projects |
 |---|---|---|
@@ -12,7 +12,7 @@ Browse them on the [website](https://dagavedant.github.io/pi-computer-vision-and
 | AI: teach it, then test it | [ai](ai) | 17 |
 | Booth: the finished photo booth | [booth](booth) | 5 |
 
-Every mini project is a folder with a README, `code/main.py`, and its pictures. Each is rated Easy, Medium or Hard on the website and in its README.
+Every mini project is a folder with a README and `code/main.py`; most also have their pictures. Each is rated Easy, Medium or Hard in `projects.json`.
 
 ## Run one
 

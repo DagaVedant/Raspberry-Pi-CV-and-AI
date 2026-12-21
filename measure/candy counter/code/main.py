@@ -30,7 +30,7 @@ for frame in ev.frames(test="candies"):
         for low, high in ranges:
             mask = cv2.bitwise_or(mask, cv2.inRange(hsv, (low, 100, 60), (high, 255, 255)))
 
-        # STEP 3: the outlines of the white blobs; ignore tiny specks (area under 300 pixels)
+        # STEP 3: the outlines of the blobs; ignore tiny specks (area under 300 pixels)
         contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         candies = []
         for c in contours:

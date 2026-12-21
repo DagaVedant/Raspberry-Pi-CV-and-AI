@@ -23,7 +23,7 @@ print(f"raw picture: {raw_kb:.0f} KB")
 # STEP 2: save it at different qualities and measure each file
 results = []
 for quality in [95, 75, 50, 25, 10]:
-    ok, data = cv2.imencode(".jpg", photo, [cv2.IMWRITE_JPEG_QUALITY, quality])
+    _, data = cv2.imencode(".jpg", photo, [cv2.IMWRITE_JPEG_QUALITY, quality])
     kb = len(data) / 1024
     again = cv2.imdecode(data, cv2.IMREAD_COLOR)              # open the JPEG again
     error = np.mean(np.abs(again.astype(int) - photo.astype(int)))
@@ -31,7 +31,7 @@ for quality in [95, 75, 50, 25, 10]:
     results.append(again)
 
 # STEP 3: PNG keeps every pixel exactly (lossless)
-ok, png = cv2.imencode(".png", photo)
+_, png = cv2.imencode(".png", photo)
 print(f"PNG       : {len(png) / 1024:6.1f} KB  (no error at all)")
 
 # STEP 4: see the difference: quality 95 next to quality 10, zoomed in on the middle

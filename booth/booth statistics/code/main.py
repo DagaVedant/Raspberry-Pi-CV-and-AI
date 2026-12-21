@@ -7,7 +7,6 @@ import sys
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(PROJECT)))      # camera_utils.py is at the repo root
 import json
-import os
 
 import paho.mqtt.client as mqtt
 

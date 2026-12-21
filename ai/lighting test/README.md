@@ -4,7 +4,7 @@ In this mini project I tested how dark and grainy a picture can get before the f
 
 ## How It Works
 
-- It starts with one photo of me.
+- It starts with one photo.
 - It makes copies that are darker and darker.
 - It repeats each step with added grain.
 - It asks the face finder about every copy and prints a table.
@@ -38,5 +38,5 @@ With Python 3.11, from the repo folder:
 
 ```bash
 pip install -r requirements.txt
-python3 "ai/lighting test/code/main.py" --source your_clip.mp4 --test
+python3 "ai/lighting test/code/main.py"
 ```

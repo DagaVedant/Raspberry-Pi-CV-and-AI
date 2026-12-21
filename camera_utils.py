@@ -1,6 +1,6 @@
-"""easyvision: a camera helper. It hides the plumbing so each program can focus on one vision idea.
+"""camera_utils: a camera helper. It hides the plumbing so each program can focus on one vision idea.
 
-    import easyvision as ev
+    import camera_utils as ev
     ev.start("Live mirror")                   # read the command line, open the browser view
     for frame in ev.frames(test="people"):    # camera pictures, one after another (a test video with --test)
         ev.show(frame)                        # watch at http://<your-pi>.local:8080
@@ -41,7 +41,7 @@ OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 PORT = int(os.environ.get("EV_PORT", 8080))
 TEST_FPS = 15                       # in test mode, "time" moves on 1/15 s per frame, so countdowns always behave the same
 
-_state = {"title": "easyvision", "test": False, "max_frames": None, "source": None, "frame_no": 0,
+_state = {"title": "camera_utils", "test": False, "max_frames": None, "source": None, "frame_no": 0,
           "started": time.time(), "fps": 0.0, "stop": False, "view": True, "name": "app"}
 _options, _presets = {}, {}
 _windows, _controls, _pressed = {}, {}, set()
@@ -50,7 +50,7 @@ _server = None
 
 
 # ------------------------------------------------------------------ starting
-def start(title="easyvision", test_default=None):
+def start(title="camera_utils", test_default=None):
     """Read the command line and get ready. Call this once, at the top of every program."""
     args = sys.argv[1:]
     i = 0
@@ -77,11 +77,8 @@ def start(title="easyvision", test_default=None):
     _state["title"] = title
     script = os.path.abspath(sys.argv[0])
     projects = os.path.join(HERE, "projects")
-    projects = os.path.join(HERE, "projects")
     if script.startswith(projects):                           # projects/colour/pop.py -> colour/pop
         _state["name"] = os.path.relpath(script, projects)[:-3]
-    elif script.startswith(projects):                     # projects/t1_speed_trap/app.py -> t1_speed_trap
-        _state["name"] = os.path.basename(os.path.dirname(script))
     else:
         _state["name"] = os.path.basename(script)[:-3]
     if _state["test"]:
@@ -146,7 +143,7 @@ def frames(test="people", loop=True):
     """Camera pictures, one after another, until you press Ctrl+C (or the test video has run long enough)."""
     video, src = _open_source(test)
     if not video.isOpened():
-        hint = "start the camera with:  make camera" if src == "camera" else "check the file name"
+        hint = "start the camera with:  python3 camera/app.py" if src == "camera" else "check the file name"
         sys.exit(f"cannot open {src}: {hint}")
     still = None
     if src.startswith("test:") and _test_path(src[5:]).endswith((".jpg", ".png")):
@@ -202,7 +199,7 @@ def picture(test="selfie"):
     try:
         data = urllib.request.urlopen(CAMERA_URL + "/snapshot.jpg", timeout=10).read()
     except OSError:
-        sys.exit("cannot reach the camera: start it with  make camera")
+        sys.exit("cannot reach the camera: start it with  python3 camera/app.py")
     return cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
 
 

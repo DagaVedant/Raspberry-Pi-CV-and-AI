@@ -31,4 +31,4 @@ pip install -r requirements.txt
 python3 "booth/qr code gallery/code/main.py"
 ```
 
-The QR codes are saved to `qr-code-gallery/data/` as `qr_<photo-name>.png`.
+The QR codes are saved to `booth/qr code gallery/data/` as `qr_<photo-name>.png`.

@@ -22,7 +22,7 @@ print("size        quality  KB per picture   Mbit/s at 15 fps   Mbit/s at 30 fps
 for width in [320, 640, 1280]:
     picture = cv2.resize(frame, (width, width * 3 // 4))
     for quality in [90, 70, 40]:
-        ok, jpg = cv2.imencode(".jpg", picture, [cv2.IMWRITE_JPEG_QUALITY, quality])
+        _, jpg = cv2.imencode(".jpg", picture, [cv2.IMWRITE_JPEG_QUALITY, quality])
         kb = len(jpg) / 1024
 
         # STEP 3: 1 byte = 8 bits; 1 megabit = 1 000 000 bits

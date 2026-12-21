@@ -17,7 +17,7 @@ HOW IT WORKS
     One background THREAD reads pictures from the camera forever and stores the newest one.
     Flask (a small web framework) answers web requests at the same time, using that newest picture.
 
-Settings come from environment variables (set in compose.yaml / .env):
+Settings come from environment variables (set in your shell or Docker):
     CAMERA_SOURCE, CAMERA_SIZE (e.g. 1280x720), CAMERA_FPS, CAMERA_PROFILE, JPEG_QUALITY, PORT
 """
 
@@ -65,7 +65,7 @@ def capture_loop():
             print(f"[camera-service] opened {cam.name}", flush=True)
             while True:
                 frame = cam.read()
-                ok, jpeg = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY])
+                _, jpeg = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY])
                 with lock:                                    # update the shared state safely
                     state["jpeg"] = jpeg.tobytes()
                     state["meta"] = cam.metadata()

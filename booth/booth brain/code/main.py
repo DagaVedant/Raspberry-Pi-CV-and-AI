@@ -28,7 +28,7 @@ for frame in ev.frames(test="hands"):
     if previous is not None:
         moved = np.mean(cv2.absdiff(grey, previous) > 25) * 100
     previous = grey
-    gesture, sure = ev.gesture(frame)
+    gesture, _ = ev.gesture(frame)
     old_state = state
 
     # STEP 3: the rules: one block per state

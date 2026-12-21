@@ -1,4 +1,4 @@
-# How does my projects connect to the textbook projects
+# How do my projects connect to the textbook projects
 
 | Lab | Name | Mini project |
 |---|---|---|
@@ -46,7 +46,7 @@
 | 11.2 | Face stickers | [filters/face stickers](filters/face%20stickers) |
 | 11.3 | Adjustment level L3: face-aware exposure | [automate/face aware exposure](automate/face%20aware%20exposure) |
 | 11.4 | The prop detector | [ai/prop detector](ai/prop%20detector) |
-| 11.5 | Virtual background and portrait blur |  |
+| 11.5 | Virtual background and portrait blur | N/A |
 | 11.6 | Pose skeleton | N/A |
 | 11.7 | The gesture shutter | [automate/gesture shutter](automate/gesture%20shutter) |
 | 12.1 | Who is in the booth | N/A |

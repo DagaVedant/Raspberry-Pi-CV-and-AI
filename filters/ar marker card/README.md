@@ -6,7 +6,7 @@ In this mini project I made a party hat that sticks to a printed marker card, li
 
 - A detector finds markers from a family of 4 x 4 square markers, along with their corners and ID numbers.
 - The 4 corners give the marker's centre and its width in pixels.
-- A party hat sticker is placed centred on the marker, just above its top edge, and as wide as the marker.
+- A party hat sticker is placed centred on the marker, just above its top edge, and a little wider than the marker.
 - A green outline is drawn around the marker and its ID number is written below it.
 - An option can generate the marker image so it can be printed.
 

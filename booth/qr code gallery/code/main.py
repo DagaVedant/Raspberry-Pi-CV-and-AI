@@ -22,7 +22,7 @@ ev.start("Gallery with QR codes")
 FOLDER = "data/photos"
 if ev.is_test():
     FOLDER = "data/test_photos"
-NAME = os.environ.get("PI_HOSTNAME", socket.gethostname())   # inside Docker, the Makefile passes the Pi's name
+NAME = os.environ.get("PI_HOSTNAME", socket.gethostname())   # override if the Pi has another hostname
 ADDRESS = f"http://{NAME}.local:8080"
 app = Flask(__name__)
 
@@ -33,7 +33,7 @@ def make_qr(text, path):
     cv2.imwrite(path, cv2.resize(qr, (180, 180), interpolation=cv2.INTER_NEAREST))
 
 
-# STEP 3: three web pages: the gallery, one photo, and delete a photo
+# STEP 3: four web routes: the gallery, one photo, its QR code, and delete a photo
 def gallery():
     html = "<h1>Photo booth</h1><p>Scan a code to get your photo.</p>"
     for path in sorted(glob.glob(FOLDER + "/*.jpg"), reverse=True)[:20]:

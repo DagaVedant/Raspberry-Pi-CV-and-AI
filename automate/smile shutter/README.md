@@ -7,7 +7,7 @@ In this mini project I made a camera that takes a photo by itself when everyone 
 - The program scores how much every face in each picture is smiling and writes the score under the chin.
 - A slider sets how strong the smile must be, and I ran it with the default of 0.5.
 - It counts how many pictures in a row every face has been smiling above the limit.
-- As soon as that streak reaches 5, it takes a photo and starts counting again.
+- As soon as that streak reaches 5, it takes a photo; a new photo needs a new streak of 5.
 - It also keeps track of the best "smallest smile" it has seen, which is the lowest score among all faces in one picture.
 
 ## Result

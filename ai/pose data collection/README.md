@@ -12,7 +12,7 @@ In this mini project I made a program that saves labelled examples of body poses
 
 ## Result
 
-I ran it in test mode on the pictures that came with the project, so the poses are not mine.
+I ran it in test mode on a few saved pictures, so the poses are not mine.
 
 ```
 examples collected: {'t_pose': 1, 'victory': 0, 'heart': 1, 'superhero': 0, 'dab': 1}
@@ -26,5 +26,5 @@ With Python 3.11, from the repo folder:
 
 ```bash
 pip install -r requirements.txt
-python3 "ai/pose data collection/code/main.py" --source your_clip.mp4 --test
+python3 "ai/pose data collection/code/main.py"
 ```

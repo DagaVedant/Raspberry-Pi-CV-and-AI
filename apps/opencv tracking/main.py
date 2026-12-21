@@ -13,8 +13,8 @@ import camera_utils as ev
 ev.HERE = _APP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# copied from camera_utils.sticker: it re-reads the PNG every call and only looks in
-# this folder's testmedia; the hat lives in ar-marker-card, so we load it once and paste
+# copied from camera_utils.sticker with the PNG loaded once: the party hat lives
+# in the filters/ar marker card project, not in this folder
 def put_sticker(picture, art, x, y, width):
     if art is None or width < 4: return picture
     h = max(1, int(art.shape[0] * width / art.shape[1]))

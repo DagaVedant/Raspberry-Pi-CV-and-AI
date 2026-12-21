@@ -4,7 +4,7 @@ I timed an object detector on the same street photo at four sizes, to see what I
 
 ## How It Works
 
-- The YOLO11n model looks for objects in a street photo that came with the project.
+- The YOLO11n model looks for objects in a street photo.
 - The photo is processed at sizes 160, 320, 480 and 640.
 - Each size gets one warm-up run, then ten timed runs, and the fastest one is kept.
 - The program counts how many people were found at each size.
@@ -26,5 +26,5 @@ With Python 3.11, from the repo folder:
 
 ```bash
 pip install -r requirements.txt
-python3 "measure/speed vs picture size/code/main.py" --source your_clip.mp4 --test
+python3 "measure/speed vs picture size/code/main.py"
 ```

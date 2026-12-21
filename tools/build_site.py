@@ -17,27 +17,20 @@ REPO = "https://github.com/DagaVedant/pi-computer-vision-and-ai"
 DATA = json.load(open(os.path.join(ROOT, "tools", "site_data.json"), encoding="utf8"))
 
 THEMES = [
-    # key, name, tagline, summary, home image, alt
+    # key, name, tagline, summary
     ("filters", "Filters", "Change how the picture looks.",
-     "Cartoons, a cloak that hides itself, face stickers, a billboard and time-lapse. The most fun to run first.",
-     "media/color-pop.jpg", "The book and cup on a desk in grey, only the yellow in colour"),
+     "Cartoons, a cloak that hides itself, face stickers, a billboard and time-lapse. The most fun to run first."),
     ("measure", "Measure", "Measure what the camera sees.",
-     "Brightness, focus, noise and frame rate measured instead of guessed, plus counters and a document scanner.",
-     "media/night-mode.jpg", "A dark desk scene, plain brightening beside night mode"),
+     "Brightness, focus, noise and frame rate measured instead of guessed, plus counters and a document scanner."),
     ("automate", "Automate", "Let the camera decide.",
-     "A smile or a hand sign takes the photo, dark pictures fix themselves and a local AI picks the filter.",
-     "media/low-light-boost.jpg", "A dark picture next to the boosted version"),
+     "A smile or a hand sign takes the photo, dark pictures fix themselves and a local AI picks the filter."),
     ("ai", "AI", "Teach it, then test it.",
-     "Collect pose data, train and compare models, ask a local AI about a photo, then make a model smaller and faster.",
-     "media/air-digit-recognition.jpg", "A digit drawn in the air in front of the camera"),
+     "Collect pose data, train and compare models, ask a local AI about a photo, then make a model smaller and faster."),
     ("booth", "Booth", "The finished photo booth.",
-     "The pieces that keep a booth working: its states, a QR gallery, statistics and a reliability test.",
-     "media/booth-brain.jpg", "The photo booth screen with its state shown"),
+     "The pieces that keep a booth working: its states, a QR gallery, statistics and a reliability test."),
 ]
 T = {t[0]: t for t in THEMES}
-LEVELS = ["Easy", "Medium", "Hard"]
 BY = {t[0]: [p for p in DATA if p["theme"] == t[0]] for t in THEMES}
-BYID = {p["id"]: p for p in DATA}
 
 
 def page_url(base, key):
@@ -62,23 +55,14 @@ def head(title, desc, base, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="stylesheet" href="{base}style.css?v=2">
+<link rel="stylesheet" href="{base}style.css?v=3">
 {extra}</head>
 <body class="no-js">
 """
 
 
 def tail(base, extra=""):
-    return f'\n<script src="{base}app.js"></script>\n{extra}</body>\n</html>\n'
-
-
-def counts(key):
-    ps = BY[key]
-    return {l: sum(1 for p in ps if p["level"] == l) for l in LEVELS}
-
-
-def frame_label(n):
-    return f"{n:02d}"
+    return f'<script src="{base}app.js"></script>\n{extra}</body>\n</html>\n'
 
 
 def home_strip(key, base=""):
@@ -95,7 +79,7 @@ def home_strip(key, base=""):
 
 def home():
     rows = []
-    for i, (key, name, tag, summ, _img, _alt) in enumerate(THEMES):
+    for i, (key, name, tag, summ) in enumerate(THEMES):
         n = len(BY[key])
         delay = min(i * 60, 240)
         rows.append(f"""  <a class="theme-row rv" href="{key}/" style="--d:{delay}ms">
@@ -157,7 +141,7 @@ def theme_switcher(base, current):
 
 
 def theme_page(key):
-    _, name, tag, summ, _img, _alt = T[key]
+    _, name, tag, summ = T[key]
     ps = BY[key]
     return (head(f"{name} - Pi Computer Vision and AI", f"{tag} {summ}", "../")
             + nav("../", key) + f"""

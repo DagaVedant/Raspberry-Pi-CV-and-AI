@@ -38,4 +38,4 @@ pip install -r requirements.txt
 python3 "ai/pose data analysis/code/main.py" --test
 ```
 
-The chart is saved to `pose-data-analysis/images/left_wrist.png`.
+The chart is saved to `ai/pose data analysis/images/left_wrist.png`.

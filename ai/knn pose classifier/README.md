@@ -11,7 +11,7 @@ In this mini project I made a program that names a body pose by comparing it wit
 
 ## Result
 
-I ran it with the example data and picture that came with the project.
+I ran it with the saved pose examples that came with the project and test pictures of me.
 
 ```
 trained on 150 examples, tested on 50: 100.0 % correct
@@ -26,5 +26,5 @@ With Python 3.11, from the repo folder:
 
 ```bash
 pip install -r requirements.txt
-python3 "ai/knn pose classifier/code/main.py" --source your_clip.mp4 --test
+python3 "ai/knn pose classifier/code/main.py"
 ```

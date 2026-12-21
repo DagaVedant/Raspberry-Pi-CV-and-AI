@@ -35,6 +35,6 @@ pip install -r requirements.txt
 python3 "ai/model quantization/code/main.py" --test
 ```
 
-Put a few `.jpg` photos in `model-quantization/photos` before running it.
+Put a few `.jpg` photos in `ai/model quantization/photos` before running it.
 
-The quantized model is saved to `model-quantization/models/yolo11n-cls-int8.onnx`.
+The quantized model is saved to `ai/model quantization/models/yolo11n-cls-int8.onnx`.

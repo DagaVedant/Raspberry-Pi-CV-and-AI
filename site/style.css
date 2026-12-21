@@ -10,7 +10,7 @@
   font-style:normal;
   font-weight:500;
   font-display:swap;
-  src:url(fonts/IBMPlexSans-500.woff2) format("woff2");
+  src:url(fonts/IBMPlexSans-400.woff2) format("woff2");
 }
 
 :root{
@@ -18,20 +18,14 @@
   --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --ink:#051c13;
-  --forest:#0e4a30;
-  --mint:#7cc7a4;
-  --ink-2:#0b3524;
   --ink-3:#124a32;
   --orange:#f39a2e;
   --orange-hot:#ffb254;
   --on-orange:#08261a;
-  --orange-hair:rgba(8,38,26,.3);
   --green:#7cc7a4;
-  --green-deep:#5fb28c;
   --text:#f8f5ee;
   --secondary:#d6e6dc;
   --muted:#b3cab9;
-  --hair:rgba(214,239,226,.18);
   --ease:cubic-bezier(.2,.7,.2,1);
   --nav-h:64px;
   --max:1160px;
@@ -276,13 +270,6 @@ img{display:block;max-width:100%;height:auto}
   line-height:.95;
   color:var(--on-orange);
   max-width:14em;
-}
-.band p{
-  margin-top:18px;
-  max-width:42em;
-  color:var(--on-orange);
-  font-size:1.0625rem;
-  line-height:1.65;
 }
 .band .cmd{
   margin-top:26px;

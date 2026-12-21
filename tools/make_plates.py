@@ -45,8 +45,33 @@ TITLE_COLOR = (0xEF, 0xEC, 0xE6)
 BODY_COLOR = (0xD3, 0xCF, 0xC4)
 ACCENT = (0xFF, 0x5A, 0x36)
 
-TITLE_FONT = ImageFont.truetype(r"C:/Windows/Fonts/arial.ttf", 64)
-CONSOLA = r"C:/Windows/Fonts/consola.ttf"
+TITLE_FONTS = (
+    r"C:/Windows/Fonts/arial.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+    "/System/Library/Fonts/Supplemental/Arial.ttf",
+)
+MONO_FONTS = (
+    r"C:/Windows/Fonts/consola.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSansMono-Regular.ttf",
+    "/System/Library/Fonts/Menlo.ttc",
+)
+
+
+def load_font(paths: tuple[str, ...], size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    for path in paths:
+        if Path(path).exists():
+            return ImageFont.truetype(path, size)
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
+TITLE_FONT = load_font(TITLE_FONTS, 64)
 
 
 def to_ascii(text: str) -> str:
@@ -215,10 +240,10 @@ def pick_body_font(
     draw: ImageDraw.ImageDraw, lines: list[str], max_w: float
 ) -> tuple[ImageFont.FreeTypeFont, int]:
     for size in range(44, 29, -1):
-        font = ImageFont.truetype(CONSOLA, size)
+        font = load_font(MONO_FONTS, size)
         if all(text_width(draw, line, font) <= max_w for line in lines):
             return font, size
-    return ImageFont.truetype(CONSOLA, 30), 30
+    return load_font(MONO_FONTS, 30), 30
 
 
 def render_plate(title: str, body: list[str], dest: Path) -> None:
@@ -266,7 +291,6 @@ def main() -> None:
         out = OUT_DIR / f"{pid}.jpg"
         render_plate(item["title"], lines, out)
         item["media"] = f"media/{pid}.jpg"
-        item["video"] = False
         print(f"{pid}: {len(lines)} lines -> {out.relative_to(ROOT)}")
     DATA.write_text(
         json.dumps(data, indent=1, ensure_ascii=False) + "\n",

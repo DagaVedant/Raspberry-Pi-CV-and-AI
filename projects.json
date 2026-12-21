@@ -266,7 +266,7 @@
   "theme": "measure",
   "title": "Speed Against Picture Size",
   "one": "Times a detector at four picture sizes.",
-  "run": "python3 \"measure/speed vs picture size/code/main.py\" --source your_clip.mp4 --test",
+  "run": "python3 \"measure/speed vs picture size/code/main.py\"",
   "level": "Medium"
  },
  {
@@ -437,7 +437,7 @@
   "theme": "ai",
   "title": "k-NN Pose Classifier",
   "one": "Names a pose by comparing it with examples.",
-  "run": "python3 \"ai/knn pose classifier/code/main.py\" --source your_clip.mp4 --test",
+  "run": "python3 \"ai/knn pose classifier/code/main.py\"",
   "level": "Medium"
  },
  {
@@ -446,7 +446,7 @@
   "theme": "ai",
   "title": "Lighting Test",
   "one": "Finds when the face finder gives up.",
-  "run": "python3 \"ai/lighting test/code/main.py\" --source your_clip.mp4 --test",
+  "run": "python3 \"ai/lighting test/code/main.py\"",
   "level": "Medium"
  },
  {
@@ -482,7 +482,7 @@
   "theme": "ai",
   "title": "Pose Data Collection",
   "one": "Saves labelled pose examples.",
-  "run": "python3 \"ai/pose data collection/code/main.py\" --source your_clip.mp4 --test",
+  "run": "python3 \"ai/pose data collection/code/main.py\"",
   "level": "Medium"
  },
  {

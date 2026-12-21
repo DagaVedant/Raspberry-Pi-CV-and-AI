@@ -39,7 +39,7 @@ for name in sorted(set(labels)):
             few_x.append(train_x[k])
             few_y.append(name)
 big = MLPClassifier(hidden_layer_sizes=(256, 256), max_iter=2000, random_state=1).fit(few_x, few_y)
-print(f"big net, 12 examples: train {big.score(few_x, few_y) * 100:5.1f} %   test {big.score(test_x, test_y) * 100:5.1f} %  <- overfitting")
+print(f"big net, {len(few_y)} examples: train {big.score(few_x, few_y) * 100:5.1f} %   test {big.score(test_x, test_y) * 100:5.1f} %  <- overfitting")
 
 # STEP 4: the learning curve: the loss (how wrong) after every practice round
 plt.plot(net.loss_curve_)
