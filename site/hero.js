@@ -381,7 +381,7 @@ function drawScreenFrame(screen, progress) {
     g.drawImage(tmp, 0, srcY, w, sliceH, 0, y, w, sliceH);
   }
   if (reveal < 1) {
-    g.fillStyle = "rgba(242,106,27,0.6)";
+    g.fillStyle = "rgba(243,154,46,0.65)";
     g.fillRect(0, visibleH - 2, w, 2);
   }
   g.fillStyle = "rgba(0,0,0,0.18)";
@@ -547,13 +547,13 @@ function makeEnvMap(renderer) {
     envScene.add(new THREE.AmbientLight(0xffffff, 0.8));
     const warm = new THREE.Mesh(
       new THREE.SphereGeometry(0.6, 12, 12),
-      new THREE.MeshBasicMaterial({ color: 0xf26a1b })
+      new THREE.MeshBasicMaterial({ color: 0xf39a2e })
     );
     warm.position.set(2.2, 1.4, -1.5);
     envScene.add(warm);
     const cool = new THREE.Mesh(
       new THREE.SphereGeometry(0.9, 12, 12),
-      new THREE.MeshBasicMaterial({ color: 0xcfe3c2 })
+      new THREE.MeshBasicMaterial({ color: 0xd8efe2 })
     );
     cool.position.set(-2.0, -0.8, 1.8);
     envScene.add(cool);
@@ -645,7 +645,7 @@ function start() {
   const fill = new THREE.DirectionalLight(0xe8f0ff, 0.55);
   fill.position.set(-30, 25, 40);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0x9bd44f, 0.9);
+  const rim = new THREE.DirectionalLight(0x7cc7a4, 0.9);
   rim.position.set(-45, 18, -35);
   scene.add(rim);
 
@@ -797,8 +797,8 @@ function start() {
     ribbonGeo.setDrawRange(0, 0);
 
     const pulseMat = new THREE.MeshStandardMaterial({
-      color: 0x9bd44f,
-      emissive: 0x9bd44f,
+      color: 0x7cc7a4,
+      emissive: 0x7cc7a4,
       emissiveIntensity: 1.2,
       roughness: 0.4,
       metalness: 0.1,
@@ -1141,7 +1141,7 @@ function start() {
     const ec = smoothstep(0, 1, c);
     if (lensRing && lensRing.material) {
       const pulse = Math.sin(smoothstep(0.05, 0.45, c) * Math.PI);
-      lensRing.material.emissive.setRGB(pulse * 0.55, pulse * 0.95, pulse * 0.35);
+      lensRing.material.emissive.setRGB(pulse * 0.49, pulse * 0.78, pulse * 0.64);
       lensRing.material.emissiveIntensity = lerp(0, 1.4, pulse);
       const s = 1 + pulse * 0.08;
       lensRing.scale.set(s, s, s);

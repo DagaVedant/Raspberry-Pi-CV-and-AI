@@ -51,7 +51,7 @@
     const settle = (cell) => {
       if (!active || active.cell !== cell) return;
       clearTimeout(timer);
-      timer = setTimeout(close, 450);
+      timer = setTimeout(close, 350);
     };
     grid.querySelectorAll('.cell').forEach(cell => {
       const card = cell.querySelector('.gt');
@@ -63,8 +63,11 @@
       card.addEventListener('focus', () => open(cell, true));
       card.addEventListener('blur', () => settle(cell));
     });
-    addEventListener('scroll', place, { passive: true });
+    // Scrolling or moving away resets the card at once, so the page stays scrollable.
+    addEventListener('wheel', close, { passive: true });
+    addEventListener('scroll', close, { passive: true });
     addEventListener('resize', place);
+    addEventListener('blur', close);
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   }
 })();
