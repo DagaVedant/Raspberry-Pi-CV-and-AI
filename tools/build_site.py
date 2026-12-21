@@ -62,7 +62,7 @@ def head(title, desc, base, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="stylesheet" href="{base}style.css">
+<link rel="stylesheet" href="{base}style.css?v=2">
 {extra}</head>
 <body class="no-js">
 """

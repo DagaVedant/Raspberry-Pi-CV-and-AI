@@ -207,7 +207,9 @@ img{display:block;max-width:100%;height:auto}
 .no-js .hero-stage,
 .hero.is-static .hero-stage{
   position:relative;height:auto;
+  min-height:min(82vh,700px);
   align-items:flex-end;
+  background:var(--orange) url(media/hero-pi-top.webp) center 24px/min(68vw,500px) auto no-repeat;
 }
 .no-js .hero-canvas,
 .hero.is-static .hero-canvas{display:none}

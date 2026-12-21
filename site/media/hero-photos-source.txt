@@ -1,0 +1,18 @@
+Hero product photos
+===================
+
+hero-pi-top.webp     Raspberry Pi 5, top view. Source: Pimoroni product photo PI_5_TOP.png
+                     https://shop.pimoroni.com/products/raspberry-pi-5
+hero-pi-under.webp   Raspberry Pi 5, underside view. Source: Pimoroni product photo PI_5_UNDER.png
+                     https://shop.pimoroni.com/products/raspberry-pi-5
+hero-camera-top.webp Raspberry Pi Camera Module 3, top view. Source: Pimoroni product photo STANDARD_TOP.jpg
+                     https://shop.pimoroni.com/products/raspberry-pi-camera-module-3
+
+The photos were cropped and had their plain backgrounds removed for the hero.
+Raspberry Pi and Raspberry Pi 5 are trademarks of Raspberry Pi Ltd.
+
+Rights: these are Raspberry Pi product photos, fetched from Pimoroni shop pages.
+Pimoroni does not publish a license that allows third-party redistribution.
+They are used here only to depict genuine Raspberry Pi 5 and Camera Module 3
+hardware; all rights stay with Raspberry Pi Ltd. Before commercial use, get
+permission or replace them with your own photos of the boards.
