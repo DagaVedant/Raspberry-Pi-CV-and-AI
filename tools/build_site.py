@@ -75,7 +75,6 @@ def head(title, desc, base, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="preload" href="{base}fonts/Anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}style.css">
 {extra}</head>
 <body class="no-js">
@@ -158,31 +157,12 @@ def home():
 
 def card(p, base, index):
     one = p.get("one") or p["intro"]
-    hay = f'{p["title"]} {one} {p["intro"]}'.lower()
-    lv = LEVELS.index(p["level"]) + 1
-    fn = frame_label(index + 1)
-    if p.get("media"):
-        m = base + p["media"]
-        shot = f'<img src="{e(m)}" alt="" loading="lazy">'
-        empty = ""
-    else:
-        shot = ""
-        empty = " th-empty"
-    media = (f'<div class="th{empty}">'
-             f'<div class="th-media">{shot}'
-             f'<span class="scrim" aria-hidden="true"></span>'
-             f'<span class="fn">{fn}</span>'
-             f'<span class="open" aria-hidden="true">OPEN -></span>'
-             f'</div>'
-             f'<h2>{e(p["title"])}</h2>'
-             f'</div>')
-    return (f'<a class="gt rv" href="{e(p["url"])}" data-level="{p["level"]}" data-hay="{e(hay)}" '
-            f'style="--d:{min((index % 6) * 60, 300)}ms">'
-            f'{media}'
-            f'<div class="bd">'
+    shot = f'<img src="{e(base + p["media"])}" alt="" loading="lazy">' if p.get("media") else ""
+    return (f'<div class="cell"><a class="gt" href="{e(p["url"])}">'
+            f'<div class="th-media">{shot}</div>'
+            f'<h2>{e(p["title"])}</h2>'
             f'<p>{e(one)}</p>'
-            f'<span class="lv" data-n="{lv}"><i></i><i></i><i></i><b>{p["level"]}</b></span>'
-            f'</div></a>')
+            f'</a></div>')
 
 
 def theme_switcher(base, current):
@@ -198,12 +178,7 @@ def theme_switcher(base, current):
 def theme_page(key):
     _, name, tag, summ, _img, _alt = T[key]
     ps = BY[key]
-    cn = counts(key)
-    parts = [f"{cn[l]} {l.lower()}" for l in LEVELS if cn[l]]
-    stats = f"{len(ps)} projects: " + ", ".join(parts)
-    chips = "".join(
-        f'<button type="button" aria-pressed="{str(l == "All").lower()}" data-l="{l}">{l}</button>'
-        for l in ["All"] + LEVELS if l == "All" or cn[l])
+    stats = f"{len(ps)} projects"
     return (head(f"{name} - Pi Computer Vision and AI", f"{tag} {summ}", "../")
             + nav("../", key) + f"""
 <header class="theme-head" id="top">
@@ -214,20 +189,9 @@ def theme_page(key):
 
 <main>
 <section class="all" id="projects">
-  <div class="tools">
-    <div class="search">
-      <label class="sr" for="q">Search {name} projects</label>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
-      <input id="q" type="search" placeholder="Search {name.lower() if name != 'AI' else 'AI'} projects" autocomplete="off" spellcheck="false">
-      <kbd aria-hidden="true">/</kbd>
-    </div>
-    <div class="filters" id="filters" role="group" aria-label="Filter by level">{chips}</div>
-    <p class="tally" id="count" aria-live="polite">{len(ps)} projects</p>
-  </div>
   <div class="grid" id="grid">
 {chr(10).join(card(p, "../", i) for i, p in enumerate(ps))}
   </div>
-  <p class="empty" id="empty" hidden>No project matches that. <button class="link" type="button" id="clear">Clear search</button></p>
 </section>
 </main>
 

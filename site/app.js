@@ -13,63 +13,58 @@
   }
   if (location.hash === '#static') document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
 
-  // theme pages: search and level filter
+  // project cards: hover lifts the card to the centre of the screen
   const grid = document.getElementById('grid');
-  if (!grid) return;
-  const q = document.getElementById('q');
-  const filters = document.getElementById('filters');
-  const cards = [...grid.querySelectorAll('.gt')];
-  let level = 'All';
-  const fadeMs = reduce ? 0 : 600;
-
-  function apply() {
-    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let n = 0;
-    cards.forEach(c => {
-      const ok = (level === 'All' || c.dataset.level === level) && words.every(w => c.dataset.hay.includes(w));
-      if (ok) {
-        if (c._hideTimer) { clearTimeout(c._hideTimer); c._hideTimer = null; }
-        c.hidden = false;
-        c.removeAttribute('aria-hidden');
-        c.removeAttribute('tabindex');
-        requestAnimationFrame(() => c.classList.remove('out'));
-        n++;
-      } else {
-        c.classList.add('out');
-        c.setAttribute('aria-hidden', 'true');
-        c.tabIndex = -1;
-        if (c._hideTimer) clearTimeout(c._hideTimer);
-        c._hideTimer = setTimeout(() => {
-          if (c.classList.contains('out')) c.hidden = true;
-          c._hideTimer = null;
-        }, fadeMs);
+  if (grid && !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let active = null;
+    let timer = 0;
+    const place = () => {
+      if (!active) return;
+      active.card.style.setProperty('--dx', `${innerWidth / 2 - (active.cx - scrollX)}px`);
+      active.card.style.setProperty('--dy', `${innerHeight / 2 - (active.cy - scrollY)}px`);
+    };
+    const close = () => {
+      clearTimeout(timer);
+      if (!active) return;
+      active.card.classList.remove('is-peek');
+      active.card.style.removeProperty('--dx');
+      active.card.style.removeProperty('--dy');
+      active.cell.classList.remove('is-peek');
+      grid.classList.remove('has-peek');
+      active = null;
+    };
+    const open = (cell, force) => {
+      clearTimeout(timer);
+      if (active) {
+        if (!force || active.cell === cell) return;
+        close();
       }
+      const card = cell.querySelector('.gt');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      active = { cell, card, cx: r.left + r.width / 2 + scrollX, cy: r.top + r.height / 2 + scrollY };
+      cell.classList.add('is-peek');
+      grid.classList.add('has-peek');
+      place();
+      card.classList.add('is-peek');
+    };
+    const settle = (cell) => {
+      if (!active || active.cell !== cell) return;
+      clearTimeout(timer);
+      timer = setTimeout(close, 450);
+    };
+    grid.querySelectorAll('.cell').forEach(cell => {
+      const card = cell.querySelector('.gt');
+      if (!card) return;
+      cell.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(cell); });
+      cell.addEventListener('pointerleave', () => settle(cell));
+      card.addEventListener('pointerenter', () => clearTimeout(timer));
+      card.addEventListener('pointerleave', () => settle(cell));
+      card.addEventListener('focus', () => open(cell, true));
+      card.addEventListener('blur', () => settle(cell));
     });
-    document.getElementById('count').textContent =
-      n === cards.length ? `${n} projects` : `${n} of ${cards.length} projects`;
-    document.getElementById('empty').hidden = n > 0;
+    addEventListener('scroll', place, { passive: true });
+    addEventListener('resize', place);
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   }
-
-  q.addEventListener('input', apply);
-  q.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { q.value = ''; apply(); q.blur(); }
-  });
-  filters.addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    level = b.dataset.l;
-    filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-    apply();
-  });
-  document.getElementById('clear').addEventListener('click', () => {
-    q.value = '';
-    apply();
-    q.focus();
-  });
-  addEventListener('keydown', e => {
-    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
-      e.preventDefault();
-      q.focus();
-    }
-  });
 })();

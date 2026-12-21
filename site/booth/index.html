@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Booth - Pi Computer Vision and AI</title>
 <meta name="description" content="The finished photo booth. The pieces that keep a booth working: its states, a QR gallery, statistics and a reliability test.">
-<link rel="preload" href="../fonts/Anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="no-js">
@@ -13,29 +12,18 @@
 <header class="theme-head" id="top">
   <nav class="switcher" aria-label="Themes"><a href="../filters/">Filters</a><a href="../measure/">Measure</a><a href="../automate/">Automate</a><a href="../ai/">AI</a><h1 aria-current="page">Booth</h1></nav>
   <p class="sub rv">The pieces that keep a booth working: its states, a QR gallery, statistics and a reliability test.</p>
-  <p class="stats rv" style="--d:60ms">5 projects: 3 medium, 2 hard</p>
+  <p class="stats rv" style="--d:60ms">5 projects</p>
 </header>
 
 <main>
 <section class="all" id="projects">
-  <div class="tools">
-    <div class="search">
-      <label class="sr" for="q">Search Booth projects</label>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
-      <input id="q" type="search" placeholder="Search booth projects" autocomplete="off" spellcheck="false">
-      <kbd aria-hidden="true">/</kbd>
-    </div>
-    <div class="filters" id="filters" role="group" aria-label="Filter by level"><button type="button" aria-pressed="true" data-l="All">All</button><button type="button" aria-pressed="false" data-l="Medium">Medium</button><button type="button" aria-pressed="false" data-l="Hard">Hard</button></div>
-    <p class="tally" id="count" aria-live="polite">5 projects</p>
-  </div>
   <div class="grid" id="grid">
-<a class="gt rv" href="https://github.com/DagaVedant/pi-computer-vision-and-ai/tree/main/booth/booth%20brain" data-level="Hard" data-hay="the booth brain runs a booth as a set of states. i built a mini project that runs a photo booth as a small state machine, driven by motion and gestures. i ran it on a recording of me." style="--d:0ms"><div class="th"><div class="th-media"><img src="../media/booth-brain.jpg" alt="" loading="lazy"><span class="scrim" aria-hidden="true"></span><span class="fn">01</span><span class="open" aria-hidden="true">OPEN -></span></div><h2>The Booth Brain</h2></div><div class="bd"><p>Runs a booth as a set of states.</p><span class="lv" data-n="3"><i></i><i></i><i></i><b>Hard</b></span></div></a>
-<a class="gt rv" href="https://github.com/DagaVedant/pi-computer-vision-and-ai/tree/main/booth/booth%20state%20logic" data-level="Medium" data-hay="booth state logic follows one visit through the booth&#x27;s states. i walked a made-up visitor through the photo booth one second at a time and printed every moment when the booth changed state." style="--d:60ms"><div class="th"><div class="th-media"><img src="../media/booth-state-logic.jpg" alt="" loading="lazy"><span class="scrim" aria-hidden="true"></span><span class="fn">02</span><span class="open" aria-hidden="true">OPEN -></span></div><h2>Booth State Logic</h2></div><div class="bd"><p>Follows one visit through the booth&#x27;s states.</p><span class="lv" data-n="2"><i></i><i></i><i></i><b>Medium</b></span></div></a>
-<a class="gt rv" href="https://github.com/DagaVedant/pi-computer-vision-and-ai/tree/main/booth/booth%20statistics" data-level="Hard" data-hay="booth statistics publishes booth counts over mqtt. in this mini project i had the booth count people and photos, and publish those stats over mqtt so any program can listen in." style="--d:120ms"><div class="th"><div class="th-media"><img src="../media/booth-statistics.jpg" alt="" loading="lazy"><span class="scrim" aria-hidden="true"></span><span class="fn">03</span><span class="open" aria-hidden="true">OPEN -></span></div><h2>Booth Statistics</h2></div><div class="bd"><p>Publishes booth counts over MQTT.</p><span class="lv" data-n="3"><i></i><i></i><i></i><b>Hard</b></span></div></a>
-<a class="gt rv" href="https://github.com/DagaVedant/pi-computer-vision-and-ai/tree/main/booth/qr%20code%20gallery" data-level="Medium" data-hay="qr code gallery shows photos with a qr code to download each one. i made a small web page that shows the photos on the pi, each with a qr code you can scan to get your photo." style="--d:180ms"><div class="th"><div class="th-media"><img src="../media/qr-code-gallery.jpg" alt="" loading="lazy"><span class="scrim" aria-hidden="true"></span><span class="fn">04</span><span class="open" aria-hidden="true">OPEN -></span></div><h2>QR Code Gallery</h2></div><div class="bd"><p>Shows photos with a QR code to download each one.</p><span class="lv" data-n="2"><i></i><i></i><i></i><b>Medium</b></span></div></a>
-<a class="gt rv" href="https://github.com/DagaVedant/pi-computer-vision-and-ai/tree/main/booth/reliability%20testing" data-level="Medium" data-hay="reliability testing checks the booth&#x27;s rules over 100 random visits. i ran 100 random but repeatable visits through the photo booth and checked that it never broke its rules." style="--d:240ms"><div class="th"><div class="th-media"><img src="../media/reliability-testing.jpg" alt="" loading="lazy"><span class="scrim" aria-hidden="true"></span><span class="fn">05</span><span class="open" aria-hidden="true">OPEN -></span></div><h2>Reliability Testing</h2></div><div class="bd"><p>Checks the booth&#x27;s rules over 100 random visits.</p><span class="lv" data-n="2"><i></i><i></i><i></i><b>Medium</b></span></div></a>
+<div class="cell"><a class="gt" href="https://github.com/DagaVedant/pi-computer-vision-and-ai/tree/main/booth/booth%20brain"><div class="th-media"><img src="../media/booth-brain.jpg" alt="" loading="lazy"></div><h2>The Booth Brain</h2><p>Runs a booth as a set of states.</p></a></div>
+<div class="cell"><a class="gt" href="https://github.com/DagaVedant/pi-computer-vision-and-ai/tree/main/booth/booth%20state%20logic"><div class="th-media"><img src="../media/booth-state-logic.jpg" alt="" loading="lazy"></div><h2>Booth State Logic</h2><p>Follows one visit through the booth&#x27;s states.</p></a></div>
+<div class="cell"><a class="gt" href="https://github.com/DagaVedant/pi-computer-vision-and-ai/tree/main/booth/booth%20statistics"><div class="th-media"><img src="../media/booth-statistics.jpg" alt="" loading="lazy"></div><h2>Booth Statistics</h2><p>Publishes booth counts over MQTT.</p></a></div>
+<div class="cell"><a class="gt" href="https://github.com/DagaVedant/pi-computer-vision-and-ai/tree/main/booth/qr%20code%20gallery"><div class="th-media"><img src="../media/qr-code-gallery.jpg" alt="" loading="lazy"></div><h2>QR Code Gallery</h2><p>Shows photos with a QR code to download each one.</p></a></div>
+<div class="cell"><a class="gt" href="https://github.com/DagaVedant/pi-computer-vision-and-ai/tree/main/booth/reliability%20testing"><div class="th-media"><img src="../media/reliability-testing.jpg" alt="" loading="lazy"></div><h2>Reliability Testing</h2><p>Checks the booth&#x27;s rules over 100 random visits.</p></a></div>
   </div>
-  <p class="empty" id="empty" hidden>No project matches that. <button class="link" type="button" id="clear">Clear search</button></p>
 </section>
 </main>
 
