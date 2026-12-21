@@ -1,4 +1,4 @@
-"""Builds the static site in site/ from tools/site_data.json and TEXTBOOK.md.
+"""Builds the static site in site/ from projects.json and TEXTBOOK.md.
 
     python tools/build_site.py
 
@@ -14,7 +14,7 @@ from html import escape as e
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 REPO = "https://github.com/DagaVedant/pi-computer-vision-and-ai"
-DATA = json.load(open(os.path.join(ROOT, "tools", "site_data.json"), encoding="utf8"))
+DATA = json.load(open(os.path.join(ROOT, "projects.json"), encoding="utf8"))
 
 THEMES = [
     # key, name, tagline, summary
@@ -35,6 +35,10 @@ BY = {t[0]: [p for p in DATA if p["theme"] == t[0]] for t in THEMES}
 
 def page_url(base, key):
     return f"{base}{key}/"
+
+
+def project_url(folder):
+    return REPO + "/tree/main/" + urllib.parse.quote(folder)
 
 
 def nav(base, current):
@@ -120,10 +124,10 @@ def home():
 """ + tail("", '<script type="module" src="hero.js"></script>\n'))
 
 
-def card(p, base, index):
+def card(p, base):
     one = p.get("one") or p["intro"]
     shot = f'<img src="{e(base + p["media"])}" alt="" loading="lazy">' if p.get("media") else ""
-    return (f'<div class="cell"><a class="gt" href="{e(p["url"])}">'
+    return (f'<div class="cell"><a class="gt" href="{e(project_url(p["folder"]))}">'
             f'<div class="th-media">{shot}</div>'
             f'<h2>{e(p["title"])}</h2>'
             f'<p>{e(one)}</p>'
@@ -152,7 +156,7 @@ def theme_page(key):
 <main>
 <section class="all" id="projects">
   <div class="grid" id="grid">
-{chr(10).join(card(p, "../", i) for i, p in enumerate(ps))}
+{chr(10).join(card(p, "../") for p in ps)}
   </div>
 </section>
 </main>
@@ -174,7 +178,7 @@ def textbook():
         folder = urllib.parse.unquote(m.group(1)) if m else ""
         proj = next((p for p in DATA if p["folder"] == folder), None) if folder else None
         if folder.startswith("apps/"):  # a combined app, not one of the 64 mini projects
-            proj = {"title": "Photo booth app", "url": REPO + "/tree/main/" + urllib.parse.quote(folder)}
+            proj = {"title": "Photo booth app", "folder": folder}
         assert not folder or proj, folder
         cur["items"].append((c[0], c[1], proj))
     html = []
@@ -182,7 +186,7 @@ def textbook():
         built = sum(1 for _, _, pr in p["items"] if pr)
         rows = "".join(
             f'<li><span class="n">{e(n)}</span><span>{e(name)}</span>'
-            + (f'<a class="go" href="{e(pr["url"])}">{e(pr["title"])}</a>' if pr else '<span class="no">Not built</span>')
+            + (f'<a class="go" href="{e(project_url(pr["folder"]))}">{e(pr["title"])}</a>' if pr else '<span class="no">Not built</span>')
             + "</li>"
             for n, name, pr in p["items"])
         html.append(

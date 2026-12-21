@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "tools" / "site_data.json"
+DATA = ROOT / "projects.json"
 OUT_DIR = ROOT / "site" / "media"
 
 IDS = [

@@ -12,7 +12,7 @@ Browse them on the [website](https://dagavedant.github.io/Raspberry-Pi-CV-and-AI
 | AI: teach it, then test it | [ai](ai) | 17 |
 | Booth: the finished photo booth | [booth](booth) | 5 |
 
-Every mini project is a folder with a README and `code/main.py`; most also have their pictures. Each is rated Easy, Medium or Hard in `projects.json`.
+Every mini project is a folder with a README and `code/main.py`; most also have their pictures. Each is rated Easy, Medium or Hard in `projects.json`, the one list of project metadata and run commands used by the launcher, the website build and `tools/make_plates.py`. To rebuild the website pages, run `python3 tools/build_site.py`.
 
 ## Run one
 

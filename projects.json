@@ -5,8 +5,10 @@
   "theme": "filters",
   "title": "Blur and Sharpen",
   "one": "Blurs and sharpens, with a sharpness score.",
+  "intro": "I compared a blurred picture, the original picture and a sharpened picture from the same camera frame. I also measured how sharp each of them is.",
   "run": "python3 \"filters/blur and sharpen/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/blur-and-sharpen.jpg"
  },
  {
   "id": "boomerang",
@@ -14,8 +16,10 @@
   "theme": "filters",
   "title": "Boomerang",
   "one": "Records two seconds and plays them forwards and backwards.",
+  "intro": "In this mini project I made a boomerang clip that plays my movement forwards and backwards.",
   "run": "python3 \"filters/boomerang/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/boomerang.jpg"
  },
  {
   "id": "booth-frame",
@@ -23,8 +27,10 @@
   "theme": "filters",
   "title": "Booth Frame",
   "one": "Draws a frame and banner on the picture.",
+  "intro": "I wanted to turn a picture into a photo booth style frame, like the ones you get at an event. I drew a border, a banner with text, a date stamp and a small logo straight onto the picture.",
   "run": "python3 \"filters/booth frame/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/booth-frame.jpg"
  },
  {
   "id": "cartoon-and-sketch",
@@ -32,8 +38,10 @@
   "theme": "filters",
   "title": "Cartoon and Sketch",
   "one": "Makes a cartoon and a pencil sketch.",
+  "intro": "I made two ways to turn the live camera picture into art: a cartoon look and a pencil sketch. A choice in the browser switches between the two.",
   "run": "python3 \"filters/cartoon and sketch/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/cartoon-and-sketch.jpg"
  },
  {
   "id": "color-channels",
@@ -41,8 +49,10 @@
   "theme": "filters",
   "title": "Color Channels",
   "one": "Swaps and isolates the colour channels.",
+  "intro": "I wanted to see what happens to a picture when I take it apart into its color channels and put them back together in a different order. I tried three strange looks and saved one picture of each.",
   "run": "python3 \"filters/color channels/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/color-channels.jpg"
  },
  {
   "id": "color-pop",
@@ -50,8 +60,10 @@
   "theme": "filters",
   "title": "Color Pop",
   "one": "Keeps one colour and greys out the rest.",
+  "intro": "I wanted to keep one color in a picture and turn everything else grey, the way some photos keep a red heart in color. I tried it with three different colors.",
   "run": "python3 \"filters/color pop/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/color-pop.jpg"
  },
  {
   "id": "countdown-capture",
@@ -59,8 +71,10 @@
   "theme": "filters",
   "title": "Countdown Capture",
   "one": "Counts down and takes a photo.",
+  "intro": "I made a photo booth button that counts down 3 seconds before it takes a photo. When the countdown ends, the photo is saved and the screen flashes white.",
   "run": "python3 \"filters/countdown capture/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/countdown-capture.jpg"
  },
  {
   "id": "hue-shift",
@@ -68,8 +82,10 @@
   "theme": "filters",
   "title": "Hue Shift",
   "one": "Turns every colour around the colour wheel.",
+  "intro": "I wanted to change all the colors in a picture at once by moving them around the color wheel. I added two sliders so I can shift the hue and change the saturation live.",
   "run": "python3 \"filters/hue shift/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/hue-shift.jpg"
  },
  {
   "id": "invisibility-cloak",
@@ -77,8 +93,10 @@
   "theme": "filters",
   "title": "Invisibility Cloak",
   "one": "Makes a red cloth show the room behind it.",
+  "intro": "In this mini project I made a cloak that hides a red cloth, so only the room behind it shows.",
   "run": "python3 \"filters/invisibility cloak/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/invisibility-cloak.mp4"
  },
  {
   "id": "photo-strip",
@@ -86,8 +104,10 @@
   "theme": "filters",
   "title": "Photo Strip",
   "one": "Joins four photos into a strip.",
+  "intro": "I made a photo booth that takes 4 square photos one by one and stacks them into a strip, like the photo strips you get in a photo booth machine.",
   "run": "python3 \"filters/photo strip/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/photo-strip.jpg"
  },
  {
   "id": "slow-motion-and-time-lapse",
@@ -95,8 +115,10 @@
   "theme": "filters",
   "title": "Slow Motion and Time-Lapse",
   "one": "Makes a fast and a slow video from one recording.",
+  "intro": "In this mini project I made two videos of one recording: one that plays slowly and one that plays fast.",
   "run": "python3 \"filters/slow motion and time lapse/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/slow-motion-and-time-lapse.jpg"
  },
  {
   "id": "vintage-filter",
@@ -104,8 +126,10 @@
   "theme": "filters",
   "title": "Vintage Filter",
   "one": "Adds a sepia tone and dark corners.",
+  "intro": "I made the live camera picture look like an old photo, with sepia colours, darker corners and film grain.",
   "run": "python3 \"filters/vintage filter/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/vintage-filter.jpg"
  },
  {
   "id": "air-painter",
@@ -113,8 +137,10 @@
   "theme": "filters",
   "title": "Air Painter",
   "one": "Draws by moving a green object.",
+  "intro": "In this mini project I made a canvas that I can draw on by waving a pen in front of the camera.",
   "run": "python3 \"filters/air painter/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/air-painter.jpg"
  },
  {
   "id": "ar-marker-card",
@@ -122,8 +148,10 @@
   "theme": "filters",
   "title": "AR Marker Card",
   "one": "Puts a hat on a printed marker.",
+  "intro": "In this mini project I made a party hat that sticks to a printed marker card, like a simple augmented reality trick.",
   "run": "python3 \"filters/ar marker card/code/main.py\"",
-  "level": "Hard"
+  "level": "Hard",
+  "media": "media/ar-marker-card.jpg"
  },
  {
   "id": "ghost-trails",
@@ -131,8 +159,10 @@
   "theme": "filters",
   "title": "Ghost Trails",
   "one": "Leaves fading trails behind movement.",
+  "intro": "In this mini project I made trails that follow my movement like a ghost.",
   "run": "python3 \"filters/ghost trails/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/ghost-trails.jpg"
  },
  {
   "id": "photo-on-a-billboard",
@@ -140,8 +170,10 @@
   "theme": "filters",
   "title": "Your Photo on a Billboard",
   "one": "Bends the camera picture onto a billboard.",
+  "intro": "In this mini project I made a program that puts my camera picture onto a slanted billboard.",
   "run": "python3 \"filters/photo on a billboard/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/photo-on-a-billboard.jpg"
  },
  {
   "id": "face-stickers",
@@ -149,8 +181,10 @@
   "theme": "filters",
   "title": "Face Stickers",
   "one": "Adds sunglasses, a hat and a crown.",
+  "intro": "In this mini project I made a program that puts fun stickers on every face in the picture.",
   "run": "python3 \"filters/face stickers/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/face-stickers.jpg"
  },
  {
   "id": "brightness-meter",
@@ -158,8 +192,10 @@
   "theme": "measure",
   "title": "Brightness Meter",
   "one": "Measures how bright the picture is.",
+  "intro": "I measured how bright the camera picture is, and how much of it is lost in black or burnt to white.",
   "run": "python3 \"measure/brightness meter/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/brightness-meter.jpg"
  },
  {
   "id": "exposure-and-gain",
@@ -167,8 +203,10 @@
   "theme": "measure",
   "title": "Exposure and Gain",
   "one": "Shows what the two camera settings do.",
+  "intro": "I changed how long the camera collects light and how much it amplifies the signal, and compared the pictures.",
   "run": "python3 \"measure/exposure and gain/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/exposure-and-gain.jpg"
  },
  {
   "id": "focus-measurement",
@@ -176,8 +214,10 @@
   "theme": "measure",
   "title": "Focus Measurement",
   "one": "Gives each picture a sharpness score.",
+  "intro": "I wanted a program that can say whether a picture is sharp or blurry with one number. I watched it run live on a desk scene.",
   "run": "python3 \"measure/focus measurement/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/focus-measurement.jpg"
  },
  {
   "id": "frame-rate",
@@ -185,8 +225,10 @@
   "theme": "measure",
   "title": "Frame Rate",
   "one": "Times the processing at three picture sizes.",
+  "intro": "I timed how long the picture processing takes on the Pi, so I know how many pictures per second each kind of work allows.",
   "run": "python3 \"measure/frame rate/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/frame-rate.jpg"
  },
  {
   "id": "jpeg-compression",
@@ -194,8 +236,10 @@
   "theme": "measure",
   "title": "JPEG Compression",
   "one": "Compares file size and damage at five qualities.",
+  "intro": "I saved one photo as JPEG at five different qualities and compared the file sizes, the errors and the pictures.",
   "run": "python3 \"measure/jpeg compression/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/jpeg-compression.jpg"
  },
  {
   "id": "night-mode",
@@ -203,8 +247,10 @@
   "theme": "measure",
   "title": "Night Mode",
   "one": "Averages several pictures to clean up a dark shot.",
+  "intro": "I tried to make a dark room picture look brighter without making it look noisier. I compared a picture that was just brightened with one where I first averaged several pictures together.",
   "run": "python3 \"measure/night mode/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/night-mode.jpg"
  },
  {
   "id": "noise-measurement",
@@ -212,8 +258,10 @@
   "theme": "measure",
   "title": "Noise Measurement",
   "one": "Measures the grain at two camera settings.",
+  "intro": "I wanted a single number that says how grainy a dark picture is. I measured it in two settings of the camera: a short exposure with high gain, and a long exposure with low gain.",
   "run": "python3 \"measure/noise measurement/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/noise-measurement.jpg"
  },
  {
   "id": "streaming-bandwidth",
@@ -221,8 +269,10 @@
   "theme": "measure",
   "title": "Streaming Bandwidth",
   "one": "Works out the data rate of a picture stream.",
+  "intro": "I measured how much network data a picture stream needs at different sizes and JPEG qualities.",
   "run": "python3 \"measure/streaming bandwidth/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/streaming-bandwidth.jpg"
  },
  {
   "id": "candy-counter",
@@ -230,8 +280,10 @@
   "theme": "measure",
   "title": "Count the Candies",
   "one": "Counts candies of each colour.",
+  "intro": "In this mini project I made a program that counts how many candies of each colour are in front of the camera.",
   "run": "python3 \"measure/candy counter/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/candy-counter.jpg"
  },
  {
   "id": "document-scanner",
@@ -239,8 +291,10 @@
   "theme": "measure",
   "title": "Document Scanner",
   "one": "Flattens a photographed page.",
+  "intro": "In this mini project I made a scanner that straightens a photographed page and gives it a clean scanned look.",
   "run": "python3 \"measure/document scanner/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/document-scanner.jpg"
  },
  {
   "id": "line-crossing-counter",
@@ -248,8 +302,10 @@
   "theme": "measure",
   "title": "Line Crossing Counter",
   "one": "Counts things crossing a line.",
+  "intro": "In this mini project I made a counter for things that cross a line in front of the camera.",
   "run": "python3 \"measure/line crossing counter/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/line-crossing-counter.jpg"
  },
  {
   "id": "shape-naming-game",
@@ -257,8 +313,10 @@
   "theme": "measure",
   "title": "Shape Naming Game",
   "one": "Names shapes from their corners.",
+  "intro": "In this mini project I made a program that names the shapes it sees in front of the camera.",
   "run": "python3 \"measure/shape naming game/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/shape-naming-game.jpg"
  },
  {
   "id": "speed-vs-picture-size",
@@ -266,8 +324,10 @@
   "theme": "measure",
   "title": "Speed Against Picture Size",
   "one": "Times a detector at four picture sizes.",
+  "intro": "I timed an object detector on the same street photo at four sizes, to see what I give up for speed.",
   "run": "python3 \"measure/speed vs picture size/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/speed-vs-picture-size.jpg"
  },
  {
   "id": "motion-alarm",
@@ -275,8 +335,10 @@
   "theme": "automate",
   "title": "Motion Alarm",
   "one": "Wakes up when something moves.",
+  "intro": "In this mini project I made an alarm that goes off when too much of the picture moves.",
   "run": "python3 \"automate/motion alarm/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/motion-alarm.jpg"
  },
  {
   "id": "auto-framing",
@@ -284,8 +346,10 @@
   "theme": "automate",
   "title": "Auto-Framing",
   "one": "Zooms to keep a face in frame.",
+  "intro": "In this mini project I made a virtual camera that follows a face, like a webcam that keeps the person centred and zoomed in.",
   "run": "python3 \"automate/auto framing/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/auto-framing.jpg"
  },
  {
   "id": "blink-and-smile-counter",
@@ -293,8 +357,10 @@
   "theme": "automate",
   "title": "Blink and Smile Counter",
   "one": "Counts blinks and smiles.",
+  "intro": "In this mini project I made a program that counts how many times I blink and smile in a video.",
   "run": "python3 \"automate/blink and smile counter/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/blink-and-smile-counter.jpg"
  },
  {
   "id": "gesture-shutter",
@@ -302,8 +368,10 @@
   "theme": "automate",
   "title": "Gesture Shutter",
   "one": "Controls the camera with hand signs.",
+  "intro": "I built a mini project that takes photos and changes filters using only hand gestures. I ran it on a recording of me making hand gestures.",
   "run": "python3 \"automate/gesture shutter/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/gesture-shutter.jpg"
  },
  {
   "id": "smile-shutter",
@@ -311,8 +379,10 @@
   "theme": "automate",
   "title": "Smile Shutter",
   "one": "Takes a photo when you smile.",
+  "intro": "In this mini project I made a camera that takes a photo by itself when everyone in the picture is smiling.",
   "run": "python3 \"automate/smile shutter/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/smile-shutter.jpg"
  },
  {
   "id": "ai-picks-filter",
@@ -320,8 +390,10 @@
   "theme": "automate",
   "title": "AI Picks the Filter",
   "one": "Lets a local AI choose the filter.",
+  "intro": "In this mini project I asked a local AI model to look at a photo and decide which filter and brightness it should get.",
   "run": "python3 \"automate/ai picks filter/code/main.py\"",
-  "level": "Hard"
+  "level": "Hard",
+  "media": "media/ai-picks-filter.jpg"
  },
  {
   "id": "auto-fix",
@@ -329,8 +401,10 @@
   "theme": "automate",
   "title": "Auto Fix",
   "one": "Fixes dark and tinted pictures automatically.",
+  "intro": "I wanted the program to fix a dark or tinted picture on its own, without me moving any sliders. I wrote three simple rules and tried them on my desk.",
   "run": "python3 \"automate/auto fix/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/auto-fix.jpg"
  },
  {
   "id": "face-aware-exposure",
@@ -338,8 +412,10 @@
   "theme": "automate",
   "title": "Face-Aware Exposure",
   "one": "Brightens a dark picture for the face in it.",
+  "intro": "In this mini project I made a program that brightens a dark picture just enough for the face inside it.",
   "run": "python3 \"automate/face aware exposure/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/face-aware-exposure.jpg"
  },
  {
   "id": "learned-style",
@@ -347,8 +423,10 @@
   "theme": "automate",
   "title": "Learned Style",
   "one": "Predicts settings from example edits.",
+  "intro": "I trained a small model on example edits, so the program can guess the brightness, contrast and saturation settings that suit a new live picture.",
   "run": "python3 \"automate/learned style/code/main.py\"",
-  "level": "Hard"
+  "level": "Hard",
+  "media": "media/learned-style.jpg"
  },
  {
   "id": "low-light-boost",
@@ -356,8 +434,10 @@
   "theme": "automate",
   "title": "Low Light Boost",
   "one": "Compares two ways to brighten a dark picture.",
+  "intro": "I compared two ways to brighten a dark live picture: a plain multiply and a smarter recipe that first calms the grain and then adds contrast tile by tile.",
   "run": "python3 \"automate/low light boost/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/low-light-boost.jpg"
  },
  {
   "id": "manual-adjustment",
@@ -365,8 +445,10 @@
   "theme": "automate",
   "title": "Manual Adjustment",
   "one": "Sets brightness, contrast, gamma and saturation by hand.",
+  "intro": "I added four sliders to a live camera view, so I can set brightness, contrast, gamma and saturation by hand and see the change at once.",
   "run": "python3 \"automate/manual adjustment/code/main.py\"",
-  "level": "Easy"
+  "level": "Easy",
+  "media": "media/manual-adjustment.jpg"
  },
  {
   "id": "text-command-assistant",
@@ -374,8 +456,10 @@
   "theme": "automate",
   "title": "Text Command Assistant",
   "one": "Runs booth tools from plain requests.",
+  "intro": "In this mini project I had a local AI run the photo booth for me: I say what I want in plain words, and it picks the right booth functions.",
   "run": "python3 \"automate/text command assistant/code/main.py\"",
-  "level": "Hard"
+  "level": "Hard",
+  "media": "media/text-command-assistant.jpg"
  },
  {
   "id": "confidence-and-mistakes",
@@ -383,8 +467,10 @@
   "theme": "ai",
   "title": "Confidence and Mistakes",
   "one": "Shows how sure the model is when wrong.",
+  "intro": "I built a mini project that tests how the classifier reacts when a photo gets harder. I ran it on one photo of me holding a notebook.",
   "run": "python3 \"ai/confidence and mistakes/code/main.py\"",
-  "level": "Hard"
+  "level": "Hard",
+  "media": "media/confidence-and-mistakes.jpg"
  },
  {
   "id": "prop-detector",
@@ -392,8 +478,10 @@
   "theme": "ai",
   "title": "Prop Detector",
   "one": "Finds objects and marks them.",
+  "intro": "I built a mini project that spots the everyday objects the photo booth reacts to. I ran it on a recording of me holding things.",
   "run": "python3 \"ai/prop detector/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/prop-detector.jpg"
  },
  {
   "id": "what-is-it",
@@ -401,8 +489,10 @@
   "theme": "ai",
   "title": "What Is It",
   "one": "Names the thing in front of the camera.",
+  "intro": "I built a mini project that asks a small neural network what each picture shows. I ran it on a recording of me holding things.",
   "run": "python3 \"ai/what is it/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/what-is-it.jpg"
  },
  {
   "id": "air-digit-recognition",
@@ -410,8 +500,10 @@
   "theme": "ai",
   "title": "Air Digit Recognition",
   "one": "Reads a digit drawn in the air.",
+  "intro": "I trained a small neural network to read digits, and then asked it what the example drawing that came with the mini project is.",
   "run": "python3 \"ai/air digit recognition/code/main.py\" --test",
-  "level": "Hard"
+  "level": "Hard",
+  "media": "media/air-digit-recognition.jpg"
  },
  {
   "id": "confusion-matrix",
@@ -419,8 +511,10 @@
   "theme": "ai",
   "title": "Confusion Matrix",
   "one": "Shows which poses get mixed up.",
+  "intro": "I trained a KNN pose classifier on a noisier second set of saved example data and made a table of which poses it got right and which ones it mixed up.",
   "run": "python3 \"ai/confusion matrix/code/main.py\" --test",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/confusion-matrix.jpg"
  },
  {
   "id": "decision-tree-classifier",
@@ -428,8 +522,10 @@
   "theme": "ai",
   "title": "Decision Tree Classifier",
   "one": "Learns yes/no rules that can be read.",
+  "intro": "I trained a small decision tree on the saved pose data and printed the rules it used to tell the poses apart.",
   "run": "python3 \"ai/decision tree classifier/code/main.py\" --test",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/decision-tree-classifier.jpg"
  },
  {
   "id": "knn-pose-classifier",
@@ -437,8 +533,10 @@
   "theme": "ai",
   "title": "k-NN Pose Classifier",
   "one": "Names a pose by comparing it with examples.",
+  "intro": "In this mini project I made a program that names a body pose by comparing it with saved examples.",
   "run": "python3 \"ai/knn pose classifier/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/knn-pose-classifier.jpg"
  },
  {
   "id": "lighting-test",
@@ -446,8 +544,10 @@
   "theme": "ai",
   "title": "Lighting Test",
   "one": "Finds when the face finder gives up.",
+  "intro": "In this mini project I tested how dark and grainy a picture can get before the face finder misses my face.",
   "run": "python3 \"ai/lighting test/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/lighting-test.jpg"
  },
  {
   "id": "neural-network-vs-knn",
@@ -455,8 +555,10 @@
   "theme": "ai",
   "title": "Neural Network vs KNN",
   "one": "Compares a small neural network with KNN.",
+  "intro": "I compared a small neural network with k-NN on a harder saved set of pose examples, and showed what happens when a big network gets too few examples.",
   "run": "python3 \"ai/neural network vs knn/code/main.py\" --test",
-  "level": "Hard"
+  "level": "Hard",
+  "media": "media/neural-network-vs-knn.jpg"
  },
  {
   "id": "new-person-testing",
@@ -464,8 +566,10 @@
   "theme": "ai",
   "title": "New Person Testing",
   "one": "Trains on one person and tests on another.",
+  "intro": "I trained a small pose classifier on one set of saved pose examples and tested it on a second, different set. Then I trained on both sets together to see if the score came back up.",
   "run": "python3 \"ai/new person testing/code/main.py\" --test",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/new-person-testing.jpg"
  },
  {
   "id": "pose-data-analysis",
@@ -473,8 +577,10 @@
   "theme": "ai",
   "title": "Pose Data Analysis",
   "one": "Counts the examples and plots where the left wrist is.",
+  "intro": "I checked a set of 200 saved poses before training anything on it, and plotted where the left wrist is in each one.",
   "run": "python3 \"ai/pose data analysis/code/main.py\" --test",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/pose-data-analysis.jpg"
  },
  {
   "id": "pose-data-collection",
@@ -482,8 +588,10 @@
   "theme": "ai",
   "title": "Pose Data Collection",
   "one": "Saves labelled pose examples.",
+  "intro": "In this mini project I made a program that saves labelled examples of body poses for training.",
   "run": "python3 \"ai/pose data collection/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/pose-data-collection.jpg"
  },
  {
   "id": "ask-about-a-photo",
@@ -491,8 +599,10 @@
   "theme": "ai",
   "title": "Ask About a Photo",
   "one": "Asks two local AI models about one photo.",
+  "intro": "In this mini project I sent one photo of myself to two local AI models and asked them about it.",
   "run": "python3 \"ai/ask about a photo/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/ask-about-a-photo.jpg"
  },
  {
   "id": "captions-and-hashtags",
@@ -500,8 +610,10 @@
   "theme": "ai",
   "title": "Captions and Hashtags",
   "one": "Writes a caption and hashtags under a photo.",
+  "intro": "In this mini project I had a local AI write a caption and hashtags for a photo booth picture, and drew them under the photo.",
   "run": "python3 \"ai/captions and hashtags/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/captions-and-hashtags.jpg"
  },
  {
   "id": "mcp-server",
@@ -509,8 +621,10 @@
   "theme": "ai",
   "title": "MCP Server",
   "one": "Offers a photo booth as three tools an AI can call.",
+  "intro": "I built a small MCP server that turns a photo booth into three tools an AI can call, and tested it by calling those tools over HTTP.",
   "run": "python3 \"ai/mcp server/code/main.py\" --test",
-  "level": "Hard"
+  "level": "Hard",
+  "media": "media/mcp-server.jpg"
  },
  {
   "id": "model-quantization",
@@ -518,8 +632,10 @@
   "theme": "ai",
   "title": "Model Quantization",
   "one": "Makes an image classifier about four times smaller.",
+  "intro": "I exported a small image classifier to ONNX, made an 8-bit copy of it, and compared the two on size, speed and answers.",
   "run": "python3 \"ai/model quantization/code/main.py\" --test",
-  "level": "Hard"
+  "level": "Hard",
+  "media": "media/model-quantization.jpg"
  },
  {
   "id": "onnx-export",
@@ -527,8 +643,10 @@
   "theme": "ai",
   "title": "ONNX Export",
   "one": "Runs a pose model in a faster engine.",
+  "intro": "I converted a small pose neural network to the ONNX format, and checked that it gives the same answers as scikit-learn but runs much faster.",
   "run": "python3 \"ai/onnx export/code/main.py\" --test",
-  "level": "Hard"
+  "level": "Hard",
+  "media": "media/onnx-export.jpg"
  },
  {
   "id": "booth-brain",
@@ -536,8 +654,10 @@
   "theme": "booth",
   "title": "The Booth Brain",
   "one": "Runs a booth as a set of states.",
+  "intro": "I built a mini project that runs a photo booth as a small state machine, driven by motion and gestures. I ran it on a recording of me.",
   "run": "python3 \"booth/booth brain/code/main.py\"",
-  "level": "Hard"
+  "level": "Hard",
+  "media": "media/booth-brain.jpg"
  },
  {
   "id": "booth-state-logic",
@@ -545,8 +665,10 @@
   "theme": "booth",
   "title": "Booth State Logic",
   "one": "Follows one visit through the booth's states.",
+  "intro": "I walked a made-up visitor through the photo booth one second at a time and printed every moment when the booth changed state.",
   "run": "python3 \"booth/booth state logic/code/main.py\" --test",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/booth-state-logic.jpg"
  },
  {
   "id": "booth-statistics",
@@ -554,8 +676,10 @@
   "theme": "booth",
   "title": "Booth Statistics",
   "one": "Publishes booth counts over MQTT.",
+  "intro": "In this mini project I had the booth count people and photos, and publish those stats over MQTT so any program can listen in.",
   "run": "python3 \"booth/booth statistics/code/main.py\"",
-  "level": "Hard"
+  "level": "Hard",
+  "media": "media/booth-statistics.jpg"
  },
  {
   "id": "qr-code-gallery",
@@ -563,8 +687,10 @@
   "theme": "booth",
   "title": "QR Code Gallery",
   "one": "Shows photos with a QR code to download each one.",
+  "intro": "I made a small web page that shows the photos on the Pi, each with a QR code you can scan to get your photo.",
   "run": "python3 \"booth/qr code gallery/code/main.py\"",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/qr-code-gallery.jpg"
  },
  {
   "id": "reliability-testing",
@@ -572,7 +698,9 @@
   "theme": "booth",
   "title": "Reliability Testing",
   "one": "Checks the booth's rules over 100 random visits.",
+  "intro": "I ran 100 random but repeatable visits through the photo booth and checked that it never broke its rules.",
   "run": "python3 \"booth/reliability testing/code/main.py\" --test",
-  "level": "Medium"
+  "level": "Medium",
+  "media": "media/reliability-testing.jpg"
  }
 ]
