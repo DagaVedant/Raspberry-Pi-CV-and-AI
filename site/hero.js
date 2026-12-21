@@ -865,7 +865,8 @@ function start() {
     // Zoom: a larger allowed rect means the subject is framed bigger (crop = zoom in).
     const zc = (ax0 + ax1) * 0.5;
     const zr = (ay0 + ay1) * 0.5;
-    const zk = zoomAt(p);
+    // Phone screens are narrow: damp the zoom so the Pi ports stay on screen.
+    const zk = isPhone ? 1 + (zoomAt(p) - 1) * 0.35 : zoomAt(p);
     ax0 = zc - (zc - ax0) * zk;
     ax1 = zc + (ax1 - zc) * zk;
     ay0 = zr - (zr - ay0) * zk;
@@ -986,9 +987,10 @@ function start() {
       lerp(-Math.PI * 0.9, 0.15, ea),
       lerp(0.5, 0, ea)
     );
+    // Camera module rests connector-side up: rotation.x = PI flips PCB so the dark FFC connector faces the viewer.
     camMod.rotation.set(
-      lerp(-1.4, 0, ea),
-      lerp(Math.PI * 1.2, -Math.PI / 2, ea),
+      lerp(-1.4, Math.PI, ea),
+      lerp(Math.PI * 1.2, Math.PI / 2, ea),
       lerp(0.7, 0, ea)
     );
     const scaleA = lerp(0.6, 1, ea);
@@ -1001,8 +1003,8 @@ function start() {
     if (p >= 0.28) {
       camMod.position.lerpVectors(camHover, camRest, eb);
       camMod.position.y += floatY * 0.8;
-      camMod.rotation.x = 0;
-      camMod.rotation.y = -Math.PI / 2;
+      camMod.rotation.x = Math.PI;
+      camMod.rotation.y = Math.PI / 2;
       camMod.rotation.z = 0;
     } else {
       camMod.position.y += floatY * 0.8;
@@ -1021,8 +1023,8 @@ function start() {
       pi.rotation.x = 0;
       pi.rotation.z = 0;
       pi.rotation.y = lerp(0.15, 0.05, settle);
-      camMod.rotation.x = 0;
-      camMod.rotation.y = lerp(-Math.PI / 2, -Math.PI / 2 + 0.22, settle);
+      camMod.rotation.x = Math.PI;
+      camMod.rotation.y = lerp(Math.PI / 2, Math.PI / 2 - 0.22, settle);
       camMod.rotation.z = 0;
     }
 
