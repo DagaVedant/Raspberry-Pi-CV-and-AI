@@ -54,19 +54,6 @@ def nav(base, current):
             f'{links}{tb}<a class="gh" href="{REPO}">GitHub</a></div></nav>')
 
 
-def footer(base):
-    th = "".join(f'<li><a href="{page_url(base, t[0])}">{t[1]}</a></li>' for t in THEMES)
-    return f"""<footer><div class="in">
-<div class="note"><p>Results come from recordings run on a Raspberry Pi 5. The numbers on each project are copied from its write-up on GitHub.</p></div>
-<div class="cols">
-<div><h4>Themes</h4><ul>{th}</ul></div>
-<div><h4>Learn</h4><ul><li><a href="{base}textbook/">Textbook</a></li><li><a href="{REPO}">Source on GitHub</a></li></ul></div>
-<div><h4>Run it</h4><ul><li><a href="{base or './'}#run">The launcher</a></li><li><a href="#top">Back to top</a></li></ul></div>
-</div>
-<div class="base"><p>Copyright &copy; 2026 Vedant.</p></div>
-</div></footer>"""
-
-
 def head(title, desc, base, extra=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -152,7 +139,7 @@ def home():
 </section>
 </main>
 
-""" + footer("") + tail("", '<script type="module" src="hero.js"></script>\n'))
+""" + tail("", '<script type="module" src="hero.js"></script>\n'))
 
 
 def card(p, base, index):
@@ -195,7 +182,7 @@ def theme_page(key):
 </section>
 </main>
 
-""" + footer("../") + tail("../"))
+""" + tail("../"))
 
 
 def textbook():
@@ -239,7 +226,7 @@ def textbook():
 {chr(10).join(html)}
 </section></main>
 
-""" + footer("../") + tail("../"))
+""" + tail("../"))
 
 
 def write(path, text):
