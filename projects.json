@@ -96,7 +96,7 @@
   "intro": "In this mini project I made a cloak that hides a red cloth, so only the room behind it shows.",
   "run": "python3 \"filters/invisibility cloak/code/main.py\"",
   "level": "Medium",
-  "media": "media/invisibility-cloak.mp4"
+  "media": "media/invisibility-cloak.jpg"
  },
  {
   "id": "photo-strip",

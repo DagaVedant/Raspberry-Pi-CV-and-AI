@@ -5,7 +5,7 @@
 
 Start the camera server first (see the main README). One mini project runs at a time.
 """
-import argparse, json, os, shlex, signal, socket, subprocess, sys, threading, time
+import argparse, json, os, shlex, signal, socket, subprocess, sys, threading, time, urllib.parse
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -15,6 +15,32 @@ VIEW_PORT = int(os.environ.get("EV_PORT", 8080))   # the port every mini project
 
 state = {"proc": None, "folder": None, "log": []}
 lock = threading.Lock()
+MAX_BODY = 4096
+
+
+def read_json(handler):
+    raw = handler.headers.get("Content-Length") or "0"
+    try:
+        n = int(raw)
+    except ValueError:
+        return None, (400, {"error": "bad content length"})
+    if n < 0:
+        return None, (400, {"error": "bad content length"})
+    if n > MAX_BODY:
+        return None, (413, {"error": "body too large"})
+    ctype = handler.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    if ctype != "application/json":
+        return None, (415, {"error": "expected application/json"})
+    origin = handler.headers.get("Origin")
+    if origin and urllib.parse.urlsplit(origin).netloc != handler.headers.get("Host", ""):
+        return None, (403, {"error": "cross-origin request"})
+    try:
+        data = json.loads(handler.rfile.read(n) or b"{}")
+    except ValueError:
+        return None, (400, {"error": "bad json"})
+    if not isinstance(data, dict):
+        return None, (400, {"error": "json object expected"})
+    return data, None
 
 
 def port_open(port):
@@ -88,21 +114,23 @@ class H(BaseHTTPRequestHandler):
         self.send(404, {"error": "not found"})
 
     def do_POST(self):
-        n = int(self.headers.get("Content-Length") or 0)
-        try:
-            data = json.loads(self.rfile.read(n) or b"{}")
-        except ValueError:
-            return self.send(400, {"error": "bad json"})
+        if self.path not in ("/api/run", "/api/stop"):
+            return self.send(404, {"error": "not found"})
+        data, err = read_json(self)
+        if err:
+            return self.send(*err)
         if self.path == "/api/run":
-            if data.get("folder") not in BY_FOLDER:
+            folder = data.get("folder")
+            if not isinstance(folder, str) or folder not in BY_FOLDER:
                 return self.send(400, {"error": "unknown project"})
-            start(data["folder"], self.extra)
+            try:
+                start(folder, self.extra)
+            except OSError:
+                return self.send(500, {"error": "could not start project"})
             return self.send(200, status())
-        if self.path == "/api/stop":
-            with lock:
-                stop()
-            return self.send(200, status())
-        self.send(404, {"error": "not found"})
+        with lock:
+            stop()
+        return self.send(200, status())
 
     def log_message(self, *a):
         pass

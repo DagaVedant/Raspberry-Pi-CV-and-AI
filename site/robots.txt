@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dagavedant.github.io/Raspberry-Pi-CV-and-AI/sitemap.xml

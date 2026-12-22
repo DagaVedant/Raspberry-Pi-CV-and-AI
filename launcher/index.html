@@ -15,7 +15,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.82);backdrop
 .bar h1{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;margin-right:auto}
 .now{font-size:.875rem;color:var(--mute)}
 .now b{color:var(--ink);font-weight:600}
-.btn{border:0;border-radius:980px;padding:8px 18px;font-size:.9375rem;font-weight:500;background:var(--blue);color:#fff;transition:background .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:0;border-radius:980px;padding:8px 18px;font-size:.9375rem;font-weight:500;background:var(--blue);color:#fff;transition:background .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
 .btn:hover{background:var(--blue-h)}.btn:active{transform:scale(.96)}
 .btn.stop{background:var(--red)}
 .btn.ghost{background:var(--bg2);color:var(--ink)}
@@ -29,16 +29,17 @@ main{max-width:1280px;margin:0 auto;padding:22px}
 .stage .wait{padding:60px 18px;text-align:center;color:#a1a1a6}
 .stage pre{padding:12px 18px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#a1a1a6;max-height:140px;overflow:auto;white-space:pre-wrap;border-top:1px solid #2a2a2c}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.filters button{border:0;background:#e8e8ed;border-radius:980px;padding:7px 15px;font-size:.9rem;font-weight:500}
+.filters button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:0;background:#e8e8ed;border-radius:980px;padding:7px 15px;font-size:.9rem;font-weight:500}
 .filters button[aria-pressed=true]{background:var(--ink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .c{background:#fff;border:0;border-radius:18px;padding:18px 18px 16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s}
 .c:hover{transform:scale(1.02);box-shadow:0 18px 30px -22px rgba(0,0,0,.45)}
 .c small{font-size:.75rem;color:var(--mute);font-weight:500}
-.c h3{font-size:1.125rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-.c p{font-size:.875rem;color:var(--mute);line-height:1.4;flex:1}
+.c .ttl{font-size:1.125rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.c .desc{font-size:.875rem;color:var(--mute);line-height:1.4;flex:1}
 .c .go{align-self:flex-start;font-size:.875rem;font-weight:500;color:var(--blue-h)}
 .c.active{outline:2px solid var(--blue)}
+.msg{grid-column:1/-1;background:#fff;border-radius:18px;padding:22px;color:var(--ink);font-size:.9375rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -62,17 +63,53 @@ main{max-width:1280px;margin:0 auto;padding:22px}
 </main>
 <script>
 const $ = id => document.getElementById(id);
-let P = [], shown = null;
-const api = (p, body) => fetch(p, body ? {method: 'POST', body: JSON.stringify(body)} : {}).then(r => r.json());
+let P = [], shown = null, failure = null, busy = false;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const api = async (p, body) => {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const r = await fetch(p, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: ctl.signal} : {signal: ctl.signal});
+    if (!r.ok) {
+      let detail = '';
+      try { const d = await r.json(); if (d && typeof d.error === 'string') detail = d.error; } catch (_) {}
+      const err = new Error(detail || `HTTP ${r.status}`);
+      err.http = r.status;
+      err.detail = detail;
+      throw err;
+    }
+    return await r.json();
+  } finally {
+    clearTimeout(timer);
+  }
+};
+const failureInfo = err => {
+  if (err && err.http) return {reachable: true, short: `Launcher error (HTTP ${err.http})`, text: err.detail ? `The launcher answered: ${err.detail}.` : `The launcher answered with HTTP ${err.http}.`};
+  return {reachable: false, short: 'Launcher not reachable', text: 'The launcher did not answer.'};
+};
 
-api('/api/projects').then(d => {
-  P = d;
-  const NAMES = {filters: 'Filters', measure: 'Measure', automate: 'Automate', ai: 'AI', booth: 'Booth'};
-  const topics = ['All', ...new Set(P.map(p => NAMES[p.theme]))];
-  $('filters').innerHTML = topics.map((t, i) => `<button type="button" data-t="${t}" aria-pressed="${i === 0}">${t}</button>`).join('');
-  $('grid').innerHTML = P.map((p, i) => `<button class="c" type="button" data-i="${i}" data-t="${NAMES[p.theme]}"><small>${NAMES[p.theme]} &middot; ${p.level}</small><h3>${p.title}</h3><p>${p.one || ''}</p><span class="go">Run</span></button>`).join('');
-  poll();
-});
+function loadProjects() {
+  failure = null;
+  api('/api/projects').then(d => {
+    if (!Array.isArray(d)) throw new Error('bad project list');
+    P = d;
+    const NAMES = {filters: 'Filters', measure: 'Measure', automate: 'Automate', ai: 'AI', booth: 'Booth'};
+    const topics = ['All', ...new Set(P.map(p => NAMES[p.theme] || p.theme))];
+    $('filters').innerHTML = topics.map((t, i) => `<button type="button" data-t="${esc(t)}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('');
+    $('grid').innerHTML = P.map((p, i) => `<button class="c" type="button" data-i="${i}" data-t="${esc(NAMES[p.theme] || '')}"><small>${esc(NAMES[p.theme] || '')} &middot; ${esc(p.level || '')}</small><span class="ttl">${esc(p.title)}</span><span class="desc">${esc(p.one || '')}</span><span class="go">Run</span></button>`).join('');
+    poll();
+  }).catch(err => {
+    const f = failureInfo(err);
+    failure = {...f, scope: 'load'};
+    $('now').textContent = f.short;
+    $('grid').innerHTML = '';
+    const box = document.createElement('p');
+    box.className = 'msg';
+    box.textContent = f.reachable ? `Could not load the projects. ${f.text}` : 'Could not load the projects. Check that the launcher is running, then reload this page.';
+    $('grid').append(box);
+  });
+}
+loadProjects();
 
 $('filters').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -82,18 +119,57 @@ $('filters').onclick = e => {
 $('grid').onclick = async e => {
   const c = e.target.closest('.c'); if (!c) return;
   const p = P[c.dataset.i];
+  busy = true; failure = null;
   $('stage').classList.add('on'); $('st-title').textContent = p.title;
-  $('st-wait').hidden = false; $('st-wait').textContent = 'Starting...'; $('st-frame').hidden = true; shown = null;
+  $('st-wait').hidden = false; $('st-wait').textContent = 'Starting...'; $('st-frame').hidden = true; $('st-log').hidden = true; shown = null;
   window.scrollTo({top: 0, behavior: 'smooth'});
-  render(await api('/api/run', {folder: p.folder}));
+  try {
+    render(await api('/api/run', {folder: p.folder}));
+  } catch (err) {
+    const f = failureInfo(err);
+    failure = {...f, scope: 'run'};
+    $('now').textContent = f.short;
+    $('st-state').textContent = 'Start failed';
+    $('st-wait').hidden = false;
+    $('st-wait').textContent = `Could not start this project. ${f.text}`;
+    $('st-log').hidden = true;
+    $('st-stop').hidden = true;
+    $('st-open').hidden = true;
+  } finally {
+    busy = false;
+  }
 };
-const stop = async () => render(await api('/api/stop', {}));
+const stop = async () => {
+  busy = true; failure = null;
+  try {
+    render(await api('/api/stop', {}));
+  } catch (err) {
+    const f = failureInfo(err);
+    failure = {...f, scope: 'stop'};
+    $('now').textContent = f.short;
+    $('st-state').textContent = 'Stop failed';
+    $('st-wait').hidden = false;
+    $('st-wait').textContent = `Could not stop this project. ${f.text}`;
+  } finally {
+    busy = false;
+  }
+};
 $('st-stop').onclick = $('stopTop').onclick = stop;
 
 function render(s) {
+  if (!s || typeof s !== 'object') throw new Error('bad status');
   const p = P.find(x => x.folder === s.folder);
   document.querySelectorAll('.c').forEach(c => c.classList.toggle('active', !!p && P[c.dataset.i] === p));
-  $('now').innerHTML = s.running && p ? `Running <b>${p.title}</b>` : 'Nothing running';
+  const now = $('now');
+  now.textContent = '';
+  if (s.running && p) {
+    now.append('Running ');
+    const b = document.createElement('b');
+    b.textContent = p.title;
+    now.append(b);
+  } else {
+    now.textContent = 'Nothing running';
+  }
   $('stopTop').hidden = !s.running;
   const stage = $('stage');
   if (!p) { stage.classList.remove('on'); $('st-frame').src = 'about:blank'; shown = null; return; }
@@ -106,10 +182,19 @@ function render(s) {
   $('st-frame').hidden = !s.ready;
   $('st-wait').hidden = s.ready;
   if (!s.ready) $('st-wait').textContent = s.running ? 'Starting...' : 'This mini project has stopped. The log is below.';
-  const log = $('st-log'); log.hidden = !s.log.length || (s.ready && s.running); log.textContent = s.log.join('\n');
+  const log = $('st-log');
+  const lines = Array.isArray(s.log) ? s.log : [];
+  log.hidden = !lines.length || (s.ready && s.running);
+  log.textContent = lines.join('\n');
 }
 async function poll() {
-  try { render(await api('/api/status')); } catch (e) { $('now').textContent = 'Launcher not reachable'; }
+  try {
+    const s = await api('/api/status');
+    if (failure) $('now').textContent = failure.short;
+    else if (!busy) render(s);
+  } catch (e) {
+    $('now').textContent = failureInfo(e).short;
+  }
   setTimeout(poll, 1500);
 }
 </script>

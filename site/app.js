@@ -51,8 +51,6 @@
       cell.addEventListener('pointerleave', close);
       card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && active && active.cell === cell) open(cell); });
       card.addEventListener('pointerleave', close);
-      card.addEventListener('focus', () => open(cell));
-      card.addEventListener('blur', close);
       cell.addEventListener('click', e => {
         if (e.target.closest('.gt')) return;
         close();

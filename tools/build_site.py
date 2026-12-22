@@ -2,7 +2,8 @@
 
     python tools/build_site.py
 
-Pages: site/index.html, site/<theme>/index.html for each theme, site/textbook/index.html.
+Writes site/index.html, site/<theme>/index.html for each theme,
+site/textbook/index.html, site/404.html, site/robots.txt and site/sitemap.xml.
 Cards link to each mini project's folder on GitHub, so there is no pop-up.
 """
 import json
@@ -14,6 +15,8 @@ from html import escape as e
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 REPO = "https://github.com/DagaVedant/pi-computer-vision-and-ai"
+SITE_BASE = "/Raspberry-Pi-CV-and-AI/"
+SITE_URL = "https://dagavedant.github.io" + SITE_BASE
 DATA = json.load(open(os.path.join(ROOT, "projects.json"), encoding="utf8"))
 
 THEMES = [
@@ -46,12 +49,30 @@ def nav(base, current):
         f'<a href="{page_url(base, t[0])}"{" aria-current=page" if current == t[0] else ""}>{t[1]}</a>'
         for t in THEMES)
     tb = f'<a href="{base}textbook/"{" aria-current=page" if current == "textbook" else ""}>Textbook</a>'
-    return (f'<nav class="nav" id="top" aria-label="Site"><div class="in">'
-            f'<a class="brand" href="{base or "./"}">PI VISION</a>'
+    return (f'<a class="skip" href="#main">Skip to content</a>\n'
+            f'<nav class="nav" id="top" aria-label="Site"><div class="in">'
+            f'<a class="brand" href="{base or "./"}" aria-label="Pi Computer Vision and AI home">'
+            f'<img src="{base}media/pi-logo.svg" alt="" width="40" height="40"></a>'
             f'{links}{tb}<a class="gh" href="{REPO}">GitHub</a></div></nav>')
 
 
-def head(title, desc, base, extra=""):
+def head(title, desc, base, extra="", path="", index=True):
+    url = SITE_URL + path
+    if index:
+        meta = (
+            f'<link rel="canonical" href="{e(url)}">\n'
+            '<meta property="og:type" content="website">\n'
+            '<meta property="og:site_name" content="Pi Computer Vision and AI">\n'
+            f'<meta property="og:title" content="{e(title)}">\n'
+            f'<meta property="og:description" content="{e(desc)}">\n'
+            f'<meta property="og:url" content="{e(url)}">\n'
+            f'<meta property="og:image" content="{e(SITE_URL + "media/og-image.jpg")}">\n'
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n'
+        )
+    else:
+        meta = '<meta name="robots" content="noindex">\n'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,14 +80,16 @@ def head(title, desc, base, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="stylesheet" href="{base}style.css?v=3">
+{meta}<link rel="icon" href="{base}favicon.ico" sizes="32x32">
+<link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{base}style.css?v=4">
 {extra}</head>
 <body class="no-js">
 """
 
 
 def tail(base, extra=""):
-    return f'<script src="{base}app.js"></script>\n{extra}</body>\n</html>\n'
+    return f'<script src="{base}app.js?v=4"></script>\n{extra}</body>\n</html>\n'
 
 
 def home_strip(key, base=""):
@@ -98,6 +121,7 @@ def home():
                  "",
                  '<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>\n')
             + nav("", "home") + f"""
+<main id="main">
 <section class="hero" id="hero" aria-label="Introduction">
   <div class="hero-track">
     <div class="hero-stage">
@@ -110,7 +134,6 @@ def home():
   </div>
 </section>
 
-<main>
 <section class="themes" id="themes" aria-label="Themes">
 {chr(10).join(rows)}
 </section>
@@ -138,7 +161,7 @@ def theme_switcher(base, current):
     items = []
     for t in THEMES:
         if current == t[0]:
-            items.append(f'<h1 aria-current="page">{t[1]}</h1>')
+            items.append(f'<span class="current" aria-current="page">{t[1]}</span>')
         else:
             items.append(f'<a href="{page_url(base, t[0])}">{t[1]}</a>')
     return f'<nav class="switcher" aria-label="Themes">{"".join(items)}</nav>'
@@ -147,13 +170,14 @@ def theme_switcher(base, current):
 def theme_page(key):
     _, name, tag, summ = T[key]
     ps = BY[key]
-    return (head(f"{name} - Pi Computer Vision and AI", f"{tag} {summ}", "../")
+    return (head(f"{name} - Pi Computer Vision and AI", f"{tag} {summ}", "../", path=f"{key}/")
             + nav("../", key) + f"""
-<header class="theme-head" id="top">
+<header class="theme-head">
+  <h1 class="sr-only">{e(name)} projects</h1>
   {theme_switcher("../", key)}
 </header>
 
-<main>
+<main id="main">
 <section class="all" id="projects">
   <div class="grid" id="grid">
 {chr(10).join(card(p, "../") for p in ps)}
@@ -194,16 +218,44 @@ def textbook():
             f'<em>{built} of {len(p["items"])} built</em></summary><ul>{rows}</ul></details>')
     return (head("Textbook labs - Pi Computer Vision and AI",
                  "Every lab in the textbook See, Think, Learn AI, with the mini project built from it.",
-                 "../")
+                 "../", path="textbook/")
             + nav("../", "textbook") + f"""
-<header class="theme-head" id="top">
+<header class="theme-head">
   <h1 class="rv page-title" style="--d:60ms">Built from the textbook labs.</h1>
 </header>
-<main><section class="tb" aria-label="Labs">
+<main id="main"><section class="tb" aria-label="Labs">
 {chr(10).join(html)}
 </section></main>
 
 """ + tail("../"))
+
+
+def not_found():
+    return (head("Page not found - Pi Computer Vision and AI",
+                 "The page you asked for is not on this site.",
+                 SITE_BASE, path="", index=False)
+            + nav(SITE_BASE, None) + f"""
+<main id="main">
+<section class="all not-found" aria-label="Page not found">
+  <p class="code">404</p>
+  <h1>Page not found.</h1>
+  <p>That page is not here. Pick a theme from the menu above, or go to the <a href="{SITE_BASE}">home page</a>.</p>
+</section>
+</main>
+
+""" + tail(SITE_BASE))
+
+
+def robots():
+    return f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n"
+
+
+def sitemap():
+    paths = [""] + [f"{t[0]}/" for t in THEMES] + ["textbook/"]
+    urls = "\n".join(f"  <url><loc>{e(SITE_URL + p)}</loc></url>" for p in paths)
+    return ("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+            "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
+            f"{urls}\n</urlset>\n")
 
 
 def write(path, text):
@@ -214,8 +266,13 @@ def write(path, text):
 
 if __name__ == "__main__":
     assert sum(len(v) for v in BY.values()) == 64
+    # Cards render a still <img>; video files belong in the project pages, not card media.
+    assert not any(p.get("media", "").lower().endswith((".mp4", ".webm")) for p in DATA)
     write("index.html", home())
     for t in THEMES:
         write(f"{t[0]}/index.html", theme_page(t[0]))
     write("textbook/index.html", textbook())
-    print("built", 2 + len(THEMES), "pages")
+    write("404.html", not_found())
+    write("robots.txt", robots())
+    write("sitemap.xml", sitemap())
+    print("built", 3 + len(THEMES), "pages, robots.txt and sitemap.xml")
